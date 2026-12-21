@@ -165,8 +165,5 @@ to see if it has already been fixed in a newer version.
 * Early adopters, including WillowGoose ([willowlovestoweave](https://www.instagram.com/willowlovestoweave/) on Instagram), for patiently testing this software and proving valuable feedback.
 * Toika for providing the Toika loom API.
 * Séguin for providing the Séguin loom API.
-* FiberWorks for providing the .dtx file specification.
-* TempoWeave for providing the .twa file specification, and making it public.
-* WeavePoint for providing the essential parts of the .wpo file specification.
 * CrowdIn for providing free use of their language translation site for this project.
 * All those who helped with language translations, including Kalle Pihlajasaari.
