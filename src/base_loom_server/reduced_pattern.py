@@ -539,7 +539,7 @@ def reduced_pattern_from_pattern_data(name: str, data: dtx_to_wif.PatternData) -
         shaft_sets = []
         for weft in pick_numbers:
             treadle_set = data.treadling.get(weft, set()) - {0}
-            shaft_sets.append(set.union(*(data.tieup[treadle] for treadle in treadle_set)) - {0})
+            shaft_sets.append(set().union(*(data.tieup[treadle] for treadle in treadle_set)) - {0})
     if len(shaft_sets) != len(weft_colors):
         raise RuntimeError(f"{len(shaft_sets)=} != {len(weft_colors)=}\n{shaft_sets=}\n{weft_colors=}")
     try:

@@ -72,7 +72,16 @@ def test_basics() -> None:
                 shaft_set_from_pick = set(bits_from_bitmask(pick.shaft_word))
                 assert shaft_set_from_liftplan == shaft_set_from_pick
         else:
-            assert len(full_pattern.treadling) == len(reduced_pattern.picks)
+            if "blank" in filepath.name:
+                for i in range(len(reduced_pattern.picks)):
+                    if reduced_pattern.picks[i].shaft_word == 0:
+                        assert i + 1 not in full_pattern.treadling
+                    else:
+                        assert i + 1 in full_pattern.treadling
+            else:
+                for i in range(len(reduced_pattern.picks)):
+                    assert reduced_pattern.picks[i].shaft_word > 0
+                    assert i + 1 in full_pattern.treadling
             for pick_number, treadle_set in full_pattern.treadling.items():
                 shaft_set_from_treadles: set[int] = set()
                 for treadle in treadle_set - {0}:
