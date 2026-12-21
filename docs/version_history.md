@@ -1,5 +1,9 @@
 # Version History
 
+## 1.2.7 2026-12-21
+
+* Bug fix: allow patterns with picks that raise no shafts.
+
 ## 1.2.6 2026-10-28
 
 * Make the -/+ jump buttons a bit wider.
