@@ -560,7 +560,7 @@ class Client:
                 is ignored).
         """
         suffix = pathlib.Path(str(filepath)).suffix
-        if suffix == ".wpo":
+        if suffix in {".twa", ".wpo"}:
             raw_data = filepath.read_bytes()
             data = base64.b64encode(raw_data).decode("ascii")
         else:
