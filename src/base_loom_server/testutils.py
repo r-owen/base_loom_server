@@ -41,6 +41,7 @@ TEST_DATA_FILES = importlib.resources.files(_PKG_NAME) / "test_data" / "pattern_
 ALL_PATTERN_PATHS: tuple[pathlib.Path, ...] = (
     *TEST_DATA_FILES.glob("*.wif"),  # type: ignore[attr-defined]
     *TEST_DATA_FILES.glob("*.dtx"),  # type: ignore[attr-defined]
+    *TEST_DATA_FILES.glob("*.twa"),  # type: ignore[attr-defined]
     *TEST_DATA_FILES.glob("*.wpo"),  # type: ignore[attr-defined]
 )
 
