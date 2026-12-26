@@ -109,22 +109,16 @@ def prune_duplicates(data: Sequence[int]) -> list[int]:
     return [data[0]] + [val1 for val0, val1 in itertools.pairwise(data) if val1 != val0]
 
 
-async def run_shell_command(command: str) -> str:
-    """Run a shell command and return the result.
+def str_from_task(task: asyncio.Future, running_text: str) -> str:
+    """Return an English description of the state of a task.
 
-    Args:
-        command: The shell command to run
-
-    Returns:
-        stdout decoded.
-
-    Raises:
-        RuntimeError: if the command fails.
+    Return:
+        running_text if the task is running, "" if the task succeeded,
+        or a non-empty description of the exception if the task failed.
     """
-    proc = await asyncio.create_subprocess_shell(
-        command, stdout=asyncio.subprocess.PIPE, stderr=asyncio.subprocess.PIPE
-    )
-    stdout, stderr = await proc.communicate()
-    if proc.returncode != 0:
-        raise RuntimeError(f"Command failed: {stderr.decode()}")
-    return stdout.decode()
+    if not task.done():
+        return running_text
+    if (exception := task.exception()) is not None:
+        # Some exceptions, such as TimeoutError, have no message.
+        return str(exception) or repr(exception)
+    return ""

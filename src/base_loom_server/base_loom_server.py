@@ -26,7 +26,7 @@ from .nmcli_wifi import WiFiManager
 from .pattern_database import PatternDatabase
 from .reduced_pattern import DEFAULT_THREAD_GROUP_SIZE, ReducedPattern, reduced_pattern_from_pattern_data
 from .translations import get_language_names, get_translation_dict
-from .utils import compute_num_within_and_repeats, compute_total_num, get_version
+from .utils import compute_num_within_and_repeats, compute_total_num, get_version, str_from_task
 
 if TYPE_CHECKING:
     from .base_mock_loom import BaseMockLoom
@@ -40,8 +40,8 @@ SETTINGS_FILE_NAME = "loom_server_settings.json"
 
 MAX_THREAD_GROUP_SIZE = 10
 
-# Maximum weaving pattern data to log
-MAX_LOG_PATTERN_LEN = 100
+# Approximate maximum message length for informational replies and logging.
+MAX_LOG_LENGTH = 100
 
 
 MOCK_PORT_NAME = "mock"
@@ -66,18 +66,9 @@ class CommandError(Exception):
     pass
 
 
-def str_from_task(task: asyncio.Future, running_text: str) -> str:
-    """Return an English description of the state of a task.
-
-    Return:
-        running_text if the task is running, "" if the task succeeded,
-        or str(exception) if the task failed.
-    """
-    if not task.done():
-        return running_text
-    if task.exception() is not None:
-        return str(task.exception())
-    return ""
+def mask_password(data: dict[str, Any]) -> dict[str, Any]:
+    """Return a copy of a command dict that is safe to log, with the `password` (if any) masked."""
+    return {key: "***" if (key == "password" and value) else value for key, value in data.items()}
 
 
 class BaseLoomServer:
@@ -802,8 +793,8 @@ class BaseLoomServer:
         suffix = command.name[-4:]
         if self.verbose:
             cmd_data = command.data
-            if len(cmd_data) > MAX_LOG_PATTERN_LEN:
-                cmd_data = cmd_data[0:MAX_LOG_PATTERN_LEN] + "..."
+            if len(cmd_data) > MAX_LOG_LENGTH:
+                cmd_data = cmd_data[0:MAX_LOG_LENGTH] + "…"
             self.log.info(
                 f"{self}: read weaving pattern {command.name!r}: data={cmd_data!r}",
             )
@@ -811,7 +802,7 @@ class BaseLoomServer:
         pattern = reduced_pattern_from_pattern_data(name=command.name, data=pattern_data)
         # Check that the pattern does not require too many shafts.
         # max_shaft_num needs +1 because pattern.threading is 0-based.
-        max_shaft_num = max(pattern.threading) + 1
+        max_shaft_num = max(pattern.threading, default=0) + 1
         if max_shaft_num > self.loom_info.num_shafts:
             raise CommandError(
                 f"Pattern {command.name!r} max shaft {max_shaft_num} > {self.loom_info.num_shafts}"
@@ -1073,23 +1064,25 @@ class BaseLoomServer:
 
                 # Parse the command
                 cmd_type = data.get("type")
+                # Use this version in all messages
+                masked_data = mask_password(data)
                 if cmd_type is None:
-                    self.log.warning(f"{self}: ignoring command with no 'type' field: {data}")
+                    self.log.warning(f"{self}: ignoring command with no 'type' field: {masked_data}")
                     await self.report_command_problem(
-                        message=f"Invalid command; no 'type' field: {data!r}",
+                        message=f"Invalid command; no 'type' field: {masked_data!r}",
                         severity=MessageSeverityEnum.WARNING,
                     )
                     continue
                 try:
                     command = SimpleNamespace(**data)
                     if self.verbose:
-                        msg_summary = str(command)
-                        if command.type == "upload" and len(msg_summary) > MAX_LOG_PATTERN_LEN:
-                            msg_summary = msg_summary[0:MAX_LOG_PATTERN_LEN] + "..."
+                        msg_summary = str(masked_data)
+                        if len(msg_summary) > MAX_LOG_LENGTH:
+                            msg_summary = msg_summary[0:MAX_LOG_LENGTH] + "…"
                         self.log.info(f"{self}: read command {msg_summary}")
                     cmd_handler = getattr(self, f"cmd_{cmd_type}", None)
                 except Exception as e:
-                    message = f"command {data} failed: {e!r}"
+                    message = f"command {masked_data} failed: {e!r}"
                     self.log.exception(f"{self}: {message}")
                     await self.report_command_done(cmd_type=cmd_type, success=False, message=message)
                     continue
@@ -1108,7 +1101,7 @@ class BaseLoomServer:
                 except CommandError as e:
                     await self.report_command_done(cmd_type=cmd_type, success=False, message=str(e))
                 except Exception as e:
-                    message = f"command {command} unexpectedly failed: {e!r}"
+                    message = f"command {masked_data!r} unexpectedly failed: {e!r}"
                     self.log.exception(f"{self}: {message}")
                     await self.report_command_done(cmd_type=cmd_type, success=False, message=message)
 
@@ -1454,8 +1447,8 @@ class BaseLoomServer:
         reply_dict = dataclasses.asdict(reply)
         if self.verbose:
             reply_str = str(reply_dict)
-            if reply.type == "ReducedPattern" and len(reply_str) > MAX_LOG_PATTERN_LEN:
-                reply_str = reply_str[0:MAX_LOG_PATTERN_LEN] + "..."
+            if len(reply_str) > MAX_LOG_LENGTH:
+                reply_str = reply_str[0:MAX_LOG_LENGTH] + "…"
         else:
             reply_str = ""
 

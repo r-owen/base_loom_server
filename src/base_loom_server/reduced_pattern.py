@@ -479,7 +479,7 @@ def _smallest_shaft(shafts: set[int]) -> int:
     """
     pruned_shafts = shafts - {0}
     if pruned_shafts:
-        return sorted(shafts)[0]
+        return sorted(pruned_shafts)[0]
     return 0
 
 
@@ -520,13 +520,15 @@ def reduced_pattern_from_pattern_data(name: str, data: dtx_to_wif.PatternData) -
     else:
         color_strs = ["#ffffff", "#000000"]
 
-    num_ends = max(data.threading.keys())
+    num_ends = max(data.threading.keys(), default=0)
     end_numbers = list(range(1, num_ends + 1))
     # Shaft numbers in threading are 0-based
     threading = [_smallest_shaft(data.threading.get(end_number, {0})) - 1 for end_number in end_numbers]
-    max_threaded_shaft_number = max(threading) + 1  # +1 because 1-based
+    max_threaded_shaft_number = max(threading, default=0) + 1  # +1 because 1-based
 
-    num_picks = max(data.liftplan.keys()) if data.liftplan else max(data.treadling.keys())
+    num_picks = (
+        max(data.liftplan.keys(), default=0) if data.liftplan else max(data.treadling.keys(), default=0)
+    )
     pick_numbers = list(range(1, num_picks + 1))
     default_warp_color = data.warp.color if data.warp.color is not None else 1
     warp_colors = [data.warp_colors.get(end_number, default_warp_color) - 1 for end_number in end_numbers]

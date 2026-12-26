@@ -3,9 +3,9 @@ from __future__ import annotations
 import dataclasses
 from typing import TYPE_CHECKING
 
-if TYPE_CHECKING:
-    import asyncio
+from .utils import str_from_task
 
+if TYPE_CHECKING:
     from .enums import (
         ConnectionStateEnum,
         DirectionControlEnum,
@@ -237,20 +237,6 @@ class Version:
     main_package_version: str
     base_loom_server_version: str
     dtx_to_wif_version: str
-
-
-def str_from_task(task: asyncio.Future, running_text: str) -> str:
-    """Return a description of the state of a task.
-
-    Return:
-        running_text if the task is running, "" if the task succeeded,
-        or str(exception) if the task failed.
-    """
-    if not task.done():
-        return running_text
-    if task.exception() is not None:
-        return str(task.exception())
-    return ""
 
 
 @dataclasses.dataclass

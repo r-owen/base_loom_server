@@ -213,15 +213,16 @@ If you plan to run macOS or Windows headless I'll leave it to you to find the in
     where `<hotspot-name>` and `<hotspot-password>` are the desired WiFi network name and password of the hotspot:
 
         sudo nmcli device wifi hotspot ifname wlan0 ssid <hotspot-name> password <hotspot-password>
-        sudo nmcli connection modify <hotspot-name> connection.autoconnect yes connection.autoconnect-priority 100
+        sudo nmcli connection modify <hotspot-name> connection.autoconnect yes connection.autoconnect-priority 50
 
 * If you want the loom server to connect to your own WiFI, set it up as follows,
     where `<wifi-name>` and `<wifi-password>` are the name and password of of your WiFI network:
 
         sudo nmcli device wifi connect <wifi-name> password <wifi-password>
-        sudo nmcli connection modify <wifi-name> connection.autoconnect yes connection.autoconnect-priority 50
+        sudo nmcli connection modify <wifi-name> connection.autoconnect yes connection.autoconnect-priority 100
 
-    Note: a connection with lower numeric priority is tried first.
+    Note: a connection with higher numeric priority is tried first.
+    (The documentation for base_loom_server 1.2.7 and earlier had that backwards).
 
 * Bring up the preferred connection:
 
