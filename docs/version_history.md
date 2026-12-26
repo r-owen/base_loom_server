@@ -1,6 +1,6 @@
 # Version History
 
-## 1.2.8b1 2026-12-25
+## 1.2.8 2026-12-25
 
 * Fixed bugs in the WiFi network handling code and made it more robust.
   Thanks to Claude AI for pointing out the issues and suggesting fixes.
