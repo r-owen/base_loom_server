@@ -529,9 +529,123 @@
 <span class="normal">362</span>
 <span class="normal">363</span>
 <span class="normal">364</span>
-<span class="normal">365</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="kn">from</span> <span class="nn">__future__</span> <span class="kn">import</span> <span class="n">annotations</span>
+<span class="normal">365</span>
+<span class="normal">366</span>
+<span class="normal">367</span>
+<span class="normal">368</span>
+<span class="normal">369</span>
+<span class="normal">370</span>
+<span class="normal">371</span>
+<span class="normal">372</span>
+<span class="normal">373</span>
+<span class="normal">374</span>
+<span class="normal">375</span>
+<span class="normal">376</span>
+<span class="normal">377</span>
+<span class="normal">378</span>
+<span class="normal">379</span>
+<span class="normal">380</span>
+<span class="normal">381</span>
+<span class="normal">382</span>
+<span class="normal">383</span>
+<span class="normal">384</span>
+<span class="normal">385</span>
+<span class="normal">386</span>
+<span class="normal">387</span>
+<span class="normal">388</span>
+<span class="normal">389</span>
+<span class="normal">390</span>
+<span class="normal">391</span>
+<span class="normal">392</span>
+<span class="normal">393</span>
+<span class="normal">394</span>
+<span class="normal">395</span>
+<span class="normal">396</span>
+<span class="normal">397</span>
+<span class="normal">398</span>
+<span class="normal">399</span>
+<span class="normal">400</span>
+<span class="normal">401</span>
+<span class="normal">402</span>
+<span class="normal">403</span>
+<span class="normal">404</span>
+<span class="normal">405</span>
+<span class="normal">406</span>
+<span class="normal">407</span>
+<span class="normal">408</span>
+<span class="normal">409</span>
+<span class="normal">410</span>
+<span class="normal">411</span>
+<span class="normal">412</span>
+<span class="normal">413</span>
+<span class="normal">414</span>
+<span class="normal">415</span>
+<span class="normal">416</span>
+<span class="normal">417</span>
+<span class="normal">418</span>
+<span class="normal">419</span>
+<span class="normal">420</span>
+<span class="normal">421</span>
+<span class="normal">422</span>
+<span class="normal">423</span>
+<span class="normal">424</span>
+<span class="normal">425</span>
+<span class="normal">426</span>
+<span class="normal">427</span>
+<span class="normal">428</span>
+<span class="normal">429</span>
+<span class="normal">430</span>
+<span class="normal">431</span>
+<span class="normal">432</span>
+<span class="normal">433</span>
+<span class="normal">434</span>
+<span class="normal">435</span>
+<span class="normal">436</span>
+<span class="normal">437</span>
+<span class="normal">438</span>
+<span class="normal">439</span>
+<span class="normal">440</span>
+<span class="normal">441</span>
+<span class="normal">442</span>
+<span class="normal">443</span>
+<span class="normal">444</span>
+<span class="normal">445</span>
+<span class="normal">446</span>
+<span class="normal">447</span>
+<span class="normal">448</span>
+<span class="normal">449</span>
+<span class="normal">450</span>
+<span class="normal">451</span>
+<span class="normal">452</span>
+<span class="normal">453</span>
+<span class="normal">454</span>
+<span class="normal">455</span>
+<span class="normal">456</span>
+<span class="normal">457</span>
+<span class="normal">458</span>
+<span class="normal">459</span>
+<span class="normal">460</span>
+<span class="normal">461</span>
+<span class="normal">462</span>
+<span class="normal">463</span>
+<span class="normal">464</span>
+<span class="normal">465</span>
+<span class="normal">466</span>
+<span class="normal">467</span>
+<span class="normal">468</span>
+<span class="normal">469</span>
+<span class="normal">470</span>
+<span class="normal">471</span>
+<span class="normal">472</span>
+<span class="normal">473</span>
+<span class="normal">474</span>
+<span class="normal">475</span>
+<span class="normal">476</span>
+<span class="normal">477</span>
+<span class="normal">478</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="kn">from</span> <span class="nn">__future__</span> <span class="kn">import</span> <span class="n">annotations</span>
 
 <span class="kn">import</span> <span class="nn">asyncio</span>
+<span class="kn">import</span> <span class="nn">contextlib</span>
 <span class="kn">import</span> <span class="nn">dataclasses</span>
 <span class="kn">import</span> <span class="nn">time</span>
 <span class="kn">from</span> <span class="nn">typing</span> <span class="kn">import</span> <span class="n">TYPE_CHECKING</span>
@@ -540,12 +654,13 @@
     <span class="kn">from</span> <span class="nn">collections.abc</span> <span class="kn">import</span> <span class="n">Awaitable</span><span class="p">,</span> <span class="n">Callable</span><span class="p">,</span> <span class="n">Sequence</span>
     <span class="kn">from</span> <span class="nn">logging</span> <span class="kn">import</span> <span class="n">Logger</span>
 
-<span class="kn">from</span> <span class="nn">.utils</span> <span class="kn">import</span> <span class="n">run_shell_command</span>
-
-<span class="n">HOTSPOT_PRIORITY</span> <span class="o">=</span> <span class="mi">100</span>
-<span class="n">WIFI_PRIORITY</span> <span class="o">=</span> <span class="mi">50</span>
+<span class="c1"># Autoconnect priorities; NetworkManager prefers the connection with the higher value.</span>
+<span class="n">HOTSPOT_PRIORITY</span> <span class="o">=</span> <span class="mi">50</span>
+<span class="n">WIFI_PRIORITY</span> <span class="o">=</span> <span class="mi">100</span>
 <span class="n">DEFAULT_TIMEOUT</span> <span class="o">=</span> <span class="mi">30</span>  <span class="c1"># Default timeout for nmcli commands (seconds)</span>
-<span class="n">CONNECT_TIMEOUT</span> <span class="o">=</span> <span class="mi">90</span>
+<span class="n">CONNECT_TIMEOUT</span> <span class="o">=</span> <span class="mi">90</span>  <span class="c1"># Timeout for nmcli commands that bring up a network (seconds)</span>
+<span class="c1"># Extra time to wait for nmcli to exit, beyond the time limit passed to nmcli (seconds)</span>
+<span class="n">EXTRA_TIMEOUT</span> <span class="o">=</span> <span class="mi">5</span>
 
 
 <span class="nd">@dataclasses</span><span class="o">.</span><span class="n">dataclass</span>
@@ -561,7 +676,7 @@
 
 
 <span class="k">async</span> <span class="k">def</span> <span class="nf">run_nmcli</span><span class="p">(</span><div class="mkapi-source-link" id="base_loom_server.nmcli_wifi.run_nmcli"><a href="../../../api/base_loom_server/nmcli_wifi/#base_loom_server.nmcli_wifi.run_nmcli" title="Go to docs">docs</a></div>
-    <span class="n">subcmd</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+    <span class="n">args</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span>
     <span class="o">*</span><span class="p">,</span>
     <span class="n">fields</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">(),</span>
     <span class="n">use_sudo</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
@@ -570,11 +685,12 @@
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;Run an nmcli command and return the results.</span>
 
 <span class="sd">    Args:</span>
-<span class="sd">        subcmd: The nmcli sub-command: everything after &quot;nmcli&quot; except</span>
-<span class="sd">            the --fields and --mode command-line options.</span>
+<span class="sd">        args: Arguments for the nmcli sub-command,</span>
+<span class="sd">            excluding the --fields and --mode options.</span>
 <span class="sd">        fields: The full names of fields to return. Case is ignored.</span>
 <span class="sd">        use_sudo: Run the command with sudo?</span>
 <span class="sd">        timeout: Time limit for the nmcli command (seconds).</span>
+<span class="sd">            Passed to nmcli, so that it normally times out by itself.</span>
 
 <span class="sd">    Returns:</span>
 <span class="sd">        datalist: a list of data dicts, one per set of fields</span>
@@ -583,16 +699,32 @@
 <span class="sd">            The values are the data for that field, with leading and trailing whitespace stripped.</span>
 
 <span class="sd">    Raises:</span>
-<span class="sd">        RuntimeError: if the command fails.</span>
+<span class="sd">        RuntimeError: if the command fails (including if nmcli times out).</span>
+<span class="sd">        TimeoutError: if nmcli does not exit in time.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
-    <span class="n">sudo_prefix</span> <span class="o">=</span> <span class="s2">&quot;sudo &quot;</span> <span class="k">if</span> <span class="n">use_sudo</span> <span class="k">else</span> <span class="s2">&quot;&quot;</span>
-    <span class="n">fields_str</span> <span class="o">=</span> <span class="s2">&quot;,&quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">field</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span> <span class="k">for</span> <span class="n">field</span> <span class="ow">in</span> <span class="n">fields</span><span class="p">)</span>
-    <span class="n">fields_args</span> <span class="o">=</span> <span class="sa">f</span><span class="s1">&#39; --fields &quot;</span><span class="si">{</span><span class="n">fields_str</span><span class="si">}</span><span class="s1">&quot; --mode multiline&#39;</span> <span class="k">if</span> <span class="n">fields</span> <span class="k">else</span> <span class="s2">&quot;&quot;</span>
+    <span class="n">command</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;sudo&quot;</span><span class="p">]</span> <span class="k">if</span> <span class="n">use_sudo</span> <span class="k">else</span> <span class="p">[]</span>
+    <span class="n">command</span><span class="o">.</span><span class="n">extend</span><span class="p">([</span><span class="s2">&quot;nmcli&quot;</span><span class="p">,</span> <span class="s2">&quot;--wait&quot;</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="nb">max</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">timeout</span><span class="p">)))])</span>
+    <span class="k">if</span> <span class="n">fields</span><span class="p">:</span>
+        <span class="n">command</span><span class="o">.</span><span class="n">extend</span><span class="p">([</span><span class="s2">&quot;--fields&quot;</span><span class="p">,</span> <span class="s2">&quot;,&quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">field</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span> <span class="k">for</span> <span class="n">field</span> <span class="ow">in</span> <span class="n">fields</span><span class="p">),</span> <span class="s2">&quot;--mode&quot;</span><span class="p">,</span> <span class="s2">&quot;multiline&quot;</span><span class="p">])</span>
+    <span class="n">command</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">args</span><span class="p">)</span>
     <span class="n">data_to_return</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]]</span> <span class="o">=</span> <span class="p">[]</span>
-    <span class="n">data_str</span> <span class="o">=</span> <span class="k">await</span> <span class="n">asyncio</span><span class="o">.</span><span class="n">wait_for</span><span class="p">(</span>
-        <span class="n">run_shell_command</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">sudo_prefix</span><span class="si">}</span><span class="s2">nmcli</span><span class="si">{</span><span class="n">fields_args</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">subcmd</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">),</span>
-        <span class="n">timeout</span><span class="o">=</span><span class="n">timeout</span><span class="p">,</span>
+    <span class="n">proc</span> <span class="o">=</span> <span class="k">await</span> <span class="n">asyncio</span><span class="o">.</span><span class="n">create_subprocess_exec</span><span class="p">(</span>
+        <span class="o">*</span><span class="n">command</span><span class="p">,</span>
+        <span class="n">stdout</span><span class="o">=</span><span class="n">asyncio</span><span class="o">.</span><span class="n">subprocess</span><span class="o">.</span><span class="n">PIPE</span><span class="p">,</span>
+        <span class="n">stderr</span><span class="o">=</span><span class="n">asyncio</span><span class="o">.</span><span class="n">subprocess</span><span class="o">.</span><span class="n">PIPE</span><span class="p">,</span>
     <span class="p">)</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">stdout</span><span class="p">,</span> <span class="n">stderr</span> <span class="o">=</span> <span class="k">await</span> <span class="n">asyncio</span><span class="o">.</span><span class="n">wait_for</span><span class="p">(</span><span class="n">proc</span><span class="o">.</span><span class="n">communicate</span><span class="p">(),</span> <span class="n">timeout</span><span class="o">=</span><span class="n">timeout</span> <span class="o">+</span> <span class="n">EXTRA_TIMEOUT</span><span class="p">)</span>
+    <span class="k">except</span> <span class="ne">TimeoutError</span><span class="p">:</span>
+        <span class="c1"># An ordinary user is not allowed to kill a process run with sudo.</span>
+        <span class="c1"># If so, leave it running, rather than hiding the timeout or waiting forever.</span>
+        <span class="k">with</span> <span class="n">contextlib</span><span class="o">.</span><span class="n">suppress</span><span class="p">(</span><span class="ne">PermissionError</span><span class="p">,</span> <span class="ne">ProcessLookupError</span><span class="p">):</span>
+            <span class="n">proc</span><span class="o">.</span><span class="n">kill</span><span class="p">()</span>
+            <span class="k">await</span> <span class="n">proc</span><span class="o">.</span><span class="n">wait</span><span class="p">()</span>
+        <span class="k">raise</span>
+    <span class="k">if</span> <span class="n">proc</span><span class="o">.</span><span class="n">returncode</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Command failed: </span><span class="si">{</span><span class="n">stderr</span><span class="o">.</span><span class="n">decode</span><span class="p">()</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="n">data_str</span> <span class="o">=</span> <span class="n">stdout</span><span class="o">.</span><span class="n">decode</span><span class="p">()</span>
     <span class="n">last_field</span> <span class="o">=</span> <span class="n">fields</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span> <span class="k">if</span> <span class="n">fields</span> <span class="k">else</span> <span class="s2">&quot;?&quot;</span>
     <span class="n">datadict</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">()</span>
     <span class="k">if</span> <span class="n">fields</span><span class="p">:</span>
@@ -616,8 +748,15 @@
         <span class="c1"># Already configured; nothing to do</span>
         <span class="k">return</span>
     <span class="k">await</span> <span class="n">run_nmcli</span><span class="p">(</span>
-        <span class="sa">f</span><span class="s1">&#39;connection modify &quot;</span><span class="si">{</span><span class="n">network</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s1">&quot; &#39;</span>
-        <span class="sa">f</span><span class="s2">&quot;connection.autoconnect yes connection.autoconnect-priority </span><span class="si">{</span><span class="n">HOTSPOT_PRIORITY</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span>
+        <span class="n">args</span><span class="o">=</span><span class="p">[</span>
+            <span class="s2">&quot;connection&quot;</span><span class="p">,</span>
+            <span class="s2">&quot;modify&quot;</span><span class="p">,</span>
+            <span class="n">network</span><span class="o">.</span><span class="n">name</span><span class="p">,</span>
+            <span class="s2">&quot;connection.autoconnect&quot;</span><span class="p">,</span>
+            <span class="s2">&quot;yes&quot;</span><span class="p">,</span>
+            <span class="s2">&quot;connection.autoconnect-priority&quot;</span><span class="p">,</span>
+            <span class="nb">str</span><span class="p">(</span><span class="n">priority</span><span class="p">),</span>
+        <span class="p">],</span>
         <span class="n">use_sudo</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
     <span class="p">)</span>
     <span class="n">network</span><span class="o">.</span><span class="n">autoconnect</span> <span class="o">=</span> <span class="kc">True</span>
@@ -629,7 +768,10 @@
     <span class="k">if</span> <span class="ow">not</span> <span class="n">network</span><span class="o">.</span><span class="n">autoconnect</span><span class="p">:</span>
         <span class="c1"># Already configured; nothing to do</span>
         <span class="k">return</span>
-    <span class="k">await</span> <span class="n">run_nmcli</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;connection modify &quot;</span><span class="si">{</span><span class="n">network</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s1">&quot; connection.autoconnect no&#39;</span><span class="p">,</span> <span class="n">use_sudo</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="k">await</span> <span class="n">run_nmcli</span><span class="p">(</span>
+        <span class="n">args</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;connection&quot;</span><span class="p">,</span> <span class="s2">&quot;modify&quot;</span><span class="p">,</span> <span class="n">network</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="s2">&quot;connection.autoconnect&quot;</span><span class="p">,</span> <span class="s2">&quot;no&quot;</span><span class="p">],</span>
+        <span class="n">use_sudo</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+    <span class="p">)</span>
     <span class="n">network</span><span class="o">.</span><span class="n">autoconnect</span> <span class="o">=</span> <span class="kc">False</span>
 
 
@@ -640,7 +782,7 @@
 <span class="sd">        A dict of ssid: known network info</span>
 <span class="sd">    &quot;&quot;&quot;</span>
     <span class="n">known_networks_dicts</span> <span class="o">=</span> <span class="k">await</span> <span class="n">run_nmcli</span><span class="p">(</span>
-        <span class="n">subcmd</span><span class="o">=</span><span class="s2">&quot;connection show&quot;</span><span class="p">,</span>
+        <span class="n">args</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;connection&quot;</span><span class="p">,</span> <span class="s2">&quot;show&quot;</span><span class="p">],</span>
         <span class="n">fields</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;name&quot;</span><span class="p">,</span> <span class="s2">&quot;type&quot;</span><span class="p">,</span> <span class="s2">&quot;active&quot;</span><span class="p">,</span> <span class="s2">&quot;autoconnect&quot;</span><span class="p">,</span> <span class="s2">&quot;autoconnect-priority&quot;</span><span class="p">],</span>
     <span class="p">)</span>
     <span class="n">known_networks</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">KnownNetwork</span><span class="p">]</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">()</span>
@@ -649,7 +791,7 @@
         <span class="k">if</span> <span class="n">network_dict</span><span class="p">[</span><span class="s2">&quot;type&quot;</span><span class="p">]</span> <span class="o">!=</span> <span class="s2">&quot;wifi&quot;</span><span class="p">:</span>
             <span class="k">continue</span>
         <span class="n">extra_data</span> <span class="o">=</span> <span class="k">await</span> <span class="n">run_nmcli</span><span class="p">(</span>
-            <span class="n">subcmd</span><span class="o">=</span><span class="sa">f</span><span class="s1">&#39;connection show &quot;</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s1">&quot;&#39;</span><span class="p">,</span>
+            <span class="n">args</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;connection&quot;</span><span class="p">,</span> <span class="s2">&quot;show&quot;</span><span class="p">,</span> <span class="n">name</span><span class="p">],</span>
             <span class="n">fields</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;802-11-wireless.mode&quot;</span><span class="p">,</span> <span class="s2">&quot;802-11-wireless.ssid&quot;</span><span class="p">],</span>
         <span class="p">)</span>
         <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">extra_data</span><span class="p">)</span> <span class="o">!=</span> <span class="mi">1</span><span class="p">:</span>
@@ -675,8 +817,10 @@
 
 <span class="sd">    Using sudo is necessary in order to see unknown networks.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
-    <span class="n">suffix</span> <span class="o">=</span> <span class="s2">&quot; --rescan yes&quot;</span> <span class="k">if</span> <span class="n">rescan</span> <span class="k">else</span> <span class="s2">&quot;&quot;</span>
-    <span class="n">wifi_dicts</span> <span class="o">=</span> <span class="k">await</span> <span class="n">run_nmcli</span><span class="p">(</span><span class="n">subcmd</span><span class="o">=</span><span class="sa">f</span><span class="s2">&quot;device wifi list</span><span class="si">{</span><span class="n">suffix</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">fields</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;ssid&quot;</span><span class="p">],</span> <span class="n">use_sudo</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="n">args</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;device&quot;</span><span class="p">,</span> <span class="s2">&quot;wifi&quot;</span><span class="p">,</span> <span class="s2">&quot;list&quot;</span><span class="p">]</span>
+    <span class="k">if</span> <span class="n">rescan</span><span class="p">:</span>
+        <span class="n">args</span><span class="o">.</span><span class="n">extend</span><span class="p">([</span><span class="s2">&quot;--rescan&quot;</span><span class="p">,</span> <span class="s2">&quot;yes&quot;</span><span class="p">])</span>
+    <span class="n">wifi_dicts</span> <span class="o">=</span> <span class="k">await</span> <span class="n">run_nmcli</span><span class="p">(</span><span class="n">args</span><span class="o">=</span><span class="n">args</span><span class="p">,</span> <span class="n">fields</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;ssid&quot;</span><span class="p">],</span> <span class="n">use_sudo</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
     <span class="c1"># Use a dict as an intermediate representation to eliminate duplicates</span>
     <span class="k">return</span> <span class="nb">list</span><span class="p">({</span><span class="n">data</span><span class="p">[</span><span class="s2">&quot;ssid&quot;</span><span class="p">]:</span> <span class="kc">None</span> <span class="k">for</span> <span class="n">data</span> <span class="ow">in</span> <span class="n">wifi_dicts</span> <span class="k">if</span> <span class="n">data</span><span class="p">[</span><span class="s2">&quot;ssid&quot;</span><span class="p">]</span> <span class="o">!=</span> <span class="s2">&quot;--&quot;</span><span class="p">}</span><span class="o">.</span><span class="n">keys</span><span class="p">())</span>
 
@@ -703,8 +847,11 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">update_detected_task</span><span class="o">.</span><span class="n">set_result</span><span class="p">(</span><span class="kc">None</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">update_known_task</span><span class="p">:</span> <span class="n">asyncio</span><span class="o">.</span><span class="n">Future</span> <span class="o">=</span> <span class="n">asyncio</span><span class="o">.</span><span class="n">Future</span><span class="p">()</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">update_known_task</span><span class="o">.</span><span class="n">set_result</span><span class="p">(</span><span class="kc">None</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">use_network_task</span><span class="p">:</span> <span class="n">asyncio</span><span class="o">.</span><span class="n">Future</span> <span class="o">=</span> <span class="n">asyncio</span><span class="o">.</span><span class="n">Future</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">use_network_task</span><span class="o">.</span><span class="n">set_result</span><span class="p">(</span><span class="kc">None</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">callback_task</span><span class="p">:</span> <span class="n">asyncio</span><span class="o">.</span><span class="n">Future</span> <span class="o">=</span> <span class="n">asyncio</span><span class="o">.</span><span class="n">Future</span><span class="p">()</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">callback_task</span><span class="o">.</span><span class="n">set_result</span><span class="p">(</span><span class="kc">None</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">callback_needed</span> <span class="o">=</span> <span class="kc">False</span>  <span class="c1"># Is there new data to report?</span>
 
     <span class="k">def</span> <span class="nf">start_updating_all</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">rescan</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span><div class="mkapi-source-link" id="base_loom_server.nmcli_wifi.WiFiManager.start_updating_all"><a href="../../../api/base_loom_server/nmcli_wifi/#base_loom_server.nmcli_wifi.WiFiManager.start_updating_all" title="Go to docs">docs</a></div>
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;Start updating detected and known networks.&quot;&quot;&quot;</span>
@@ -744,7 +891,7 @@
 
 <span class="sd">        Do not touch self.known_networks.</span>
 <span class="sd">        &quot;&quot;&quot;</span>
-        <span class="k">await</span> <span class="n">run_nmcli</span><span class="p">(</span><span class="n">subcmd</span><span class="o">=</span><span class="sa">f</span><span class="s1">&#39;connection delete &quot;</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s1">&quot;&#39;</span><span class="p">,</span> <span class="n">use_sudo</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+        <span class="k">await</span> <span class="n">run_nmcli</span><span class="p">(</span><span class="n">args</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;connection&quot;</span><span class="p">,</span> <span class="s2">&quot;delete&quot;</span><span class="p">,</span> <span class="n">name</span><span class="p">],</span> <span class="n">use_sudo</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">start_updating_all</span><span class="p">()</span>
         <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">update_known_task</span>
 
@@ -752,7 +899,7 @@
 <span class="w">        </span><span class="sd">&quot;&quot;&quot;Bring up the specified network.&quot;&quot;&quot;</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">log</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;WiFiManager: bring up network SSID=</span><span class="si">{</span><span class="n">network</span><span class="o">.</span><span class="n">ssid</span><span class="si">!r}</span><span class="s2">, name=</span><span class="si">{</span><span class="n">network</span><span class="o">.</span><span class="n">name</span><span class="si">!r}</span><span class="s2">&quot;</span><span class="p">)</span>
         <span class="n">t0</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">monotonic</span><span class="p">()</span>
-        <span class="k">await</span> <span class="n">run_nmcli</span><span class="p">(</span><span class="n">subcmd</span><span class="o">=</span><span class="sa">f</span><span class="s1">&#39;connection up &quot;</span><span class="si">{</span><span class="n">network</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s1">&quot;&#39;</span><span class="p">,</span> <span class="n">use_sudo</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+        <span class="k">await</span> <span class="n">run_nmcli</span><span class="p">(</span><span class="n">args</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;connection&quot;</span><span class="p">,</span> <span class="s2">&quot;up&quot;</span><span class="p">,</span> <span class="n">network</span><span class="o">.</span><span class="n">name</span><span class="p">],</span> <span class="n">use_sudo</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">timeout</span><span class="o">=</span><span class="n">CONNECT_TIMEOUT</span><span class="p">)</span>
         <span class="n">dt</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">monotonic</span><span class="p">()</span> <span class="o">-</span> <span class="n">t0</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">log</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;WiFiManager: success; network is up: SSID=</span><span class="si">{</span><span class="n">network</span><span class="o">.</span><span class="n">ssid</span><span class="si">!r}</span><span class="s2">, name=</span><span class="si">{</span><span class="n">network</span><span class="o">.</span><span class="n">name</span><span class="si">!r}</span><span class="s2">&quot;</span><span class="p">)</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">verbose</span><span class="p">:</span>
@@ -777,15 +924,57 @@
 <span class="sd">        in which case registr it first), because if it cannot be brought up</span>
 <span class="sd">        then no other changes should be made.</span>
 
+<span class="sd">        The work is done in a separate task that keeps running if this call is cancelled,</span>
+<span class="sd">        because changing networks usually disconnects the client, and the server</span>
+<span class="sd">        cancels the current command when the client reconnects.</span>
+<span class="sd">        If a network change is already in progress, wait for it to finish first.</span>
+
 <span class="sd">        Args:</span>
 <span class="sd">            ssid: Network SSID.</span>
 <span class="sd">            password: Password. Ignored if the named network is known.</span>
 <span class="sd">                Note: to change the password of a known network, you must</span>
 <span class="sd">                first forget it, then connect to it as an unknown network.</span>
 <span class="sd">        &quot;&quot;&quot;</span>
-        <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">update_known_task</span><span class="o">.</span><span class="n">done</span><span class="p">():</span>
+        <span class="c1"># Use asyncio.wait instead of awaiting the task directly,</span>
+        <span class="c1"># because that would raise the task&#39;s exception here,</span>
+        <span class="c1"># and cancelling this call would cancel the task.</span>
+        <span class="c1"># The while loop is insurance against race conditions,</span>
+        <span class="c1"># for the unlikely case that more than one call is pending.</span>
+        <span class="k">while</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">use_network_task</span><span class="o">.</span><span class="n">done</span><span class="p">():</span>
+            <span class="k">await</span> <span class="n">asyncio</span><span class="o">.</span><span class="n">wait</span><span class="p">([</span><span class="bp">self</span><span class="o">.</span><span class="n">use_network_task</span><span class="p">])</span>
+        <span class="n">task</span> <span class="o">=</span> <span class="n">asyncio</span><span class="o">.</span><span class="n">create_task</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_use_network</span><span class="p">(</span><span class="n">ssid</span><span class="o">=</span><span class="n">ssid</span><span class="p">,</span> <span class="n">password</span><span class="o">=</span><span class="n">password</span><span class="p">))</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">use_network_task</span> <span class="o">=</span> <span class="n">task</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="k">await</span> <span class="n">asyncio</span><span class="o">.</span><span class="n">shield</span><span class="p">(</span><span class="n">task</span><span class="p">)</span>
+        <span class="k">except</span> <span class="n">asyncio</span><span class="o">.</span><span class="n">CancelledError</span><span class="p">:</span>
+            <span class="c1"># Nobody is waiting for the result, so make sure that failure is logged.</span>
+            <span class="n">task</span><span class="o">.</span><span class="n">add_done_callback</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_log_use_network_failure</span><span class="p">)</span>
+            <span class="k">raise</span>
+
+    <span class="k">def</span> <span class="nf">_log_use_network_failure</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">task</span><span class="p">:</span> <span class="n">asyncio</span><span class="o">.</span><span class="n">Future</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Log the exception raised by a use_network task, if any.&quot;&quot;&quot;</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">task</span><span class="o">.</span><span class="n">cancelled</span><span class="p">()</span> <span class="ow">and</span> <span class="p">(</span><span class="n">exception</span> <span class="o">:=</span> <span class="n">task</span><span class="o">.</span><span class="n">exception</span><span class="p">())</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">log</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;WiFiManager: failed to change networks: </span><span class="si">{</span><span class="n">exception</span><span class="si">!r}</span><span class="s2">&quot;</span><span class="p">)</span>
+
+    <span class="k">async</span> <span class="k">def</span> <span class="nf">_use_network</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">ssid</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">password</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Implement use_network.&quot;&quot;&quot;</span>
+        <span class="c1"># If the most recent update failed then self.known_networks is empty.</span>
+        <span class="c1"># Try again, because treating a known network as unknown</span>
+        <span class="c1"># may result in deleting it.</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">update_known_task</span><span class="o">.</span><span class="n">done</span><span class="p">()</span> <span class="ow">and</span> <span class="p">(</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">update_known_task</span><span class="o">.</span><span class="n">cancelled</span><span class="p">()</span> <span class="ow">or</span> <span class="bp">self</span><span class="o">.</span><span class="n">update_known_task</span><span class="o">.</span><span class="n">exception</span><span class="p">()</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+        <span class="p">):</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">start_updating_known</span><span class="p">()</span>
+        <span class="c1"># Await the update task directly (instead of using asyncio.wait)</span>
+        <span class="c1"># so if the update task fails, the attempt to change network fails.</span>
+        <span class="c1"># The loop is needed because a client that connects may start another update.</span>
+        <span class="k">while</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">update_known_task</span><span class="o">.</span><span class="n">done</span><span class="p">():</span>
             <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">update_known_task</span>
-        <span class="n">network_to_use</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">known_networks</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">ssid</span><span class="p">)</span>
+
+        <span class="c1"># Make a copy of self.known_networks, because it is reset</span>
+        <span class="c1"># if a client connects while this runs.</span>
+        <span class="n">known_networks</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">known_networks</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+        <span class="n">network_to_use</span> <span class="o">=</span> <span class="n">known_networks</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">ssid</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">network_to_use</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">verbose</span><span class="p">:</span>
                 <span class="bp">self</span><span class="o">.</span><span class="n">log</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;WiFiManager: use unknown network SSID=</span><span class="si">{</span><span class="n">ssid</span><span class="si">!r}</span><span class="s2">&quot;</span><span class="p">)</span>
@@ -800,7 +989,7 @@
             <span class="p">)</span>
             <span class="k">try</span><span class="p">:</span>
                 <span class="k">await</span> <span class="n">run_nmcli</span><span class="p">(</span>
-                    <span class="sa">f</span><span class="s1">&#39;device wifi connect &quot;</span><span class="si">{</span><span class="n">ssid</span><span class="si">}</span><span class="s1">&quot; password &quot;</span><span class="si">{</span><span class="n">password</span><span class="si">}</span><span class="s1">&quot;&#39;</span><span class="p">,</span>
+                    <span class="p">[</span><span class="s2">&quot;device&quot;</span><span class="p">,</span> <span class="s2">&quot;wifi&quot;</span><span class="p">,</span> <span class="s2">&quot;connect&quot;</span><span class="p">,</span> <span class="n">ssid</span><span class="p">,</span> <span class="s2">&quot;password&quot;</span><span class="p">,</span> <span class="n">password</span><span class="p">],</span>
                     <span class="n">use_sudo</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
                     <span class="n">timeout</span><span class="o">=</span><span class="n">CONNECT_TIMEOUT</span><span class="p">,</span>
                 <span class="p">)</span>
@@ -811,7 +1000,12 @@
                     <span class="bp">self</span><span class="o">.</span><span class="n">log</span><span class="o">.</span><span class="n">info</span><span class="p">(</span>
                         <span class="sa">f</span><span class="s2">&quot;WiFiManager: failed to connect to unknown network SSID=</span><span class="si">{</span><span class="n">ssid</span><span class="si">}</span><span class="s2"> so forget it&quot;</span>
                     <span class="p">)</span>
-                <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">basic_forget_network</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="n">ssid</span><span class="p">)</span>
+                <span class="k">try</span><span class="p">:</span>
+                    <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">basic_forget_network</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="n">ssid</span><span class="p">)</span>
+                <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+                    <span class="c1"># There may be nothing to forget. Log this, instead of raising it,</span>
+                    <span class="c1"># so the user sees the reason the connection failed.</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">log</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;WiFiManager: could not forget network SSID=</span><span class="si">{</span><span class="n">ssid</span><span class="si">!r}</span><span class="s2">: </span><span class="si">{</span><span class="n">e</span><span class="si">!r}</span><span class="s2">&quot;</span><span class="p">)</span>
                 <span class="k">raise</span>
             <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">bring_up_network</span><span class="p">(</span><span class="n">network_to_use</span><span class="p">)</span>
             <span class="k">await</span> <span class="n">enable_autoconnect</span><span class="p">(</span><span class="n">network_to_use</span><span class="p">)</span>
@@ -819,7 +1013,7 @@
             <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">verbose</span><span class="p">:</span>
                 <span class="bp">self</span><span class="o">.</span><span class="n">log</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;WiFiManager: use hotspot SSID=</span><span class="si">{</span><span class="n">ssid</span><span class="si">!r}</span><span class="s2"> name=</span><span class="si">{</span><span class="n">network_to_use</span><span class="o">.</span><span class="n">name</span><span class="si">!r}</span><span class="s2">&quot;</span><span class="p">)</span>
             <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">bring_up_network</span><span class="p">(</span><span class="n">network_to_use</span><span class="p">)</span>
-            <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">known_networks</span><span class="o">.</span><span class="n">values</span><span class="p">():</span>
+            <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">known_networks</span><span class="o">.</span><span class="n">values</span><span class="p">():</span>
                 <span class="k">if</span> <span class="n">n</span><span class="o">.</span><span class="n">ssid</span> <span class="o">==</span> <span class="n">ssid</span><span class="p">:</span>
                     <span class="k">await</span> <span class="n">enable_autoconnect</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
                 <span class="k">else</span><span class="p">:</span>
@@ -828,22 +1022,27 @@
             <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">verbose</span><span class="p">:</span>
                 <span class="bp">self</span><span class="o">.</span><span class="n">log</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;WiFiManager: use known network SSID=</span><span class="si">{</span><span class="n">ssid</span><span class="si">!r}</span><span class="s2">&quot;</span><span class="p">)</span>
             <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">bring_up_network</span><span class="p">(</span><span class="n">network_to_use</span><span class="p">)</span>
+
             <span class="c1"># Figure out which hotspot to use as a fallback:</span>
             <span class="c1"># * The preferred choice is the first hotspot seen that is set to autoconnect.</span>
             <span class="c1"># * The less favored choice is the first hotspot seen.</span>
             <span class="c1"># * The last choice is that there is no hotspot to fall back to.</span>
             <span class="n">fallback_hotspot_name</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span>
             <span class="n">first_hotspot_name</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span>
-            <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">known_networks</span><span class="o">.</span><span class="n">values</span><span class="p">():</span>
+            <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">known_networks</span><span class="o">.</span><span class="n">values</span><span class="p">():</span>
                 <span class="k">if</span> <span class="n">n</span><span class="o">.</span><span class="n">is_hotspot</span><span class="p">:</span>
-                    <span class="k">if</span> <span class="n">first_hotspot_name</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                    <span class="k">if</span> <span class="ow">not</span> <span class="n">first_hotspot_name</span><span class="p">:</span>
                         <span class="n">first_hotspot_name</span> <span class="o">=</span> <span class="n">n</span><span class="o">.</span><span class="n">name</span>
                     <span class="k">if</span> <span class="n">n</span><span class="o">.</span><span class="n">autoconnect</span><span class="p">:</span>
                         <span class="n">fallback_hotspot_name</span> <span class="o">=</span> <span class="n">n</span><span class="o">.</span><span class="n">name</span>
                         <span class="k">break</span>
             <span class="k">if</span> <span class="ow">not</span> <span class="n">fallback_hotspot_name</span><span class="p">:</span>
                 <span class="n">fallback_hotspot_name</span> <span class="o">=</span> <span class="n">first_hotspot_name</span>
-            <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">known_networks</span><span class="o">.</span><span class="n">values</span><span class="p">():</span>
+
+            <span class="c1"># Enable autoconnect for the chosen network and</span>
+            <span class="c1"># the fallback hotspot (if any).</span>
+            <span class="c1"># Disable autocnnect for all other known networks.</span>
+            <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">known_networks</span><span class="o">.</span><span class="n">values</span><span class="p">():</span>
                 <span class="k">if</span> <span class="n">n</span><span class="o">.</span><span class="n">ssid</span> <span class="o">==</span> <span class="n">ssid</span><span class="p">:</span>
                     <span class="k">await</span> <span class="n">enable_autoconnect</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
                 <span class="k">elif</span> <span class="n">n</span><span class="o">.</span><span class="n">is_hotspot</span> <span class="ow">and</span> <span class="n">n</span><span class="o">.</span><span class="n">name</span> <span class="o">==</span> <span class="n">fallback_hotspot_name</span><span class="p">:</span>
@@ -853,7 +1052,12 @@
                         <span class="p">)</span>
                     <span class="k">await</span> <span class="n">enable_autoconnect</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
                 <span class="k">else</span><span class="p">:</span>
-                    <span class="k">await</span> <span class="n">disable_autoconnect</span><span class="p">(</span><span class="n">network_to_use</span><span class="p">)</span>
+                    <span class="k">await</span> <span class="n">disable_autoconnect</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
+
+        <span class="c1"># If an update is already running, it may have read obsolete data.</span>
+        <span class="c1"># Wait for it to finish, then start a new update.</span>
+        <span class="k">while</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">update_known_task</span><span class="o">.</span><span class="n">done</span><span class="p">():</span>
+            <span class="k">await</span> <span class="n">asyncio</span><span class="o">.</span><span class="n">wait</span><span class="p">([</span><span class="bp">self</span><span class="o">.</span><span class="n">update_known_task</span><span class="p">])</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">start_updating_known</span><span class="p">()</span>
         <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">update_known_task</span>
 
@@ -864,7 +1068,12 @@
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">verbose</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">log</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;WiFiManager: get nmcli configuration&quot;</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">known_networks</span> <span class="o">=</span> <span class="k">await</span> <span class="n">get_known_networks</span><span class="p">()</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">known_networks</span> <span class="o">=</span> <span class="k">await</span> <span class="n">get_known_networks</span><span class="p">()</span>
+        <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">log</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;WiFiManager: failed to get known networks: </span><span class="si">{</span><span class="n">e</span><span class="si">!r}</span><span class="s2">&quot;</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">call_callback_shortly</span><span class="p">()</span>
+            <span class="k">raise</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">call_callback_shortly</span><span class="p">()</span>
 
     <span class="k">async</span> <span class="k">def</span> <span class="nf">_update_detected</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">rescan</span><span class="p">:</span> <span class="nb">bool</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
@@ -874,7 +1083,12 @@
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">verbose</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">log</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">&quot;WiFiManager: scan for networks&quot;</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">detected_network_ssids</span> <span class="o">=</span> <span class="k">await</span> <span class="n">scan_for_networks</span><span class="p">(</span><span class="n">rescan</span><span class="o">=</span><span class="n">rescan</span><span class="p">)</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">detected_network_ssids</span> <span class="o">=</span> <span class="k">await</span> <span class="n">scan_for_networks</span><span class="p">(</span><span class="n">rescan</span><span class="o">=</span><span class="n">rescan</span><span class="p">)</span>
+        <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">log</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;WiFiManager: failed to scan for networks: </span><span class="si">{</span><span class="n">e</span><span class="si">!r}</span><span class="s2">&quot;</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">call_callback_shortly</span><span class="p">()</span>
+            <span class="k">raise</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">call_callback_shortly</span><span class="p">()</span>
 
     <span class="k">def</span> <span class="nf">call_callback_shortly</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span><div class="mkapi-source-link" id="base_loom_server.nmcli_wifi.WiFiManager.call_callback_shortly"><a href="../../../api/base_loom_server/nmcli_wifi/#base_loom_server.nmcli_wifi.WiFiManager.call_callback_shortly" title="Go to docs">docs</a></div>
@@ -882,18 +1096,30 @@
 
 <span class="sd">        Intended to allow an update method to trigger the callback</span>
 <span class="sd">        *after* the associated update task is done.</span>
+
+<span class="sd">        If the callback is already running, it will be called again when it finishes,</span>
+<span class="sd">        so that the most recent data is always reported.</span>
 <span class="sd">        &quot;&quot;&quot;</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">callback_needed</span> <span class="o">=</span> <span class="kc">True</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">callback_task</span><span class="o">.</span><span class="n">done</span><span class="p">():</span>
             <span class="k">return</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">callback_task</span> <span class="o">=</span> <span class="n">asyncio</span><span class="o">.</span><span class="n">create_task</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">call_callback</span><span class="p">())</span>
 
     <span class="k">async</span> <span class="k">def</span> <span class="nf">call_callback</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span><div class="mkapi-source-link" id="base_loom_server.nmcli_wifi.WiFiManager.call_callback"><a href="../../../api/base_loom_server/nmcli_wifi/#base_loom_server.nmcli_wifi.WiFiManager.call_callback" title="Go to docs">docs</a></div>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Call the callback function after purging known networks from detected networks.&quot;&quot;&quot;</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">detected_network_ssids</span> <span class="o">=</span> <span class="p">[</span>
-            <span class="n">name</span> <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">detected_network_ssids</span> <span class="k">if</span> <span class="n">name</span> <span class="ow">not</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">known_networks</span>
-        <span class="p">]</span>
-        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">callback</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">callback</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
+<span class="w">        </span><span class="sd">&quot;&quot;&quot;Call the callback function after purging known networks from detected networks.</span>
+
+<span class="sd">        Repeat until there is no new data to report.</span>
+<span class="sd">        &quot;&quot;&quot;</span>
+        <span class="k">while</span> <span class="bp">self</span><span class="o">.</span><span class="n">callback_needed</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">callback_needed</span> <span class="o">=</span> <span class="kc">False</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">detected_network_ssids</span> <span class="o">=</span> <span class="p">[</span>
+                <span class="n">name</span> <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">detected_network_ssids</span> <span class="k">if</span> <span class="n">name</span> <span class="ow">not</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">known_networks</span>
+            <span class="p">]</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">callback</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="k">try</span><span class="p">:</span>
+                    <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">callback</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
+                <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">log</span><span class="o">.</span><span class="n">exception</span><span class="p">(</span><span class="s2">&quot;WiFiManager: callback failed&quot;</span><span class="p">)</span>
 </code></pre></div></td></tr></table></div>
 
               

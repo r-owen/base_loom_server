@@ -388,16 +388,17 @@ If you plan to run macOS or Windows headless I'll leave it to you to find the in
 <p>Create a hotspot and configure it to auto-start,
     where <code>&lt;hotspot-name&gt;</code> and <code>&lt;hotspot-password&gt;</code> are the desired WiFi network name and password of the hotspot:</p>
 <pre><code>sudo nmcli device wifi hotspot ifname wlan0 ssid &lt;hotspot-name&gt; password &lt;hotspot-password&gt;
-sudo nmcli connection modify &lt;hotspot-name&gt; connection.autoconnect yes connection.autoconnect-priority 100
+sudo nmcli connection modify &lt;hotspot-name&gt; connection.autoconnect yes connection.autoconnect-priority 50
 </code></pre>
 </li>
 <li>
 <p>If you want the loom server to connect to your own WiFI, set it up as follows,
     where <code>&lt;wifi-name&gt;</code> and <code>&lt;wifi-password&gt;</code> are the name and password of of your WiFI network:</p>
 <pre><code>sudo nmcli device wifi connect &lt;wifi-name&gt; password &lt;wifi-password&gt;
-sudo nmcli connection modify &lt;wifi-name&gt; connection.autoconnect yes connection.autoconnect-priority 50
+sudo nmcli connection modify &lt;wifi-name&gt; connection.autoconnect yes connection.autoconnect-priority 100
 </code></pre>
-<p>Note: a connection with lower numeric priority is tried first.</p>
+<p>Note: a connection with higher numeric priority is tried first.
+(The documentation for base_loom_server 1.2.7 and earlier had that backwards).</p>
 </li>
 <li>
 <p>Bring up the preferred connection:</p>

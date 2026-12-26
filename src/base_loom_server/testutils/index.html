@@ -2105,7 +2105,8 @@
 <span class="normal">1938</span>
 <span class="normal">1939</span>
 <span class="normal">1940</span>
-<span class="normal">1941</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="kn">import</span> <span class="nn">base64</span>
+<span class="normal">1941</span>
+<span class="normal">1942</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="kn">import</span> <span class="nn">base64</span>
 <span class="kn">import</span> <span class="nn">contextlib</span>
 <span class="kn">import</span> <span class="nn">copy</span>
 <span class="kn">import</span> <span class="nn">dataclasses</span>
@@ -2148,6 +2149,7 @@
 <span class="n">ALL_PATTERN_PATHS</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">pathlib</span><span class="o">.</span><span class="n">Path</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
     <span class="o">*</span><span class="n">TEST_DATA_FILES</span><span class="o">.</span><span class="n">glob</span><span class="p">(</span><span class="s2">&quot;*.wif&quot;</span><span class="p">),</span>  <span class="c1"># type: ignore[attr-defined]</span>
     <span class="o">*</span><span class="n">TEST_DATA_FILES</span><span class="o">.</span><span class="n">glob</span><span class="p">(</span><span class="s2">&quot;*.dtx&quot;</span><span class="p">),</span>  <span class="c1"># type: ignore[attr-defined]</span>
+    <span class="o">*</span><span class="n">TEST_DATA_FILES</span><span class="o">.</span><span class="n">glob</span><span class="p">(</span><span class="s2">&quot;*.twa&quot;</span><span class="p">),</span>  <span class="c1"># type: ignore[attr-defined]</span>
     <span class="o">*</span><span class="n">TEST_DATA_FILES</span><span class="o">.</span><span class="n">glob</span><span class="p">(</span><span class="s2">&quot;*.wpo&quot;</span><span class="p">),</span>  <span class="c1"># type: ignore[attr-defined]</span>
 <span class="p">)</span>
 
@@ -2667,7 +2669,7 @@
 <span class="sd">                is ignored).</span>
 <span class="sd">        &quot;&quot;&quot;</span>
         <span class="n">suffix</span> <span class="o">=</span> <span class="n">pathlib</span><span class="o">.</span><span class="n">Path</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">filepath</span><span class="p">))</span><span class="o">.</span><span class="n">suffix</span>
-        <span class="k">if</span> <span class="n">suffix</span> <span class="o">==</span> <span class="s2">&quot;.wpo&quot;</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">suffix</span> <span class="ow">in</span> <span class="p">{</span><span class="s2">&quot;.twa&quot;</span><span class="p">,</span> <span class="s2">&quot;.wpo&quot;</span><span class="p">}:</span>
             <span class="n">raw_data</span> <span class="o">=</span> <span class="n">filepath</span><span class="o">.</span><span class="n">read_bytes</span><span class="p">()</span>
             <span class="n">data</span> <span class="o">=</span> <span class="n">base64</span><span class="o">.</span><span class="n">b64encode</span><span class="p">(</span><span class="n">raw_data</span><span class="p">)</span><span class="o">.</span><span class="n">decode</span><span class="p">(</span><span class="s2">&quot;ascii&quot;</span><span class="p">)</span>
         <span class="k">else</span><span class="p">:</span>

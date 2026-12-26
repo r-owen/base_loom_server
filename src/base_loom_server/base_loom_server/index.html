@@ -1658,14 +1658,7 @@
 <span class="normal">1491</span>
 <span class="normal">1492</span>
 <span class="normal">1493</span>
-<span class="normal">1494</span>
-<span class="normal">1495</span>
-<span class="normal">1496</span>
-<span class="normal">1497</span>
-<span class="normal">1498</span>
-<span class="normal">1499</span>
-<span class="normal">1500</span>
-<span class="normal">1501</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="kn">from</span> <span class="nn">__future__</span> <span class="kn">import</span> <span class="n">annotations</span>
+<span class="normal">1494</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="kn">from</span> <span class="nn">__future__</span> <span class="kn">import</span> <span class="n">annotations</span>
 
 <span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;BaseLoomServer&quot;</span><span class="p">,</span> <span class="s2">&quot;DEFAULT_DATABASE_PATH&quot;</span><span class="p">,</span> <span class="s2">&quot;MOCK_PORT_NAME&quot;</span><span class="p">]</span>
 
@@ -1693,7 +1686,7 @@
 <span class="kn">from</span> <span class="nn">.pattern_database</span> <span class="kn">import</span> <span class="n">PatternDatabase</span>
 <span class="kn">from</span> <span class="nn">.reduced_pattern</span> <span class="kn">import</span> <span class="n">DEFAULT_THREAD_GROUP_SIZE</span><span class="p">,</span> <span class="n">ReducedPattern</span><span class="p">,</span> <span class="n">reduced_pattern_from_pattern_data</span>
 <span class="kn">from</span> <span class="nn">.translations</span> <span class="kn">import</span> <span class="n">get_language_names</span><span class="p">,</span> <span class="n">get_translation_dict</span>
-<span class="kn">from</span> <span class="nn">.utils</span> <span class="kn">import</span> <span class="n">compute_num_within_and_repeats</span><span class="p">,</span> <span class="n">compute_total_num</span><span class="p">,</span> <span class="n">get_version</span>
+<span class="kn">from</span> <span class="nn">.utils</span> <span class="kn">import</span> <span class="n">compute_num_within_and_repeats</span><span class="p">,</span> <span class="n">compute_total_num</span><span class="p">,</span> <span class="n">get_version</span><span class="p">,</span> <span class="n">str_from_task</span>
 
 <span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
     <span class="kn">from</span> <span class="nn">.base_mock_loom</span> <span class="kn">import</span> <span class="n">BaseMockLoom</span>
@@ -1707,8 +1700,8 @@
 
 <span class="n">MAX_THREAD_GROUP_SIZE</span> <span class="o">=</span> <span class="mi">10</span>
 
-<span class="c1"># Maximum weaving pattern data to log</span>
-<span class="n">MAX_LOG_PATTERN_LEN</span> <span class="o">=</span> <span class="mi">100</span>
+<span class="c1"># Approximate maximum message length for informational replies and logging.</span>
+<span class="n">MAX_LOG_LENGTH</span> <span class="o">=</span> <span class="mi">100</span>
 
 
 <span class="n">MOCK_PORT_NAME</span> <span class="o">=</span> <span class="s2">&quot;mock&quot;</span>
@@ -1733,18 +1726,9 @@
     <span class="k">pass</span>
 
 
-<span class="k">def</span> <span class="nf">str_from_task</span><span class="p">(</span><span class="n">task</span><span class="p">:</span> <span class="n">asyncio</span><span class="o">.</span><span class="n">Future</span><span class="p">,</span> <span class="n">running_text</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span><div class="mkapi-source-link" id="base_loom_server.base_loom_server.str_from_task"><a href="../../../api/base_loom_server/base_loom_server/#base_loom_server.base_loom_server.str_from_task" title="Go to docs">docs</a></div>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Return an English description of the state of a task.</span>
-
-<span class="sd">    Return:</span>
-<span class="sd">        running_text if the task is running, &quot;&quot; if the task succeeded,</span>
-<span class="sd">        or str(exception) if the task failed.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
-    <span class="k">if</span> <span class="ow">not</span> <span class="n">task</span><span class="o">.</span><span class="n">done</span><span class="p">():</span>
-        <span class="k">return</span> <span class="n">running_text</span>
-    <span class="k">if</span> <span class="n">task</span><span class="o">.</span><span class="n">exception</span><span class="p">()</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="k">return</span> <span class="nb">str</span><span class="p">(</span><span class="n">task</span><span class="o">.</span><span class="n">exception</span><span class="p">())</span>
-    <span class="k">return</span> <span class="s2">&quot;&quot;</span>
+<span class="k">def</span> <span class="nf">mask_password</span><span class="p">(</span><span class="n">data</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]:</span><div class="mkapi-source-link" id="base_loom_server.base_loom_server.mask_password"><a href="../../../api/base_loom_server/base_loom_server/#base_loom_server.base_loom_server.mask_password" title="Go to docs">docs</a></div>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;Return a copy of a command dict that is safe to log, with the `password` (if any) masked.&quot;&quot;&quot;</span>
+    <span class="k">return</span> <span class="p">{</span><span class="n">key</span><span class="p">:</span> <span class="s2">&quot;***&quot;</span> <span class="k">if</span> <span class="p">(</span><span class="n">key</span> <span class="o">==</span> <span class="s2">&quot;password&quot;</span> <span class="ow">and</span> <span class="n">value</span><span class="p">)</span> <span class="k">else</span> <span class="n">value</span> <span class="k">for</span> <span class="n">key</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">data</span><span class="o">.</span><span class="n">items</span><span class="p">()}</span>
 
 
 <span class="k">class</span> <span class="nc">BaseLoomServer</span><span class="p">:</span><div class="mkapi-source-link" id="base_loom_server.base_loom_server.BaseLoomServer"><a href="../../../api/base_loom_server/base_loom_server/#base_loom_server.base_loom_server.BaseLoomServer" title="Go to docs">docs</a></div>
@@ -2469,8 +2453,8 @@
         <span class="n">suffix</span> <span class="o">=</span> <span class="n">command</span><span class="o">.</span><span class="n">name</span><span class="p">[</span><span class="o">-</span><span class="mi">4</span><span class="p">:]</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">verbose</span><span class="p">:</span>
             <span class="n">cmd_data</span> <span class="o">=</span> <span class="n">command</span><span class="o">.</span><span class="n">data</span>
-            <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">cmd_data</span><span class="p">)</span> <span class="o">&gt;</span> <span class="n">MAX_LOG_PATTERN_LEN</span><span class="p">:</span>
-                <span class="n">cmd_data</span> <span class="o">=</span> <span class="n">cmd_data</span><span class="p">[</span><span class="mi">0</span><span class="p">:</span><span class="n">MAX_LOG_PATTERN_LEN</span><span class="p">]</span> <span class="o">+</span> <span class="s2">&quot;...&quot;</span>
+            <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">cmd_data</span><span class="p">)</span> <span class="o">&gt;</span> <span class="n">MAX_LOG_LENGTH</span><span class="p">:</span>
+                <span class="n">cmd_data</span> <span class="o">=</span> <span class="n">cmd_data</span><span class="p">[</span><span class="mi">0</span><span class="p">:</span><span class="n">MAX_LOG_LENGTH</span><span class="p">]</span> <span class="o">+</span> <span class="s2">&quot;…&quot;</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">log</span><span class="o">.</span><span class="n">info</span><span class="p">(</span>
                 <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="bp">self</span><span class="si">}</span><span class="s2">: read weaving pattern </span><span class="si">{</span><span class="n">command</span><span class="o">.</span><span class="n">name</span><span class="si">!r}</span><span class="s2">: data=</span><span class="si">{</span><span class="n">cmd_data</span><span class="si">!r}</span><span class="s2">&quot;</span><span class="p">,</span>
             <span class="p">)</span>
@@ -2478,7 +2462,7 @@
         <span class="n">pattern</span> <span class="o">=</span> <span class="n">reduced_pattern_from_pattern_data</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="n">command</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="n">pattern_data</span><span class="p">)</span>
         <span class="c1"># Check that the pattern does not require too many shafts.</span>
         <span class="c1"># max_shaft_num needs +1 because pattern.threading is 0-based.</span>
-        <span class="n">max_shaft_num</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">pattern</span><span class="o">.</span><span class="n">threading</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span>
+        <span class="n">max_shaft_num</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">pattern</span><span class="o">.</span><span class="n">threading</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span>
         <span class="k">if</span> <span class="n">max_shaft_num</span> <span class="o">&gt;</span> <span class="bp">self</span><span class="o">.</span><span class="n">loom_info</span><span class="o">.</span><span class="n">num_shafts</span><span class="p">:</span>
             <span class="k">raise</span> <span class="n">CommandError</span><span class="p">(</span>
                 <span class="sa">f</span><span class="s2">&quot;Pattern </span><span class="si">{</span><span class="n">command</span><span class="o">.</span><span class="n">name</span><span class="si">!r}</span><span class="s2"> max shaft </span><span class="si">{</span><span class="n">max_shaft_num</span><span class="si">}</span><span class="s2"> &gt; </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">loom_info</span><span class="o">.</span><span class="n">num_shafts</span><span class="si">}</span><span class="s2">&quot;</span>
@@ -2740,23 +2724,25 @@
 
                 <span class="c1"># Parse the command</span>
                 <span class="n">cmd_type</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;type&quot;</span><span class="p">)</span>
+                <span class="c1"># Use this version in all messages</span>
+                <span class="n">masked_data</span> <span class="o">=</span> <span class="n">mask_password</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
                 <span class="k">if</span> <span class="n">cmd_type</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-                    <span class="bp">self</span><span class="o">.</span><span class="n">log</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="bp">self</span><span class="si">}</span><span class="s2">: ignoring command with no &#39;type&#39; field: </span><span class="si">{</span><span class="n">data</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">log</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="bp">self</span><span class="si">}</span><span class="s2">: ignoring command with no &#39;type&#39; field: </span><span class="si">{</span><span class="n">masked_data</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
                     <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">report_command_problem</span><span class="p">(</span>
-                        <span class="n">message</span><span class="o">=</span><span class="sa">f</span><span class="s2">&quot;Invalid command; no &#39;type&#39; field: </span><span class="si">{</span><span class="n">data</span><span class="si">!r}</span><span class="s2">&quot;</span><span class="p">,</span>
+                        <span class="n">message</span><span class="o">=</span><span class="sa">f</span><span class="s2">&quot;Invalid command; no &#39;type&#39; field: </span><span class="si">{</span><span class="n">masked_data</span><span class="si">!r}</span><span class="s2">&quot;</span><span class="p">,</span>
                         <span class="n">severity</span><span class="o">=</span><span class="n">MessageSeverityEnum</span><span class="o">.</span><span class="n">WARNING</span><span class="p">,</span>
                     <span class="p">)</span>
                     <span class="k">continue</span>
                 <span class="k">try</span><span class="p">:</span>
                     <span class="n">command</span> <span class="o">=</span> <span class="n">SimpleNamespace</span><span class="p">(</span><span class="o">**</span><span class="n">data</span><span class="p">)</span>
                     <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">verbose</span><span class="p">:</span>
-                        <span class="n">msg_summary</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">command</span><span class="p">)</span>
-                        <span class="k">if</span> <span class="n">command</span><span class="o">.</span><span class="n">type</span> <span class="o">==</span> <span class="s2">&quot;upload&quot;</span> <span class="ow">and</span> <span class="nb">len</span><span class="p">(</span><span class="n">msg_summary</span><span class="p">)</span> <span class="o">&gt;</span> <span class="n">MAX_LOG_PATTERN_LEN</span><span class="p">:</span>
-                            <span class="n">msg_summary</span> <span class="o">=</span> <span class="n">msg_summary</span><span class="p">[</span><span class="mi">0</span><span class="p">:</span><span class="n">MAX_LOG_PATTERN_LEN</span><span class="p">]</span> <span class="o">+</span> <span class="s2">&quot;...&quot;</span>
+                        <span class="n">msg_summary</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">masked_data</span><span class="p">)</span>
+                        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">msg_summary</span><span class="p">)</span> <span class="o">&gt;</span> <span class="n">MAX_LOG_LENGTH</span><span class="p">:</span>
+                            <span class="n">msg_summary</span> <span class="o">=</span> <span class="n">msg_summary</span><span class="p">[</span><span class="mi">0</span><span class="p">:</span><span class="n">MAX_LOG_LENGTH</span><span class="p">]</span> <span class="o">+</span> <span class="s2">&quot;…&quot;</span>
                         <span class="bp">self</span><span class="o">.</span><span class="n">log</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="bp">self</span><span class="si">}</span><span class="s2">: read command </span><span class="si">{</span><span class="n">msg_summary</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
                     <span class="n">cmd_handler</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="sa">f</span><span class="s2">&quot;cmd_</span><span class="si">{</span><span class="n">cmd_type</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
                 <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
-                    <span class="n">message</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;command </span><span class="si">{</span><span class="n">data</span><span class="si">}</span><span class="s2"> failed: </span><span class="si">{</span><span class="n">e</span><span class="si">!r}</span><span class="s2">&quot;</span>
+                    <span class="n">message</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;command </span><span class="si">{</span><span class="n">masked_data</span><span class="si">}</span><span class="s2"> failed: </span><span class="si">{</span><span class="n">e</span><span class="si">!r}</span><span class="s2">&quot;</span>
                     <span class="bp">self</span><span class="o">.</span><span class="n">log</span><span class="o">.</span><span class="n">exception</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="bp">self</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">message</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
                     <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">report_command_done</span><span class="p">(</span><span class="n">cmd_type</span><span class="o">=</span><span class="n">cmd_type</span><span class="p">,</span> <span class="n">success</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">message</span><span class="o">=</span><span class="n">message</span><span class="p">)</span>
                     <span class="k">continue</span>
@@ -2775,7 +2761,7 @@
                 <span class="k">except</span> <span class="n">CommandError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
                     <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">report_command_done</span><span class="p">(</span><span class="n">cmd_type</span><span class="o">=</span><span class="n">cmd_type</span><span class="p">,</span> <span class="n">success</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">message</span><span class="o">=</span><span class="nb">str</span><span class="p">(</span><span class="n">e</span><span class="p">))</span>
                 <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
-                    <span class="n">message</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;command </span><span class="si">{</span><span class="n">command</span><span class="si">}</span><span class="s2"> unexpectedly failed: </span><span class="si">{</span><span class="n">e</span><span class="si">!r}</span><span class="s2">&quot;</span>
+                    <span class="n">message</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;command </span><span class="si">{</span><span class="n">masked_data</span><span class="si">!r}</span><span class="s2"> unexpectedly failed: </span><span class="si">{</span><span class="n">e</span><span class="si">!r}</span><span class="s2">&quot;</span>
                     <span class="bp">self</span><span class="o">.</span><span class="n">log</span><span class="o">.</span><span class="n">exception</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="bp">self</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">message</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
                     <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">report_command_done</span><span class="p">(</span><span class="n">cmd_type</span><span class="o">=</span><span class="n">cmd_type</span><span class="p">,</span> <span class="n">success</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">message</span><span class="o">=</span><span class="n">message</span><span class="p">)</span>
 
@@ -3121,8 +3107,8 @@
         <span class="n">reply_dict</span> <span class="o">=</span> <span class="n">dataclasses</span><span class="o">.</span><span class="n">asdict</span><span class="p">(</span><span class="n">reply</span><span class="p">)</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">verbose</span><span class="p">:</span>
             <span class="n">reply_str</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">reply_dict</span><span class="p">)</span>
-            <span class="k">if</span> <span class="n">reply</span><span class="o">.</span><span class="n">type</span> <span class="o">==</span> <span class="s2">&quot;ReducedPattern&quot;</span> <span class="ow">and</span> <span class="nb">len</span><span class="p">(</span><span class="n">reply_str</span><span class="p">)</span> <span class="o">&gt;</span> <span class="n">MAX_LOG_PATTERN_LEN</span><span class="p">:</span>
-                <span class="n">reply_str</span> <span class="o">=</span> <span class="n">reply_str</span><span class="p">[</span><span class="mi">0</span><span class="p">:</span><span class="n">MAX_LOG_PATTERN_LEN</span><span class="p">]</span> <span class="o">+</span> <span class="s2">&quot;...&quot;</span>
+            <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">reply_str</span><span class="p">)</span> <span class="o">&gt;</span> <span class="n">MAX_LOG_LENGTH</span><span class="p">:</span>
+                <span class="n">reply_str</span> <span class="o">=</span> <span class="n">reply_str</span><span class="p">[</span><span class="mi">0</span><span class="p">:</span><span class="n">MAX_LOG_LENGTH</span><span class="p">]</span> <span class="o">+</span> <span class="s2">&quot;…&quot;</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="n">reply_str</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span>
 
