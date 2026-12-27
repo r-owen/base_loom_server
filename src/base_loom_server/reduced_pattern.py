@@ -10,13 +10,12 @@ __all__ = [
 
 import copy
 import dataclasses
-from typing import TYPE_CHECKING, Any, ClassVar
+from typing import Any, ClassVar
+
+import dtx_to_wif
 
 from .compute_tabby import compute_tabby_shaft_words
 from .utils import bitmask_from_bits
-
-if TYPE_CHECKING:
-    import dtx_to_wif
 
 DEFAULT_THREAD_GROUP_SIZE = 1
 
@@ -518,41 +517,28 @@ def reduced_pattern_from_pattern_data(name: str, data: dtx_to_wif.PatternData) -
             # Make sure we have at least 2 entries
             color_strs += ["#ffffff", "#000000"]
     else:
+        # Make a trivial color table with 2 entries for warp and weft.
         color_strs = ["#ffffff", "#000000"]
 
-    num_ends = max(data.threading.keys(), default=0)
+    num_ends = data.get_num_ends()
+    if num_ends == 0:
+        raise RuntimeError("Pattern has no warp ends")
     end_numbers = list(range(1, num_ends + 1))
+    empty_set: set[int] = set()
     # Shaft numbers in threading are 0-based
-    threading = [_smallest_shaft(data.threading.get(end_number, {0})) - 1 for end_number in end_numbers]
-    max_threaded_shaft_number = max(threading, default=0) + 1  # +1 because 1-based
+    threading = [_smallest_shaft(data.threading.get(end_number, empty_set)) - 1 for end_number in end_numbers]
 
-    num_picks = (
-        max(data.liftplan.keys(), default=0) if data.liftplan else max(data.treadling.keys(), default=0)
-    )
+    num_picks = data.get_num_picks()
+    if num_picks == 0:
+        raise RuntimeError("Pattern has no picks")
     pick_numbers = list(range(1, num_picks + 1))
     default_warp_color = data.warp.color if data.warp.color is not None else 1
     warp_colors = [data.warp_colors.get(end_number, default_warp_color) - 1 for end_number in end_numbers]
     default_weft_color = data.weft.color if data.weft.color is not None else 2
     weft_colors = [data.weft_colors.get(weft, default_weft_color) - 1 for weft in pick_numbers]
 
-    if data.liftplan:
-        shaft_sets = [data.liftplan.get(weft, set()) - {0} for weft in pick_numbers]
-    else:
-        shaft_sets = []
-        for weft in pick_numbers:
-            treadle_set = data.treadling.get(weft, set()) - {0}
-            shaft_sets.append(set().union(*(data.tieup[treadle] for treadle in treadle_set)) - {0})
-    if len(shaft_sets) != len(weft_colors):
-        raise RuntimeError(f"{len(shaft_sets)=} != {len(weft_colors)=}\n{shaft_sets=}\n{weft_colors=}")
-    try:
-        max_raised_shaft_number = max(max(shaft_set) for shaft_set in shaft_sets if shaft_set)
-    except (ValueError, TypeError):
-        raise RuntimeError("No shafts are raised") from None
-    all_shafts = set(range(1, max_raised_shaft_number + 1))
-    if data.is_rising_shed:
-        shaft_words = [bitmask_from_bits(shaft_set) for shaft_set in shaft_sets]
-    else:
-        shaft_words = [bitmask_from_bits(all_shafts - shaft_set) for shaft_set in shaft_sets]
+    liftplan = dtx_to_wif.make_rising_liftplan(data)
+    shaft_words = [bitmask_from_bits(liftplan.get(weft, set())) for weft in pick_numbers]
     picks = [
         Pick(shaft_word=shaft_word, color=weft_color)
         for shaft_word, weft_color in zip(shaft_words, weft_colors, strict=True)
@@ -571,7 +557,7 @@ def reduced_pattern_from_pattern_data(name: str, data: dtx_to_wif.PatternData) -
         threading=threading,
         picks=picks,
         tabby_picks=tabby_picks,
-        num_shafts=max(max_raised_shaft_number, max_threaded_shaft_number),
+        num_shafts=data.get_max_shaft(),
         separate_weaving_repeats=len(picks) > NUM_ITEMS_FOR_REPEAT_SEPARATOR,
         separate_threading_repeats=len(threading) > NUM_ITEMS_FOR_REPEAT_SEPARATOR,
     )

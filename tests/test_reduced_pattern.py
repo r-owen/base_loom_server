@@ -55,8 +55,10 @@ def test_basics() -> None:
 
         for end_number0, shaft_set in full_pattern.threading.items():
             pruned_shaft_set = shaft_set - {0}
-            assert pruned_shaft_set
-            shaft = max(pruned_shaft_set) if len(pruned_shaft_set) > 1 else pruned_shaft_set.pop()
+            if pruned_shaft_set:
+                shaft = min(pruned_shaft_set) if len(pruned_shaft_set) > 1 else pruned_shaft_set.pop()
+            else:
+                shaft = 0
             assert shaft - 1 == reduced_pattern.threading[end_number0 - 1]
 
         assert len(reduced_pattern.tabby_picks) == 2
@@ -70,7 +72,7 @@ def test_basics() -> None:
             for pick_number, shaft_set_from_liftplan in full_pattern.liftplan.items():
                 pick = reduced_pattern.picks[pick_number - 1]
                 shaft_set_from_pick = set(bits_from_bitmask(pick.shaft_word))
-                assert shaft_set_from_liftplan == shaft_set_from_pick
+                assert shaft_set_from_liftplan - {0} == shaft_set_from_pick
         else:
             if "blank" in filepath.name:
                 for i in range(len(reduced_pattern.picks)):
