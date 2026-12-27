@@ -1,9 +1,18 @@
 # Version History
 
+## 1.2.9b1 2026-12-27
+
+* Make the pattern file handling more robust by requiring dtx_to_wif 4.9.
+* Simplify some code, using new features in dtx_to_wif 4.9.
+* Add unit tests for nmcli and password masking.
+
 ## 1.2.8 2026-12-25
 
-* Fixed bugs in the WiFi network handling code and made it more robust.
-  Thanks to Claude AI for pointing out the issues and suggesting fixes.
+* Fix bugs in the WiFi network handling code.
+* Mask WiFi passwords in replies.
+* Remove function `utils.run_shell_command`, as it is no longer used.
+
+Thanks to Claude AI for pointing out the issues and suggesting fixes.
 
 ## 1.2.7 2026-12-21
 
