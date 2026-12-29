@@ -28,6 +28,11 @@ class StreamData:
         self.data_available_event = asyncio.Event()
         self.queue: collections.deque[bytes] = collections.deque()
 
+    def close(self) -> None:
+        """Close this stream and wake up the reader, if it is waiting for data."""
+        self.closed_event.set()
+        self.data_available_event.set()
+
     def is_closed(self) -> bool:
         """Return true if this stream has been closed."""
         return self.closed_event.is_set()
@@ -154,9 +159,9 @@ class MockStreamWriter(BaseMockStream):
 
     def close(self) -> None:
         """Close the writer."""
-        self.sd.closed_event.set()
+        self.sd.close()
         if self.sibling_sd and not self.sibling_sd.is_closed():
-            self.sibling_sd.closed_event.set()
+            self.sibling_sd.close()
 
     def is_closing(self) -> bool:
         """Return true if the writer is closed or being closed."""

@@ -40,7 +40,7 @@ def report_problems(
     bad_keys = {key for key, value in lang_dict.items() if value.keys() != {"message", "description"}}
     missing_keys: set[str] = desired_keys - lang_dict.keys() - KeysToIgnore
     extra_keys = lang_dict.keys() - desired_keys
-    blank_keys = {key for key, value in lang_dict.items() if value == ""}
+    blank_keys = {key for key, value in lang_dict.items() if value.get("message") == ""}
     if bad_keys or (missing_keys and report_missing_keys) or extra_keys or blank_keys:
         print(f"{filepath.name} has one or more problems:")
         if bad_keys:

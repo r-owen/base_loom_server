@@ -59,6 +59,10 @@
     "message": "liittymässä",
     "description": "Shown when the loom server is in the process of connecting to the loom"
   },
+  "Could not read": {
+    "message": "Ei voitu lukea",
+    "description": "Beginning of the error message when uploading a file fails"
+  },
   "Current": {
     "message": "Nykyinen",
     "description": "The current version of the software"
@@ -216,7 +220,7 @@
     "description": "Button that submits a new loom name"
   },
   "Scanning": {
-    "message": "Skannataan",
+    "message": "Skannaus",
     "description": "Status reported when scanning for WiFi networks"
   },
   "Sent command": {
@@ -258,6 +262,10 @@
   "Too many files": {
     "message": "Liian monta tiedostoa",
     "description": "Displayed if a user tries to upload too many files at once"
+  },
+  "unsupported file type": {
+    "message": "tiedostotyyppiä ei tueta",
+    "description": "part of an error message when a file is skipped on upload"
   },
   "Unknown Networks": {
     "message": "Tuntemattomat Verkot",

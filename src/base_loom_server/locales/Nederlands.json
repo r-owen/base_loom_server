@@ -59,6 +59,10 @@
     "message": "aansluiten",
     "description": "Shown when the loom server is in the process of connecting to the loom"
   },
+  "Could not read": {
+    "message": "Kan niet lezen",
+    "description": "Beginning of the error message when uploading a file fails"
+  },
   "Current": {
     "message": "Stroom",
     "description": "The current version of the software"
@@ -258,6 +262,10 @@
   "Too many files": {
     "message": "Te veel bestanden",
     "description": "Displayed if a user tries to upload too many files at once"
+  },
+  "unsupported file type": {
+    "message": "niet-ondersteund bestandstype",
+    "description": "part of an error message when a file is skipped on upload"
   },
   "Unknown Networks": {
     "message": "Onbekende netwerken",

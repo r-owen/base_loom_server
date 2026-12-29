@@ -31,5 +31,8 @@ jobs:
     - name: Install the package
       run: pip install ".[dev]"
 
+    - name: Install the browser used by test_browser_settings.py
+      run: playwright install --with-deps webkit
+
     - name: Run pytest
       run: pytest

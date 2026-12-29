@@ -36,12 +36,6 @@ body {
     height: calc(100vh - 100px);
 }
 
-@media only screen and (min-width: 320px) and (max-width: 480px) and (-webkit-min-device-pixel-ratio: 2) and (orientation: portrait) {
-    #pattern_menu {
-        max-width: 180px;
-    }
-}
-
 button {
     background-color: transparent;
     border-color: var(--button-border-color);
@@ -159,6 +153,9 @@ div.flex-row {
     margin-bottom: 5px;
 }
 
+/* Make setting select menus, etc. wrap */
+form .flex-row, .settings-flex .flex-row, #debug_div .flex-row { flex-wrap: wrap; }
+
 input {
     background-color: var(--page-bg-color);
     color: var(--text-color);
@@ -169,7 +166,8 @@ input.jump-number {
     width: 4em;  /* Cut excessive width on Safari */
 }
 
-input[type=text][modified=true] {
+input[type=text][modified=true],
+input[type=number][modified=true] {
     background-color: var(--input-modified-bg-color);
 }
 
@@ -203,12 +201,20 @@ table, th, td {
     margin-inline-start: 10px;
 }
 
+/* Wrap long file names, instead of widening the page */
+#command_problem {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
 #mode {
     margin-bottom: 10px;
 }
 
 #pattern_menu {
-    /* the following doesn't seem to do anything, at least on on macOS Safari */
+   /* Let the menu shrink to fit its row;  min-width: 0 is needed,
+      because by default flex items won't shrink below their content */
+    min-width: 0;
     text-overflow: ellipsis;
 }
 
@@ -232,3 +238,5 @@ canvas.pick-color-canvas {
 #total_pick_number {
     margin-right: 5px;
 }
+
+#sent_command, #read_message { min-width: 0; overflow-wrap: anywhere; }

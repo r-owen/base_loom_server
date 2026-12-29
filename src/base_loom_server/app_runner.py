@@ -1,4 +1,5 @@
 import argparse
+import html
 import importlib.resources
 import json
 import logging
@@ -97,6 +98,15 @@ class AppRunner:
             help="Reset the pattern database, erasing all patterns.",
         )
         parser.add_argument(
+            "--reload",
+            action="store_true",
+            help="Automtically reload Python code as it changes. "
+            "Use with caution because it watches everything in the directory "
+            "you run the command from (which may not even include the source code!) "
+            "and the loom is disconnected every time a reload occurs, "
+            "so you will have to refresh your browser.",
+        )
+        parser.add_argument(
             "-v",
             "--verbose",
             action="store_true",
@@ -145,7 +155,7 @@ class AppRunner:
         """
         parser = self.create_argument_parser()
         args = parser.parse_args()
-        for uvicorn_arg in ("host", "port", "log_level"):
+        for uvicorn_arg in ("host", "port", "log_level", "reload"):
             if getattr(args, uvicorn_arg, None) is not None:
                 delattr(args, uvicorn_arg)
 
@@ -162,14 +172,16 @@ class AppRunner:
         display_css = PKG_FILES.joinpath("display.css").read_text(encoding="utf_8")
 
         display_js = PKG_FILES.joinpath("display.js").read_text(encoding="utf_8")
-        js_translation_str = json.dumps(self.loom_server.translation_dict, indent=4)
+        translation_dict = self.loom_server.translation_dict
+        # Escape "<" so that no phrase can end the html script element. Javascript will unescape it.
+        js_translation_str = json.dumps(translation_dict, indent=4).replace("<", r"\u003c")
         display_js = display_js.replace("{ translation_dict }", js_translation_str)
 
         display_html = display_html.format(
             display_css=display_css,
             display_js=display_js,
             help_url=self.loom_server.help_url,
-            **self.loom_server.translation_dict,
+            **{key: html.escape(phrase, quote=True) for key, phrase in translation_dict.items()},
         )
 
         return HTMLResponse(display_html)
@@ -194,5 +206,5 @@ class AppRunner:
             host=args.host,
             port=args.port,
             log_level=args.log_level,
-            reload=False,
+            reload=args.reload,
         )

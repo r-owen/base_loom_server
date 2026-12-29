@@ -196,3 +196,14 @@ class StreamClosedWatcher:
         """Wait for the writer to close and set self.wait_done True."""
         await self.writer.wait_closed()
         self.wait_done = True
+
+
+async def test_close_while_reading() -> None:
+    """Test that closing a stream ends a pending read."""
+    writer = mock_streams.MockStreamWriter()
+    reader = writer.create_reader()
+    read_task = asyncio.create_task(reader.readline())
+    await asyncio.sleep(0)
+    assert not read_task.done()
+    writer.close()
+    assert await asyncio.wait_for(read_task, timeout=1) == b""

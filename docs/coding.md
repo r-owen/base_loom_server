@@ -20,6 +20,11 @@
       `'[dev]'` installs development-related packages such as pytest
       (see the file `pyproject.toml` for the full list).
       
+    * Install the web browser used by one of the unit tests
+      (the test is skipped if this browser is not installed):
+
+            playwright install webkit
+
     * Activate the pre-commit hooks:
 
             pre-commit install
@@ -40,6 +45,14 @@
     * `--reset-db` Reset the pattern database. Try this if you think the database is corrupted.
 
     * `--verbose` Print more diagnostic information.
+
+    * `--reload` Scan for changed Python code and automatically reload it.
+      Use with caution because:
+      
+        * It watches everything in the directory you run the command from
+         (which may not even include the source code!).
+        * The loom is disconnected every time a reload occurs,
+          so you will have to refresh your browser.
   
   Note that the example loom server uses the same pattern database as
   [seguin_loom_server](https://pypi.org/project/seguin-loom-server/)
@@ -53,10 +66,8 @@
 
 * In mock mode the web page shows a few extra controls for debugging.
 
-* Warning: the web server's automatic reload feature, which reloads Python code whenever you save changes,
-  *does not work* with this software.
-  Instead you have to kill the web server by typing control-C several times, until you get a terminal prompt, then run the server again.
-  This may be a bug in uvicorn; see [this discussion](https://github.com/encode/uvicorn/discussions/2075) for more information.
+* Note: the web server's automatic reload feature, which reloads Python code
+  whenever you save changes, is disabled because it can cause problems.
 
 ## Writing a Loom Server
 

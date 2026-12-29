@@ -1,9 +1,13 @@
+import html
 import importlib.resources
 import json
 import logging
 
 import pytest
 
+from base_loom_server.check_translation_files import report_problems
+from base_loom_server.main import app
+from base_loom_server.testutils import BaseTestLoomServer
 from base_loom_server.translations import (
     LOCALE_FILES,
     METADATA_KEYS,
@@ -96,3 +100,43 @@ def test_missing_file() -> None:
 
     with pytest.raises(FileNotFoundError):
         get_translation_dict(missing_name)
+
+
+def test_phrases_are_plain_text() -> None:
+    """Phrases must not be escaped, because most are displayed as plain text."""
+    for language in get_language_names():
+        raw_dict = json.loads(LOCALE_FILES.joinpath(f"{language}.json").read_text(encoding="utf_8"))
+        translation_dict = get_translation_dict(language)
+        for key, value in raw_dict.items():
+            assert translation_dict[key] == value["message"]
+    assert "'" in get_translation_dict("Italiano")["At start of weaving"]
+
+
+def test_phrases_in_web_page() -> None:
+    """Test that phrases are safely inserted in the html and javascript."""
+    phrase = """'single' "double" & </script><b>"""
+    with BaseTestLoomServer.create_test_client(app=app) as client:
+        client.loom_server.translation_dict["Weave"] = phrase
+        assert client.loom_server.t("Weave") == phrase
+        page = client.test_client.get("/").text
+
+    assert f'id="mode_weave_pattern">{html.escape(phrase)}</button>' in page
+    assert phrase not in page
+    assert page.count("</script>") == 1
+
+    # The javascript dict should contain the original phrase
+    dict_str = page.partition("const TranslationDict = ")[2]
+    js_dict, _ = json.JSONDecoder().raw_decode(dict_str)
+    assert js_dict["Weave"] == phrase
+
+
+def test_check_translation_files_blank_entry(capsys: pytest.CaptureFixture[str]) -> None:
+    """Test that check_translation_files reports blank translations."""
+    for message, expected_text in (("", "blank entries: {'Weave'}"), ("Tisser", "is complete")):
+        report_problems(
+            filepath=LOCALE_FILES.joinpath("Français.json"),
+            desired_keys={"Weave"},
+            lang_dict={"Weave": {"message": message, "description": ""}},
+            report_missing_keys=True,
+        )
+        assert expected_text in capsys.readouterr().out

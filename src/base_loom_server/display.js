@@ -4,9 +4,12 @@ const TranslationDict = { translation_dict }
 // The maximum number of files that can be uploaded at one time
 const MaxFiles = 10
 
-// Supported extensions for weaving files
-const BinaryFileExtensions = ["twa", "wpo"]
-const TextFileExtensions = ["dtx", "wif", "wifw"]
+// How long to show a command problem (ms)
+const CommandProblemDurationMs = 30000
+
+// Supported extensions for weaving files, with leading period
+const BinaryFileExtensions = [".twa", ".wpo"]
+const TextFileExtensions = [".dtx", ".wif", ".wifw"]
 
 // Size limits (pixels) for displaying a single square of warp or weft
 const MinBlockSize = 11
@@ -168,6 +171,16 @@ function asOddIncreased(value) {
 }
 
 /*
+Return the file extension in lowercase, including the leading "."
+
+Return "" if there is no extension.
+*/
+function getFileExtension(filename) {
+    const dotIndex = filename.lastIndexOf(".")
+    return dotIndex > 0 ? filename.slice(dotIndex).toLowerCase() : ""
+}
+
+/*
 Compare the names of two Files, taking numbers into account.
 
 To sort file names in a FileList you must first 
@@ -230,8 +243,7 @@ function readAndEncodeBinaryFile(file) {
         reader.onload = res => {
             resolve(res.target.result.split(',')[1])
         }
-        reader.onerror = err => reject(err)
-
+        reader.onerror = () => reject(new Error(`Could not read "${file.name}": ${reader.error.message}`))
         reader.readAsDataURL(file)
     })
 }
@@ -248,8 +260,7 @@ function readTextFile(file, encoding = "utf-8") {
         reader.onload = res => {
             resolve(res.target.result)
         }
-        reader.onerror = err => reject(err)
-
+        reader.onerror = () => reject(new Error(`Could not read "${file.name}": ${reader.error.message}`))
         reader.readAsText(file)
     })
 }
@@ -569,13 +580,15 @@ class TimeoutError extends Error {
 
 class LoomClient {
     constructor() {
-        // Save the background color in order to restore it after drag-and-drop
-        this.backgroundColor = window.getComputedStyle(document.body).getPropertyValue("background-color")
         // Dict of command type: Future for commands that were run with sendCommandAndWait
         this.commandFutures = {}
         this.currentPattern = null
         this.loomConnectionState = NullConnectionState
         this.statusMessage = null
+        // The command problem being shown; see showCommandProblem
+        this.commandProblemMessages = []
+        this.commandProblemType = null
+        this.commandProblemTimer = null
         this.currentEndData = NullEndData
         this.currentPickData = NullPickData
         this.currentTabbyPickData = NullTabbyPickData
@@ -684,7 +697,7 @@ class LoomClient {
             uploadDropAreaElt.addEventListener(eventName, this.setBackgroundColor.bind(this, uploadDropAreaElt, "#E6E6FA"))
         });
         ["dragleave", "drop"].forEach(eventName => {
-            uploadDropAreaElt.addEventListener(eventName, this.setBackgroundColor.bind(this, uploadDropAreaElt, this.backgroundColor))
+            uploadDropAreaElt.addEventListener(eventName, this.setBackgroundColor.bind(this, uploadDropAreaElt, ""))
         })
         uploadDropAreaElt.addEventListener("drop", this.handleUploadDrop.bind(this))
 
@@ -693,12 +706,7 @@ class LoomClient {
 
         let uploadFileInputElt = document.getElementById("upload_file_input")
         uploadFileInputElt.addEventListener("change", this.handleUploadFileInput.bind(this))
-        // The accept attribute includes application/octet-stream to work around
-        // a bug in Safari and Brave on iOS and iPadOS 26: the file extensions are both ignored
-        // and all weaving pattern file types are disallowed.
-        // Adding application/octet-stream allows most file types in iOS and iPadOS,
-        // (including weaving pattern file types) and Safari on macOS 15 seems to behave normally.
-        const acceptFileExtensions = "." + TextFileExtensions.concat(BinaryFileExtensions).join(",.")
+        const acceptFileExtensions = TextFileExtensions.concat(BinaryFileExtensions).join(",")
         const acceptStr = `${acceptFileExtensions}`
         uploadFileInputElt.setAttribute("accept", acceptStr)
 
@@ -852,7 +860,7 @@ class LoomClient {
 
         // Add new items
         for (let language of languages) {
-            let option = new Option(language)
+            let option = new Option(language, language)
             settingLanguageElt.options.add(option)
         }
     }
@@ -1041,11 +1049,16 @@ class LoomClient {
 
     /*
     * Display Settings
+    *
+    * If keepLoomName is true then do not change the loom name input,
+    * because the user may be editing it.
     */
-    displaySettings() {
+    displaySettings(keepLoomName = false) {
         let loomNameInputElt = document.getElementById("setting_loom_name_input")
         const loomNameHasFocus = document.activeElement == loomNameInputElt
-        loomNameInputElt.value = this.settings.loom_name
+        if (!keepLoomName) {
+            loomNameInputElt.value = this.settings.loom_name
+        }
 
         let langaugesMenu = document.getElementById("setting_language")
         if (this.settings != null) {
@@ -1552,7 +1565,7 @@ class LoomClient {
                 canvas.width,
                 blockSize)
             ctx.setLineDash([])
-            const currentPickOffset = this.currentPickData.tabby_pick_number - centerPickNumber
+            const currentPickOffset = this.currentTabbyPickData.tabby_pick_number - centerPickNumber
             ctx.strokeRect(
                 0,
                 ((canvas.height - blockSize) / 2) - (blockSize * (currentPickOffset)),
@@ -1736,7 +1749,8 @@ class LoomClient {
                 canvas.width,
                 blockSize)
             ctx.setLineDash([])
-            const currentPickOffset = this.currentPickData.total_pick_number - centerTotalPickNumber
+            // Do not use centerTotalPickNumber because it is offset by 1 if the jump is to pick 0.
+            const currentPickOffset = this.currentPickData.total_pick_number - this.jumpPickData.total_pick_number
             ctx.strokeRect(
                 0,
                 ((canvas.height - blockSize) / 2) - (blockSize * (currentPickOffset)),
@@ -1786,7 +1800,7 @@ class LoomClient {
         wifiSelect.options.add(optionGroup)
         if (this.wifiData.known_reason == "") {
             for (let ssid of this.wifiData.known) {
-                let option = new Option(ssid)
+                let option = new Option(ssid, ssid)
                 optionGroup.appendChild(option)
             }
         } else {
@@ -1800,7 +1814,7 @@ class LoomClient {
         wifiSelect.options.add(optionGroup)
         if (this.wifiData.detected_reason == "") {
             for (let ssid of this.wifiData.detected) {
-                let option = new Option(ssid)
+                let option = new Option(ssid, ssid)
                 optionGroup.appendChild(option)
             }
         } else {
@@ -1814,7 +1828,7 @@ class LoomClient {
         wifiSelect.options.add(optionGroup)
         if (this.wifiData.known_reason == "") {
             for (let ssid of this.wifiData.hotspots) {
-                let option = new Option(ssid)
+                let option = new Option(ssid, ssid)
                 optionGroup.appendChild(option)
             }
         } else {
@@ -1871,33 +1885,27 @@ class LoomClient {
         } else {
             messageElt.textContent = event.data.substring(0, 80) + "..."
         }
-        let commandProblemElt = document.getElementById("command_problem")
 
         const datadict = JSON.parse(event.data)
-        let resetCommandProblemMessage = true
         if (datadict.type == "CommandDone") {
             if (datadict.success) {
                 if (this.statusMessage != null) {
                     this.statusMessage = null
                     this.displayStatusMessage()
                 }
+                // Uploading a good file should not hide problems with other files
+                if (datadict.cmd_type == this.commandProblemType && datadict.cmd_type != "upload") {
+                    this.clearCommandProblem()
+                }
             } else {
-                resetCommandProblemMessage = false
-                commandProblemElt.textContent = truncateStr(datadict.message)
-                commandProblemElt.style.color = SeverityColors[SeverityEnum.ERROR]
+                this.showCommandProblem(datadict.message, datadict.cmd_type)
             }
             let cmdFuture = this.commandFutures[datadict.cmd_type]
             if ((cmdFuture != null) && (!cmdFuture.done)) {
                 cmdFuture.setResult(datadict)
             }
         } else if (datadict.type == "CommandProblem") {
-            resetCommandProblemMessage = false
-            let color = SeverityColors[datadict.severity]
-            if (color == null) {
-                color = "#ffffff"
-            }
-            commandProblemElt.textContent = truncateStr(datadict.message)
-            commandProblemElt.style.color = color
+            this.showCommandProblem(datadict.message, null, datadict.severity)
         } else if (datadict.type == "CurrentEndNumber") {
             if (!this.currentPattern) {
                 console.log("Ignoring CurrentEndNumber: no pattern loaded")
@@ -1990,7 +1998,7 @@ class LoomClient {
 
             // Insert new pattern names
             for (let patternName of patternNames) {
-                let option = new Option(patternName)
+                let option = new Option(patternName, patternName)
                 menuOptions.add(option, 0)
             }
 
@@ -2020,13 +2028,14 @@ class LoomClient {
             separateWeavingRepeatsCheckbox.checked = datadict.separate
             this.displayWeavingPattern()
         } else if (datadict.type == "Settings") {
+            // If the loom name has not changed then keep any unsaved edits.
+            const keepLoomName = datadict.loom_name == this.settings?.loom_name
             this.settings = datadict
-            this.displaySettings()
+            this.displaySettings(keepLoomName)
         } else if (datadict.type == "ShaftState") {
             this.shaftState = datadict
             this.displayShaftState()
         } else if (datadict.type == "StatusMessage") {
-            resetCommandProblemMessage = false
             this.statusMessage = datadict
             this.displayStatusMessage()
         } else if (datadict.type == "ThreadGroupSize") {
@@ -2041,10 +2050,6 @@ class LoomClient {
             this.displayVersion()
         } else {
             console.warn(`Unknown message type ${datadict.type}`, datadict)
-        }
-        if (resetCommandProblemMessage) {
-            commandProblemElt.textContent = ""
-            commandProblemElt.style.color = "#ffffff"
         }
     }
 
@@ -2073,10 +2078,10 @@ class LoomClient {
         let loomNameSubmitButton = document.getElementById("setting_loom_name_submit")
         let loomNameResetButton = document.getElementById("setting_loom_name_reset")
         if (loomNameInputElt.value != this.settings.loom_name) {
-            loomNameInputElt.style.backgroundColor = "pink"
+            loomNameInputElt.setAttribute('modified', true)
             disableSubmit = false
         } else {
-            loomNameInputElt.style.backgroundColor = "white"
+            loomNameInputElt.setAttribute('modified', false)
         }
         loomNameSubmitButton.disabled = disableSubmit
         loomNameResetButton.disabled = disableSubmit
@@ -2202,7 +2207,7 @@ class LoomClient {
         }
         wifiForgetButton.disabled = !enableForget
         wifiUseButton.disabled = !enableUse
-        wifiUseButton.innerHTML = useText
+        wifiUseButton.textContent = useText
     }
 
     /*
@@ -2213,7 +2218,7 @@ class LoomClient {
         let wifiUseButton = document.getElementById("wifi_use_button")
         const ssid = wifiSelect.value
         let password = ""
-        if (wifiUseButton.innerHTML.endsWith("...")) {
+        if (wifiUseButton.textContent.endsWith("...")) {
             const label = t("Password for")
             password = prompt(`${label} ${ssid}`)
             if (password == null) {
@@ -2301,9 +2306,12 @@ class LoomClient {
     }
 
     /*
-    Handle settings form submit
+    Handle a change to any setting.
+
+    Only send the loom name if the user submitted it; otherwise it may be only partially entered.
     */
     async sendSettings(event) {
+        event.preventDefault()
         let loomNameInputElt = document.getElementById("setting_loom_name_input")
         let settingLanguageElt = document.getElementById("setting_language")
         let directionControlElt = document.getElementById("setting_direction_control")
@@ -2311,12 +2319,13 @@ class LoomClient {
         let threadRightToLeftElt = document.getElementById("setting_thread_right_to_left")
         let threadBackToFrontElt = document.getElementById("setting_thread_back_to_front")
         let defaultThreadGroupSize = document.getElementById("setting_thread_group_size")
+        const loomName = event.type == "submit" ? loomNameInputElt.value : this.settings.loom_name
         const languageChanged = settingLanguageElt.value != this.settings.language
         const command = {
             "type": "settings",
             "language": settingLanguageElt.value,
-            "loom_name": loomNameInputElt.value,
-            "direction_control": asIntOrNull(directionControlElt.value),
+            "loom_name": loomName,
+            "direction_control": asIntOrNull(directionControlElt.value) ?? this.settings.direction_control,
             "end1_on_right": asBooleanOrNull(end1OnRightElt.value),
             "thread_right_to_left": asBooleanOrNull(threadRightToLeftElt.value),
             "thread_back_to_front": asBooleanOrNull(threadBackToFrontElt.value),
@@ -2326,7 +2335,6 @@ class LoomClient {
         if (replyDict.success && languageChanged) {
             window.location.reload()
         }
-        event.preventDefault()
     }
 
     /*
@@ -2339,22 +2347,62 @@ class LoomClient {
     }
 
     /*
-    Upload one or more files and select the first one.
+    Show a problem on the command problem line.
+
+    The problem is shown until one of the following occurs:
+    - Another problem replaces it.
+    - A command of the same type succeeds (except "upload"; see uploadFiles).
+    - CommandProblemDurationMs elapses.
+
+    Upload problems accumulate, instead of replacing each other, because one upload may include many files.
+    To save space, show the first one and a count of the others.
+
+    cmdType is the type of the command that failed, or null if the problem is not due to a specific command.
+    */
+    showCommandProblem(message, cmdType = null, severity = SeverityEnum.ERROR) {
+        if (cmdType != "upload" || this.commandProblemType != "upload") {
+            this.commandProblemMessages = []
+        }
+        this.commandProblemMessages.push(message)
+        this.commandProblemType = cmdType
+
+        let text = truncateStr(this.commandProblemMessages[0])
+        if (this.commandProblemMessages.length > 1) {
+            text += ` (+${this.commandProblemMessages.length - 1})`
+        }
+        const commandProblemElt = document.getElementById("command_problem")
+        commandProblemElt.textContent = text
+        commandProblemElt.style.color = SeverityColors[severity]
+
+        clearTimeout(this.commandProblemTimer)
+        this.commandProblemTimer = setTimeout(() => this.clearCommandProblem(), CommandProblemDurationMs)
+    }
+
+    clearCommandProblem() {
+        clearTimeout(this.commandProblemTimer)
+        this.commandProblemMessages = []
+        this.commandProblemType = null
+        document.getElementById("command_problem").textContent = ""
+    }
+
+    /*
+    Upload one or more files and select the first one that is successfully uploaded.
     
     Send the "upload" and "select_pattern" commands.
+
+    If a file cannot be uploaded, report the problem and continue with the next file.
+    Starting an upload clears the previous problem.
     */
     async uploadFiles(fileList) {
-        let commandProblemElt = document.getElementById("command_problem")
-        if (fileList.length > MaxFiles) {
-            commandProblemElt.textContent = t("Too many files") + `: ${fileList.length} > ${MaxFiles} `
-            commandProblemElt.style.color = SeverityColors[SeverityEnum.ERROR]
-            return
-        }
         if (fileList.length == 0) {
             return
         }
+        this.clearCommandProblem()
         try {
-
+            if (fileList.length > MaxFiles) {
+                this.showCommandProblem(t("Too many files") + `: ${fileList.length} > ${MaxFiles}`, "upload")
+                return
+            }
             // Sort the file names; this requires a bit of extra work
             // because FileList doesn't support sort.
             let fileArray = Array.from(fileList)
@@ -2362,37 +2410,36 @@ class LoomClient {
 
             let isFirst = true
             for (let file of fileArray) {
-                const fileExt = file.name.slice((file.name.lastIndexOf(".") - 1 >>> 0) + 2).toLowerCase()
+                const fileExt = getFileExtension(file.name)
                 let data
-                if (BinaryFileExtensions.includes(fileExt)) {
-                    data = await readAndEncodeBinaryFile(file)
-                } else if (TextFileExtensions.includes(fileExt)) {
-                    data = await readTextFile(file, "utf-8")
-                } else {
-                    this.statusMessage = {
-                        message: `Ignored "${file.name}"; unsupported file type`,
-                        severity: SeverityEnum.WARNING
+                try {
+                    if (BinaryFileExtensions.includes(fileExt)) {
+                        data = await readAndEncodeBinaryFile(file)
+                    } else if (TextFileExtensions.includes(fileExt)) {
+                        data = await readTextFile(file, "utf-8")
+                    } else {
+                        this.showCommandProblem(`Ignored "${file.name}"; ` + t("unsupported file type"), "upload")
+                        continue
                     }
-                    this.displayStatusMessage()
+                } catch (error) {
+                    this.showCommandProblem(error.message, "upload")
                     continue
                 }
                 const fileCommand = { "type": "upload", "name": file.name, "data": data }
-                let replyDict = await this.sendCommandAndWait(fileCommand)
+                const replyDict = await this.sendCommandAndWait(fileCommand)
                 if (!replyDict.success) {
-                    return
+                    // handleServerReply shows the problem
+                    continue
                 }
                 if (isFirst) {
                     isFirst = false
                     const selectPatternCommand = { "type": "select_pattern", "name": file.name }
-                    replyDict = await this.sendCommandAndWait(selectPatternCommand)
-                    if (!replyDict.success) {
-                        return
-                    }
+                    await this.sendCommandAndWait(selectPatternCommand)
                 }
             }
         } catch (error) {
-            commandProblemElt.textContent = truncateStr(datadict.message)
-            commandProblemElt.style.color = SeverityColors[SeverityEnum.ERROR]
+            // Probably no reply from the server, so do not try the remaining files
+            this.showCommandProblem(error.message, "upload")
         }
     }
 }

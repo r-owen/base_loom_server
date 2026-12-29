@@ -11,6 +11,7 @@ import importlib.resources
 import json
 import logging
 import pathlib
+import sqlite3
 from types import SimpleNamespace, TracebackType
 from typing import TYPE_CHECKING, Any, Self
 
@@ -246,16 +247,29 @@ class BaseLoomServer:
 
         Initialize the pattern database and connect to the loom.
         """
-        await self.pattern_db.init()
-        if not await self.pattern_db.check_schema():
-            self.log.warning(f"Resetting database {self.db_path} because the schema is outdated")
-            self.reset_database()
+        await self.init_database()
         await self.clear_jumps()
         # Restore current pattern, if any
         names = await self.pattern_db.get_pattern_names()
         if len(names) > 0:
             await self.select_pattern(names[-1])
         await self.connect_to_loom()
+
+    async def init_database(self) -> None:
+        """Initialize the pattern database. Reset it if it is corrupt or outdated."""
+        try:
+            await self.pattern_db.init()
+            if await self.pattern_db.check_schema():
+                return
+            reason = "the schema is outdated"
+        except sqlite3.OperationalError:
+            # The database may be fine, e.g. it may be locked or the disk may be full, so do not delete it.
+            raise
+        except sqlite3.DatabaseError as e:
+            reason = f"it is corrupt: {e!r}"
+        self.log.warning(f"Resetting database {self.db_path} because {reason}")
+        self.reset_database()
+        await self.pattern_db.init()
 
     async def close(self, *, stop_read_loom: bool = True, stop_read_client: bool = True) -> None:
         """Disconnect from client and loom and stop all tasks."""
@@ -356,7 +370,10 @@ class BaseLoomServer:
     async def run_client(self, websocket: WebSocket) -> None:
         """Run a client connection, closing any existing connection.
 
-        Also open a connection to the loom, if that was closed.
+        Also open a connection to the loom, if that was closed (see `read_client_loop`).
+
+        Return when the client disconnects. This is important because uvicorn
+        cannot quit until all websocket endpoints have returned.
 
         Args:
             websocket: Connection to the client.
@@ -369,15 +386,7 @@ class BaseLoomServer:
         await websocket.accept()
         self.websocket = websocket
         self.read_client_task = asyncio.create_task(self.read_client_loop())
-        if not self.loom_connected:
-            try:
-                await self.connect_to_loom()
-            except Exception:
-                # Note: connect_to_loom already reported the
-                # (lack of) connection state, including the reason.
-                # But log it here.
-                self.log.exception(f"{self}: failed to connect to the loom")
-        await self.done_task
+        await asyncio.wait([self.read_client_task, self.done_task], return_when=asyncio.FIRST_COMPLETED)
 
     async def disconnect_client(self) -> None:
         """Disconnect the current client, if any."""
@@ -397,8 +406,12 @@ class BaseLoomServer:
         await self.disconnect_from_loom()
 
     async def disconnect_from_loom(self) -> None:
-        """Disconnect the loom. A no-op if already disconnected."""
-        if not self.loom_connected:
+        """Disconnect the loom. A no-op if already disconnected.
+
+        If the connection was lost, clean up and report the new state to the client.
+        """
+        # Do not test self.loom_connected, because it is false if the connection was lost.
+        if self.loom_writer is None and self.loom_reader is None:
             return
 
         if self.verbose:
@@ -790,7 +803,7 @@ class BaseLoomServer:
               * data (str): Weaving pattern file contents, in any supported format.
                 Depending on the format the data may be text or binary.
         """
-        suffix = command.name[-4:]
+        suffix = pathlib.PurePath(command.name).suffix
         if self.verbose:
             cmd_data = command.data
             if len(cmd_data) > MAX_LOG_LENGTH:
@@ -798,8 +811,13 @@ class BaseLoomServer:
             self.log.info(
                 f"{self}: read weaving pattern {command.name!r}: data={cmd_data!r}",
             )
-        pattern_data = read_pattern_data(command.data, suffix=suffix, name=command.name)
-        pattern = reduced_pattern_from_pattern_data(name=command.name, data=pattern_data)
+        try:
+            pattern_data = read_pattern_data(command.data, suffix=suffix, name=command.name)
+            pattern = reduced_pattern_from_pattern_data(name=command.name, data=pattern_data)
+        except Exception as e:
+            self.log.error(f"{self}: could not read pattern {command.name!r}: {e!r}")
+            raise CommandError(f"Could not read {command.name!r}: {e}") from e
+
         # Check that the pattern does not require too many shafts.
         # max_shaft_num needs +1 because pattern.threading is 0-based.
         max_shaft_num = max(pattern.threading, default=0) + 1
@@ -909,7 +927,7 @@ class BaseLoomServer:
                         await self.clear_jumps()
                         await self.write_to_client(
                             client_replies.StatusMessage(
-                                message=self.t("At start of tabby weaving"),
+                                message=self.t("At start of weaving"),
                                 severity=MessageSeverityEnum.ERROR,
                             )
                         )
@@ -1053,7 +1071,13 @@ class BaseLoomServer:
             self.client_connected = True
             await self.report_initial_server_state()
             if not self.loom_connected:
-                await self.connect_to_loom()
+                try:
+                    await self.connect_to_loom()
+                except Exception:
+                    # Note: connect_to_loom already reported the
+                    # (lack of) connection state, including the reason.
+                    # But log it here, and keep serving the client.
+                    self.log.exception(f"{self}: failed to connect to the loom")
             while self.client_connected:
                 assert self.websocket is not None
                 try:
@@ -1124,7 +1148,11 @@ class BaseLoomServer:
                 await self.disconnect_from_loom()
 
     async def read_loom_loop(self) -> None:
-        """Read and process replies from the loom."""
+        """Read and process replies from the loom.
+
+        If the connection is lost, or reading fails, disconnect from the loom.
+        """
+        reader = self.loom_reader
         try:
             if self.loom_reader is None:
                 raise RuntimeError("No loom reader")  # noqa: TRY301
@@ -1135,14 +1163,13 @@ class BaseLoomServer:
                     self.log.info(f"{self}: read loom reply: {reply_bytes!r}")
                 if not reply_bytes:
                     self.log.warning("Reader closed; quit read_loom_loop")
-                    return
+                    break
                 await self.handle_loom_reply(reply_bytes)
 
         except asyncio.CancelledError:
-            pass
+            return
         except asyncio.IncompleteReadError:
             self.log.warning("Loom connection lost")
-            await self.disconnect_from_loom()
         except Exception as e:
             message = f"Server stopped listening to the loom: {e!r}"
             self.log.exception(f"{self}: {message}")
@@ -1150,6 +1177,10 @@ class BaseLoomServer:
                 message=message,
                 severity=MessageSeverityEnum.ERROR,
             )
+
+        # Do nothing if the server has already disconnected from this loom,
+        # since it may have connected again.
+        if reader is not None and self.loom_reader is reader:
             await self.disconnect_from_loom()
 
     async def report_command_done(self, *, cmd_type: str, success: bool, message: str = "") -> None:

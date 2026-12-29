@@ -345,7 +345,7 @@ class Client:
         if should_fail:
             expected_replies += [
                 dict(
-                    message="At start of tabby weaving",
+                    message="At start of weaving",
                     severity=MessageSeverityEnum.ERROR,
                 ),
             ]
