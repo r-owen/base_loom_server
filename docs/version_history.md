@@ -1,5 +1,17 @@
 # Version History
 
+## 1.2.9b2 2026-12-28
+
+* Add command-line argument `--reload` for development.
+* Update some dependencies.
+* Fix issues found by Claude AI including:
+
+  * Better display of error messages.
+  * Better layout with long pattern names and error messages.
+  * Better handling of startup, losing the loom connection, and of one user superseding another.
+  * Expanded unit tests, including (at last) some that use playwright to test the web interface.
+  * Image files (which are only needed for the documentation) were included in the built package, due to an error in MANIFEST.in.
+
 ## 1.2.9b1 2026-12-27
 
 * Make the pattern file handling more robust by requiring dtx_to_wif 4.9.
