@@ -13,6 +13,7 @@ nav:
       - $api/base_loom_server.***
 theme:
   name: readthedocs
+  highlightjs: false
   features:
     - color_mode: auto
 plugins:
