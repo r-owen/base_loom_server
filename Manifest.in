@@ -1,1 +1,1 @@
-recursive-exclude docs/images *.
+recursive-exclude docs/images *

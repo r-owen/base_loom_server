@@ -53,7 +53,7 @@ async def test_raise_shafts() -> None:
 
 
 async def test_oob_next_pick_and_toggle_direction() -> None:
-    async with create_loom() as (loom, reader, writer):
+    async with create_loom() as (loom, reader, _writer):
         for expected_direction in (1, 0, 1, 0, 1):
             await loom.oob_command("d")
             reply = await read_reply(reader)
@@ -62,7 +62,7 @@ async def test_oob_next_pick_and_toggle_direction() -> None:
 
 
 async def test_oob_close_connection() -> None:
-    async with create_loom() as (loom, reader, writer):
+    async with create_loom() as (loom, _reader, _writer):
         await loom.oob_command("c")
         async with asyncio.timeout(1):
             await loom.done_task

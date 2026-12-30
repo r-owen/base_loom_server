@@ -19,7 +19,7 @@ def bits_from_bitmask(bitmask: int) -> list[int]:
 
     The numbers will be in increasing order.
     """
-    bin_str = bin(bitmask)[2:]
+    bin_str = f"{bitmask:b}"
     return [i + 1 for i, bit_char in enumerate(reversed(bin_str)) if bit_char == "1"]
 
 

@@ -478,7 +478,7 @@ def _smallest_shaft(shafts: set[int]) -> int:
     """
     pruned_shafts = shafts - {0}
     if pruned_shafts:
-        return sorted(pruned_shafts)[0]
+        return min(pruned_shafts)
     return 0
 
 

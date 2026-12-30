@@ -10,6 +10,7 @@ name = "base_loom_server"
 dynamic = ["version"]
 description = "Base package for web servers that control dobby multi-shaft looms"
 readme = "README.md"
+license = "MIT"
 dependencies = [
   "aiosqlite >= 0.21",
   "dtx_to_wif ~= 4.9",
@@ -21,7 +22,6 @@ authors = [
 ]
 classifiers = [
     "Programming Language :: Python :: 3",
-    "License :: OSI Approved :: MIT License",
     "Operating System :: OS Independent",
 ]
 requires-python = ">=3.11"
