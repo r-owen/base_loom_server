@@ -1,18 +1,18 @@
 repos:
   - repo: https://github.com/pre-commit/pre-commit-hooks
-    rev: v5.0.0
+    rev: v6.0.0
     hooks:
       - id: check-yaml
         exclude: conda/meta.yaml
       - id: check-xml
 
   - repo: https://github.com/pre-commit/mirrors-mypy
-    rev: v1.16.1
+    rev: v2.5.0
     hooks:
       - id: mypy
 
   - repo: https://github.com/astral-sh/ruff-pre-commit
-    rev: v0.12.2  # Specify the version of Ruff
+    rev: v0.17.8  # Specify the version of Ruff
     hooks:
       - id: ruff-check
         args: [--fix]  # Linter hook

@@ -13,7 +13,7 @@ readme = "README.md"
 dependencies = [
   "aiosqlite >= 0.21",
   "dtx_to_wif ~= 4.9",
-  "fastapi[standard] ~= 0.120",
+  "fastapi[standard] ~= 0.168, >= 0.168.5",
   "pyserial-asyncio-fast ~= 0.16",
 ]
 authors = [
@@ -33,10 +33,8 @@ dev = [
   "mkdocs",
   "playwright ~= 1.55",
   "pre-commit ~= 4.0",
-  "pytest ~= 8.3",
-  "pytest-asyncio ~= 0.25",
-  "sphinx",
-  "sphinxcontrib-napoleon",
+  "pytest ~= 9.0",
+  "pytest-asyncio ~= 1.3",
 ]
 
 [project.scripts]
@@ -87,6 +85,7 @@ ignore = [
   "C408",  # Objects to `dict` for literals
   "C901",  # Too complex
   "COM812",  # Demand trailing commas; argues with the formatter
+  "CPY001",  # Demand a copyright notice
   "D100",  # Demand each module have a docstring
   "D104",  # Demand a doc string in __init__.py
   "D105",  # Demand that magic methods have docstrings
