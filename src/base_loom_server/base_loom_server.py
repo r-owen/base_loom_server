@@ -816,7 +816,7 @@ class BaseLoomServer:
             pattern = reduced_pattern_from_pattern_data(name=command.name, data=pattern_data)
         except Exception as e:
             self.log.error(f"{self}: could not read pattern {command.name!r}: {e!r}")
-            raise CommandError(f"Could not read {command.name!r}: {e}") from e
+            raise CommandError(self.t("Could not read") + f" {command.name!r}: {e}") from e
 
         # Check that the pattern does not require too many shafts.
         # max_shaft_num needs +1 because pattern.threading is 0-based.

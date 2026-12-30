@@ -243,7 +243,7 @@ function readAndEncodeBinaryFile(file) {
         reader.onload = res => {
             resolve(res.target.result.split(',')[1])
         }
-        reader.onerror = () => reject(new Error(`Could not read "${file.name}": ${reader.error.message}`))
+        reader.onerror = () => reject(new Error(t("Could not read") + ` "${file.name}": ${reader.error.message}`))
         reader.readAsDataURL(file)
     })
 }
@@ -260,7 +260,7 @@ function readTextFile(file, encoding = "utf-8") {
         reader.onload = res => {
             resolve(res.target.result)
         }
-        reader.onerror = () => reject(new Error(`Could not read "${file.name}": ${reader.error.message}`))
+        reader.onerror = () => reject(new Error(t("Could not read") + ` "${file.name}": ${reader.error.message}`))
         reader.readAsText(file)
     })
 }
@@ -349,7 +349,7 @@ class Future {
         if (this.done) {
             return
         }
-        this.setException(new TimeoutError(`${this.description} timed out`))
+        this.setException(new TimeoutError(`${this.description} ` + t("timed out")))
     }
 }
 

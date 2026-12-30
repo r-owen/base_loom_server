@@ -24,6 +24,7 @@ import pytest
 import base_loom_server
 from base_loom_server.enums import DirectionControlEnum, MessageSeverityEnum, ModeEnum
 from base_loom_server.testutils import ALL_PATTERN_PATHS
+from base_loom_server.translations import get_translation_dict
 
 sync_api = pytest.importorskip("playwright.sync_api")
 
@@ -84,7 +85,7 @@ def server_url(full_control: bool, tmp_path: pathlib.Path) -> Iterator[str]:  # 
             deadline = time.monotonic() + STARTUP_TIMEOUT
             while True:
                 try:
-                    urllib.request.urlopen(url, timeout=1).close()  # noqa: S310
+                    urllib.request.urlopen(url, timeout=1).close()
                     break
                 except OSError:
                     if process.poll() is not None or time.monotonic() > deadline:
@@ -376,5 +377,59 @@ def test_current_pick_box(browser: Any, server_url: str) -> None:  # noqa: ANN40
             )
             block_size = jump_box[3]
             assert (jump_box[1] - current_box[1]) / block_size == current - jump
+    finally:
+        context.close()
+
+
+@pytest.mark.parametrize("full_control", [True], indirect=True)
+def test_translated_problems(browser: Any, server_url: str, tmp_path: pathlib.Path) -> None:  # noqa: ANN401
+    """Test that file read errors and command timeouts are shown in the current language."""
+    translation_dict = get_translation_dict("Français")
+    could_not_read = translation_dict["Could not read"]
+    timed_out = translation_dict["timed out"]
+    assert could_not_read != "Could not read"
+    assert timed_out != "timed out"
+
+    context = browser.new_context()
+    try:
+        page = context.new_page()
+        page.route("https://**", lambda route: route.abort())
+        page.goto(server_url)
+        wait_for_setting(page, "language", "English")
+        page.click("#mode_settings")
+        # Changing the language reloads the page
+        with page.expect_navigation():
+            page.select_option("#setting_language", "Français")
+        wait_for_setting(page, "language", "Français")
+
+        # A file the server cannot parse
+        page.evaluate("loomClient.uploadFiles([new File(['not a wif file'], 'bad.wif')])")
+        assert page.text_content("#command_problem").startswith(f"{could_not_read} 'bad.wif': ")
+
+        # Files the browser cannot read: one text and one binary
+        for suffix in (".wif", ".wpo"):
+            path = tmp_path / f"unreadable{suffix}"
+            path.write_bytes(b"some data")
+            page.evaluate("""() => {
+                document.getElementById("test_input")?.remove()
+                const input = document.createElement("input")
+                input.type = "file"
+                input.id = "test_input"
+                document.body.appendChild(input)
+            }""")
+            page.set_input_files("#test_input", path)
+            path.unlink()
+            page.evaluate("loomClient.uploadFiles(document.getElementById('test_input').files)")
+            assert page.text_content("#command_problem").startswith(f'{could_not_read} "{path.name}": ')
+
+        # A command with no reply
+        message = page.evaluate("""async () => {
+            try {
+                await new Future("upload", 1)
+            } catch (error) {
+                return error.message
+            }
+        }""")
+        assert message == f"upload {timed_out}"
     finally:
         context.close()

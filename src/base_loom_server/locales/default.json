@@ -13,7 +13,7 @@
   },
   "At start of threading": {
     "message": "At start of threading",
-    "description": "Displayed if you try to undo threading past the beginning"
+    "description": "Displayed if you try to undo threading (putting warp threads through the heddles) past the beginning"
   },
   "At start of weaving": {
     "message": "At start of weaving",
@@ -61,7 +61,7 @@
   },
   "Default threading group size": {
     "message": "Default threading group size",
-    "description": "Label text"
+    "description": "Label for a setting: the default number of warp threads to put through the heddles at a time. Not screw threads"
   },
   "Direction control": {
     "message": "Direction control",
