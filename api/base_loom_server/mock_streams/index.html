@@ -1,17 +1,14 @@
-<!DOCTYPE html>
-<html class="writer-html5" lang="en" >
-<head>
-    <meta charset="utf-8" />
-    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-      <link rel="shortcut icon" href="../../../img/favicon.ico" />
+<!DOCTYPE html><html class="writer-html5" lang="en"><head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <link rel="shortcut icon" href="../../../img/favicon.ico">
     <title>base_loom_server.mock_streams - Base Loom Server</title>
-    <link rel="stylesheet" href="../../../css/theme.css" />
-    <link rel="stylesheet" href="../../../css/theme_extra.css" />
-        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
-        <link href="../../../css/mkapi-common.css" rel="stylesheet" />
-        <link href="../../../css/mkapi-material.css" rel="stylesheet" />
-        <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="../../../css/theme.css">
+    <link rel="stylesheet" href="../../../css/theme_extra.css">
+        <link href="../../../css/mkapi-common.css" rel="stylesheet">
+        <link href="../../../css/mkapi-material.css" rel="stylesheet">
+        <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" rel="stylesheet">
     
       <script>
         // Current page data
@@ -22,14 +19,13 @@
     
     <!--[if lt IE 9]>
       <script src="../../../js/html5shiv.min.js"></script>
-    <![endif]-->
-      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
-      <script>hljs.highlightAll();</script> 
- <link href="../../../assets/stylesheets/glightbox.min.css" rel="stylesheet"/><style>
-    html.glightbox-open { overflow: initial; height: 100%; }
-    .gslide-title { margin-top: 0px; user-select: text; }
-    .gslide-desc { color: #666; user-select: text; }
-    .gslide-image img { background: white; }</style> <script src="../../../assets/javascripts/glightbox.min.js"></script></head>
+    <![endif]--> 
+<link href="../../../assets/stylesheets/glightbox.min.css" rel="stylesheet"><script src="../../../assets/javascripts/glightbox.min.js"></script><style id="glightbox-style">
+            html.glightbox-open { overflow: initial; height: 100%; }
+            .gslide-title { margin-top: 0px; user-select: text; }
+            .gslide-desc { color: #666; user-select: text; }
+            .gslide-image img { background: white; }
+        </style></head>
 
 <body class="wy-body-for-nav" role="document">
 
@@ -39,8 +35,8 @@
       <div class="wy-side-nav-search">
           <a href="../../.." class="icon icon-home"> Base Loom Server
         </a><div role="search">
-  <form id ="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
-      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here">
   </form>
 </div>
       </div>
@@ -84,7 +80,7 @@
               </ul>
               <p class="caption"><span class="caption-text">API Reference</span></p>
               <ul class="current">
-                  <li class="toctree-l1 current"><a class="reference internal current" >base_loom_server</a>
+                  <li class="toctree-l1 current"><a class="reference internal current">base_loom_server</a>
     <ul class="current">
                 <li class="toctree-l2"><a class="reference internal" href="../">base_loom_server</a>
                 </li>
@@ -146,6 +142,8 @@
     </li>
     <li class="toctree-l3"><a class="reference internal" href="#base_loom_server.mock_streams.StreamData">StreamData</a>
         <ul>
+    <li class="toctree-l4"><a class="reference internal" href="#base_loom_server.mock_streams.StreamData.close">close</a>
+    </li>
     <li class="toctree-l4"><a class="reference internal" href="#base_loom_server.mock_streams.StreamData.is_closed">is_closed</a>
     </li>
         </ul>
@@ -193,7 +191,7 @@
     <li class="wy-breadcrumbs-aside">
     </li>
   </ul>
-  <hr/>
+  <hr>
 </div>
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
             <div class="section" itemprop="articleBody">
@@ -222,23 +220,23 @@
 <ul class="mkapi-item-list">
 <li>
 <p><span class="mkapi-item-name"><a href="./#base_loom_server.mock_streams.MockStreamReader" title="base_loom_server.mock_streams.MockStreamReader">MockStreamReader</a></span>
- <span class="mkapi-dash">&mdash;</span>
+ <span class="mkapi-dash">—</span>
 Minimal mock stream reader that only supports line-oriented data
 and fixed-length unterminated messages.</p>
 </li>
 <li>
 <p><span class="mkapi-item-name"><a href="./#base_loom_server.mock_streams.MockStreamWriter" title="base_loom_server.mock_streams.MockStreamWriter">MockStreamWriter</a></span>
- <span class="mkapi-dash">&mdash;</span>
+ <span class="mkapi-dash">—</span>
 Minimal mock stream writer that only allows writing terminated data.</p>
 </li>
 <li>
 <p><span class="mkapi-item-name"><a href="./#base_loom_server.mock_streams.StreamData" title="base_loom_server.mock_streams.StreamData">StreamData</a></span>
- <span class="mkapi-dash">&mdash;</span>
+ <span class="mkapi-dash">—</span>
 Data contained in a mock stream.</p>
 </li>
 <li>
 <p><span class="mkapi-item-name"><a href="./#base_loom_server.mock_streams.BaseMockStream" title="base_loom_server.mock_streams.BaseMockStream">BaseMockStream</a></span>
- <span class="mkapi-dash">&mdash;</span>
+ <span class="mkapi-dash">—</span>
 Base class for MockStreamReader and MockStreamWriter.</p>
 </li>
 </ul>
@@ -255,7 +253,7 @@ Base class for MockStreamReader and MockStreamWriter.</p>
 <ul class="mkapi-item-list">
 <li>
 <p><span class="mkapi-item-name"><a href="./#base_loom_server.mock_streams.open_mock_connection" title="base_loom_server.mock_streams.open_mock_connection">open_mock_connection</a></span>
- <span class="mkapi-dash">&mdash;</span>
+ <span class="mkapi-dash">—</span>
 Create a mock stream reader, writer pair.</p>
 </li>
 </ul>
@@ -273,8 +271,8 @@ Create a mock stream reader, writer pair.</p>
 <span class="mkapi-object-name"><a href="./#base_loom_server.mock_streams.MockStreamReader" title="base_loom_server.mock_streams.MockStreamReader">MockStreamReader</a></span><span class="mkapi-signature"><span class="mkapi-paren">(</span><span class="mkapi-arg">sd</span><span class="mkapi-colon">: </span><span class="mkapi-ann"><a href="./#base_loom_server.mock_streams.StreamData" title="base_loom_server.mock_streams.StreamData">StreamData</a> | None</span><span class="mkapi-equal"> = </span><span class="mkapi-default">None</span><span class="mkapi-comma">, </span><span class="mkapi-arg">terminator</span><span class="mkapi-colon">: </span><span class="mkapi-ann">bytes</span><span class="mkapi-equal"> = </span><span class="mkapi-default"><span class="mkapi-tooltip" title="base_loom_server.mock_streams.DEFAULT_TERMINATOR">DEFAULT_TERMINATOR</span></span><span class="mkapi-paren">)</span></span>
 </p>
 <div class="mkapi-document">
-<p><p class="mkapi-bases" markdown="1">Bases :
-<span class="mkapi-base"><a href="./#base_loom_server.mock_streams.BaseMockStream" title="base_loom_server.mock_streams.BaseMockStream">BaseMockStream</a></span></p></p>
+<p class="mkapi-bases">Bases :
+<span class="mkapi-base"><a href="./#base_loom_server.mock_streams.BaseMockStream" title="base_loom_server.mock_streams.BaseMockStream">BaseMockStream</a></span></p>
 <p>Minimal mock stream reader that only supports line-oriented data
 and fixed-length unterminated messages.</p>
 <p>Intended to be created in one of two ways:</p>
@@ -296,12 +294,12 @@ and fixed-length unterminated messages.</p>
 <ul class="mkapi-item-list">
 <li>
 <p><span class="mkapi-item-name">sd</span> : 
-<span class="mkapi-item-type"><a href="./#base_loom_server.mock_streams.StreamData" title="base_loom_server.mock_streams.StreamData">StreamData</a> | None</span> <span class="mkapi-dash">&mdash;</span>
+<span class="mkapi-item-type"><a href="./#base_loom_server.mock_streams.StreamData" title="base_loom_server.mock_streams.StreamData">StreamData</a> | None</span> <span class="mkapi-dash">—</span>
 Stream data to use; if None create new.</p>
 </li>
 <li>
 <p><span class="mkapi-item-name">terminator</span> : 
-<span class="mkapi-item-type">bytes</span> <span class="mkapi-dash">&mdash;</span>
+<span class="mkapi-item-type">bytes</span> <span class="mkapi-dash">—</span>
 Required terminator. Calls to <a href="./#base_loom_server.mock_streams.MockStreamReader.readuntil" title="base_loom_server.mock_streams.MockStreamReader.readuntil"><code>readuntil</code></a> will raise
 <code>AssertionError</code> if the separator is not in the terminator.</p>
 </li>
@@ -319,27 +317,27 @@ Required terminator. Calls to <a href="./#base_loom_server.mock_streams.MockStre
 <ul class="mkapi-item-list">
 <li>
 <p><span class="mkapi-item-name"><a href="./#base_loom_server.mock_streams.MockStreamReader.at_eof" title="base_loom_server.mock_streams.MockStreamReader.at_eof">at_eof</a></span>
- <span class="mkapi-dash">&mdash;</span>
+ <span class="mkapi-dash">—</span>
 Return true if closed and all buffered data has been read.</p>
 </li>
 <li>
 <p><span class="mkapi-item-name"><a href="./#base_loom_server.mock_streams.MockStreamReader.readexactly" title="base_loom_server.mock_streams.MockStreamReader.readexactly">readexactly</a></span>
- <span class="mkapi-dash">&mdash;</span>
+ <span class="mkapi-dash">—</span>
 Read exactly n bytes (including a terminator, if any).</p>
 </li>
 <li>
 <p><span class="mkapi-item-name"><a href="./#base_loom_server.mock_streams.MockStreamReader.readline" title="base_loom_server.mock_streams.MockStreamReader.readline">readline</a></span>
- <span class="mkapi-dash">&mdash;</span>
+ <span class="mkapi-dash">—</span>
 Read one line of data ending with self.terminator.</p>
 </li>
 <li>
 <p><span class="mkapi-item-name"><a href="./#base_loom_server.mock_streams.MockStreamReader.readuntil" title="base_loom_server.mock_streams.MockStreamReader.readuntil">readuntil</a></span>
- <span class="mkapi-dash">&mdash;</span>
+ <span class="mkapi-dash">—</span>
 Read until the specified value.</p>
 </li>
 <li>
 <p><span class="mkapi-item-name"><a href="./#base_loom_server.mock_streams.MockStreamReader.create_writer" title="base_loom_server.mock_streams.MockStreamReader.create_writer">create_writer</a></span>
- <span class="mkapi-dash">&mdash;</span>
+ <span class="mkapi-dash">—</span>
 Create a MockStreamWriter that writes to this reader.</p>
 </li>
 </ul>
@@ -393,17 +391,17 @@ and the terminator is checked if self.terminator != b"".</p>
 <ul class="mkapi-item-list">
 <li>
 <p><span class="mkapi-item-name">AssertionError</span>
- <span class="mkapi-dash">&mdash;</span>
+ <span class="mkapi-dash">—</span>
 If the message is too long.</p>
 </li>
 <li>
 <p><span class="mkapi-item-name">asyncio.IncompleteReadError</span>
- <span class="mkapi-dash">&mdash;</span>
+ <span class="mkapi-dash">—</span>
 If the message is too short.</p>
 </li>
 <li>
 <p><span class="mkapi-item-name">AssertionError</span>
- <span class="mkapi-dash">&mdash;</span>
+ <span class="mkapi-dash">—</span>
 If self.terminator is not blank and the message
 is not terminated with self.terminator.</p>
 </li>
@@ -438,7 +436,7 @@ is not terminated with self.terminator.</p>
 <ul class="mkapi-item-list">
 <li>
 <p><span class="mkapi-item-name">AssertionError</span>
- <span class="mkapi-dash">&mdash;</span>
+ <span class="mkapi-dash">—</span>
 If self.terminator is blank.</p>
 </li>
 </ul>
@@ -472,12 +470,12 @@ If self.terminator is blank.</p>
 <ul class="mkapi-item-list">
 <li>
 <p><span class="mkapi-item-name">AssertionError</span>
- <span class="mkapi-dash">&mdash;</span>
+ <span class="mkapi-dash">—</span>
 If <code>separator</code> is blank.</p>
 </li>
 <li>
 <p><span class="mkapi-item-name">AssertionError</span>
- <span class="mkapi-dash">&mdash;</span>
+ <span class="mkapi-dash">—</span>
 If <code>separator</code> not in self.terminator.</p>
 </li>
 </ul>
@@ -512,8 +510,8 @@ If <code>separator</code> not in self.terminator.</p>
 <span class="mkapi-object-name"><a href="./#base_loom_server.mock_streams.MockStreamWriter" title="base_loom_server.mock_streams.MockStreamWriter">MockStreamWriter</a></span><span class="mkapi-signature"><span class="mkapi-paren">(</span><span class="mkapi-arg">sd</span><span class="mkapi-colon">: </span><span class="mkapi-ann"><a href="./#base_loom_server.mock_streams.StreamData" title="base_loom_server.mock_streams.StreamData">StreamData</a> | None</span><span class="mkapi-equal"> = </span><span class="mkapi-default">None</span><span class="mkapi-comma">, </span><span class="mkapi-arg">terminator</span><span class="mkapi-colon">: </span><span class="mkapi-ann">bytes</span><span class="mkapi-equal"> = </span><span class="mkapi-default"><span class="mkapi-tooltip" title="base_loom_server.mock_streams.DEFAULT_TERMINATOR">DEFAULT_TERMINATOR</span></span><span class="mkapi-paren">)</span></span>
 </p>
 <div class="mkapi-document">
-<p><p class="mkapi-bases" markdown="1">Bases :
-<span class="mkapi-base"><a href="./#base_loom_server.mock_streams.BaseMockStream" title="base_loom_server.mock_streams.BaseMockStream">BaseMockStream</a></span></p></p>
+<p class="mkapi-bases">Bases :
+<span class="mkapi-base"><a href="./#base_loom_server.mock_streams.BaseMockStream" title="base_loom_server.mock_streams.BaseMockStream">BaseMockStream</a></span></p>
 <p>Minimal mock stream writer that only allows writing terminated data.</p>
 <p>Intended to be created in one of two ways:</p>
 <ul>
@@ -534,12 +532,12 @@ If <code>separator</code> not in self.terminator.</p>
 <ul class="mkapi-item-list">
 <li>
 <p><span class="mkapi-item-name">sd</span> : 
-<span class="mkapi-item-type"><a href="./#base_loom_server.mock_streams.StreamData" title="base_loom_server.mock_streams.StreamData">StreamData</a> | None</span> <span class="mkapi-dash">&mdash;</span>
+<span class="mkapi-item-type"><a href="./#base_loom_server.mock_streams.StreamData" title="base_loom_server.mock_streams.StreamData">StreamData</a> | None</span> <span class="mkapi-dash">—</span>
 Stream data to use; if None create new.</p>
 </li>
 <li>
 <p><span class="mkapi-item-name">terminator</span> : 
-<span class="mkapi-item-type">bytes</span> <span class="mkapi-dash">&mdash;</span>
+<span class="mkapi-item-type">bytes</span> <span class="mkapi-dash">—</span>
 Required terminator. Calls to <a href="./#base_loom_server.mock_streams.MockStreamWriter.write" title="base_loom_server.mock_streams.MockStreamWriter.write"><code>write</code></a> with data that is not
 correctly terminated will raise <code>AssertionError</code>.</p>
 </li>
@@ -557,32 +555,32 @@ correctly terminated will raise <code>AssertionError</code>.</p>
 <ul class="mkapi-item-list">
 <li>
 <p><span class="mkapi-item-name"><a href="./#base_loom_server.mock_streams.MockStreamWriter.close" title="base_loom_server.mock_streams.MockStreamWriter.close">close</a></span>
- <span class="mkapi-dash">&mdash;</span>
+ <span class="mkapi-dash">—</span>
 Close the writer.</p>
 </li>
 <li>
 <p><span class="mkapi-item-name"><a href="./#base_loom_server.mock_streams.MockStreamWriter.is_closing" title="base_loom_server.mock_streams.MockStreamWriter.is_closing">is_closing</a></span>
- <span class="mkapi-dash">&mdash;</span>
+ <span class="mkapi-dash">—</span>
 Return true if the writer is closed or being closed.</p>
 </li>
 <li>
 <p><span class="mkapi-item-name"><a href="./#base_loom_server.mock_streams.MockStreamWriter.drain" title="base_loom_server.mock_streams.MockStreamWriter.drain">drain</a></span>
- <span class="mkapi-dash">&mdash;</span>
+ <span class="mkapi-dash">—</span>
 Push the current data to the reader.</p>
 </li>
 <li>
 <p><span class="mkapi-item-name"><a href="./#base_loom_server.mock_streams.MockStreamWriter.wait_closed" title="base_loom_server.mock_streams.MockStreamWriter.wait_closed">wait_closed</a></span>
- <span class="mkapi-dash">&mdash;</span>
+ <span class="mkapi-dash">—</span>
 Wait for closing to finish. A no-op if closed.</p>
 </li>
 <li>
 <p><span class="mkapi-item-name"><a href="./#base_loom_server.mock_streams.MockStreamWriter.write" title="base_loom_server.mock_streams.MockStreamWriter.write">write</a></span>
- <span class="mkapi-dash">&mdash;</span>
+ <span class="mkapi-dash">—</span>
 Write the specified data.</p>
 </li>
 <li>
 <p><span class="mkapi-item-name"><a href="./#base_loom_server.mock_streams.MockStreamWriter.create_reader" title="base_loom_server.mock_streams.MockStreamWriter.create_reader">create_reader</a></span>
- <span class="mkapi-dash">&mdash;</span>
+ <span class="mkapi-dash">—</span>
 Create a MockStreamReader that reads from this writer.</p>
 </li>
 </ul>
@@ -684,7 +682,7 @@ Create a MockStreamReader that reads from this writer.</p>
 <ul class="mkapi-item-list">
 <li>
 <p><span class="mkapi-item-name">AssertionError</span>
- <span class="mkapi-dash">&mdash;</span>
+ <span class="mkapi-dash">—</span>
 If self.terminator is not empty
 and <code>data</code> is not properly terminated.</p>
 </li>
@@ -750,12 +748,34 @@ and stream closing.</p>
 <div class="mkapi-section-content">
 <ul class="mkapi-item-list">
 <li>
+<p><span class="mkapi-item-name"><a href="./#base_loom_server.mock_streams.StreamData.close" title="base_loom_server.mock_streams.StreamData.close">close</a></span>
+ <span class="mkapi-dash">—</span>
+Close this stream and wake up the reader, if it is waiting for data.</p>
+</li>
+<li>
 <p><span class="mkapi-item-name"><a href="./#base_loom_server.mock_streams.StreamData.is_closed" title="base_loom_server.mock_streams.StreamData.is_closed">is_closed</a></span>
- <span class="mkapi-dash">&mdash;</span>
+ <span class="mkapi-dash">—</span>
 Return true if this stream has been closed.</p>
 </li>
 </ul>
 </div>
+</div>
+<p class="mkapi-object mkapi-page-source" id="base_loom_server.mock_streams.StreamData.close">
+<span class="mkapi-object-link">
+<span class="mkapi-parent-toggle" title="Toggle class names">
+<i class="fa-solid fa-square-plus"></i>
+</span>
+
+<a href="../../../src/base_loom_server/mock_streams/#base_loom_server.mock_streams.StreamData.close" title="Go to source">source</a>
+<span class="mkapi-document-toggle" title="Toggle all docs">
+<i class="fa-regular fa-square-minus"></i>
+</span>
+</span><span class="mkapi-object-kind">method</span>
+<span class="mkapi-object-parent">
+<a href="./#base_loom_server.mock_streams.StreamData" title="base_loom_server.mock_streams.StreamData">StreamData</a><span class="mkapi-dot">.</span></span><span class="mkapi-object-name"><a href="./#base_loom_server.mock_streams.StreamData.close" title="base_loom_server.mock_streams.StreamData.close">close</a></span><span class="mkapi-signature"><span class="mkapi-paren">(</span><span class="mkapi-paren">)</span><span class="mkapi-arrow"> → </span><span class="mkapi-return">None</span></span>
+</p>
+<div class="mkapi-document">
+<p>Close this stream and wake up the reader, if it is waiting for data.</p>
 </div>
 <p class="mkapi-object mkapi-page-source" id="base_loom_server.mock_streams.StreamData.is_closed">
 <span class="mkapi-object-link">
@@ -799,12 +819,12 @@ Return true if this stream has been closed.</p>
 <ul class="mkapi-item-list">
 <li>
 <p><span class="mkapi-item-name">sd</span> : 
-<span class="mkapi-item-type"><a href="./#base_loom_server.mock_streams.StreamData" title="base_loom_server.mock_streams.StreamData">StreamData</a> | None</span> <span class="mkapi-dash">&mdash;</span>
+<span class="mkapi-item-type"><a href="./#base_loom_server.mock_streams.StreamData" title="base_loom_server.mock_streams.StreamData">StreamData</a> | None</span> <span class="mkapi-dash">—</span>
 Stream data to use; if None create new.</p>
 </li>
 <li>
 <p><span class="mkapi-item-name">terminator</span> : 
-<span class="mkapi-item-type">bytes</span> <span class="mkapi-dash">&mdash;</span>
+<span class="mkapi-item-type">bytes</span> <span class="mkapi-dash">—</span>
 Required terminator.</p>
 </li>
 </ul>
@@ -818,7 +838,7 @@ Required terminator.</p>
         <a href="../nmcli_wifi/" class="btn btn-neutral float-right" title="base_loom_server.nmcli_wifi">Next <span class="icon icon-circle-arrow-right"></span></a>
     </div>
 
-  <hr/>
+  <hr>
 
   <div role="contentinfo">
     <!-- Copyright etc -->
@@ -838,10 +858,10 @@ Required terminator.</p>
   <span class="rst-current-version" data-toggle="rst-current-version">
     
     
-      <span><a href="../main/" style="color: #fcfcfc">&laquo; Previous</a></span>
+      <span><a href="../main/" style="color: #fcfcfc">« Previous</a></span>
     
     
-      <span><a href="../nmcli_wifi/" style="color: #fcfcfc">Next &raquo;</a></span>
+      <span><a href="../nmcli_wifi/" style="color: #fcfcfc">Next »</a></span>
     
   </span>
 </div>
@@ -857,6 +877,7 @@ Required terminator.</p>
         });
     </script>
 
+
+
 <script id="init-glightbox">const lightbox = GLightbox({"touchNavigation": true, "loop": false, "zoomable": true, "draggable": true, "openEffect": "zoom", "closeEffect": "zoom", "slideEffect": "slide"});
-</script></body>
-</html>
+</script></body></html>

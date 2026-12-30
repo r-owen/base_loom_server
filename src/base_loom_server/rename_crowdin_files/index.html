@@ -1,17 +1,14 @@
-<!DOCTYPE html>
-<html class="writer-html5" lang="en" >
-<head>
-    <meta charset="utf-8" />
-    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-      <link rel="shortcut icon" href="../../../img/favicon.ico" />
+<!DOCTYPE html><html class="writer-html5" lang="en"><head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <link rel="shortcut icon" href="../../../img/favicon.ico">
     <title>base_loom_server.rename_crowdin_files - Base Loom Server</title>
-    <link rel="stylesheet" href="../../../css/theme.css" />
-    <link rel="stylesheet" href="../../../css/theme_extra.css" />
-        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
-        <link href="../../../css/mkapi-common.css" rel="stylesheet" />
-        <link href="../../../css/mkapi-material.css" rel="stylesheet" />
-        <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="../../../css/theme.css">
+    <link rel="stylesheet" href="../../../css/theme_extra.css">
+        <link href="../../../css/mkapi-common.css" rel="stylesheet">
+        <link href="../../../css/mkapi-material.css" rel="stylesheet">
+        <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" rel="stylesheet">
     
       <script>
         // Current page data
@@ -22,14 +19,13 @@
     
     <!--[if lt IE 9]>
       <script src="../../../js/html5shiv.min.js"></script>
-    <![endif]-->
-      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
-      <script>hljs.highlightAll();</script> 
- <link href="../../../assets/stylesheets/glightbox.min.css" rel="stylesheet"/><style>
-    html.glightbox-open { overflow: initial; height: 100%; }
-    .gslide-title { margin-top: 0px; user-select: text; }
-    .gslide-desc { color: #666; user-select: text; }
-    .gslide-image img { background: white; }</style> <script src="../../../assets/javascripts/glightbox.min.js"></script></head>
+    <![endif]--> 
+<link href="../../../assets/stylesheets/glightbox.min.css" rel="stylesheet"><script src="../../../assets/javascripts/glightbox.min.js"></script><style id="glightbox-style">
+            html.glightbox-open { overflow: initial; height: 100%; }
+            .gslide-title { margin-top: 0px; user-select: text; }
+            .gslide-desc { color: #666; user-select: text; }
+            .gslide-image img { background: white; }
+        </style></head>
 
 <body class="wy-body-for-nav" role="document">
 
@@ -39,8 +35,8 @@
       <div class="wy-side-nav-search">
           <a href="../../.." class="icon icon-home"> Base Loom Server
         </a><div role="search">
-  <form id ="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
-      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here">
   </form>
 </div>
       </div>
@@ -84,7 +80,7 @@
               </ul>
               <p class="caption"><span class="caption-text">API Reference</span></p>
               <ul>
-                  <li class="toctree-l1"><a class="reference internal" >base_loom_server</a>
+                  <li class="toctree-l1"><a class="reference internal">base_loom_server</a>
     <ul>
                 <li class="toctree-l2"><a class="reference internal" href="../../../api/base_loom_server/">base_loom_server</a>
                 </li>
@@ -149,7 +145,7 @@
     <li class="wy-breadcrumbs-aside">
     </li>
   </ul>
-  <hr/>
+  <hr>
 </div>
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
             <div class="section" itemprop="articleBody">
@@ -158,14 +154,14 @@
 <span class="mkapi-object-link">
 
 
-<a href="../../../api/base_loom_server/rename_crowdin_files/#base_loom_server.rename_crowdin_files" title="Go to docs">docs</a>
+<a href="../../../api/base_loom_server/rename_crowdin_files/#base_loom_server.rename_crowdin_files" title="Go to docs">[docs]</a>
 <span class="mkapi-document-toggle" title="Toggle all docs">
 <i class="fa-regular fa-square-minus"></i>
 </span>
 </span><span class="mkapi-object-kind">module</span>
 <span class="mkapi-object-name"><a href="./#base_loom_server.rename_crowdin_files" title="base_loom_server.rename_crowdin_files">base_loom_server.rename_crowdin_files</a></span>
 </p>
-<div class="mkapi-source no-copy highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<div class="mkapi-source no-copy highlight"><table class="highlighttable"><tbody><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
 <span class="normal"> 2</span>
 <span class="normal"> 3</span>
 <span class="normal"> 4</span>
@@ -235,82 +231,82 @@
 <span class="normal">68</span>
 <span class="normal">69</span>
 <span class="normal">70</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="c1"># ruff: noqa: T201</span>
-<span class="kn">import</span> <span class="nn">argparse</span>
-<span class="kn">import</span> <span class="nn">pathlib</span>
-<span class="kn">from</span> <span class="nn">importlib.resources.abc</span> <span class="kn">import</span> <span class="n">Traversable</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">argparse</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pathlib</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">importlib.resources.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Traversable</span>
 
 <span class="c1"># Dict of language name in English, language name in the native language</span>
 <span class="n">LANGUAGE_DICT</span> <span class="o">=</span> <span class="p">{</span>
-    <span class="s2">&quot;da-DK&quot;</span><span class="p">:</span> <span class="s2">&quot;Dansk&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;nl-NL&quot;</span><span class="p">:</span> <span class="s2">&quot;Nederlands&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;fi-FI&quot;</span><span class="p">:</span> <span class="s2">&quot;Suomi&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;fr-FR&quot;</span><span class="p">:</span> <span class="s2">&quot;Français&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;de-DE&quot;</span><span class="p">:</span> <span class="s2">&quot;Deutsch&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;it-IT&quot;</span><span class="p">:</span> <span class="s2">&quot;Italiano&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;no-NO&quot;</span><span class="p">:</span> <span class="s2">&quot;Norsk&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;es-ES&quot;</span><span class="p">:</span> <span class="s2">&quot;Español&quot;</span><span class="p">,</span>
-    <span class="s2">&quot;sv-SE&quot;</span><span class="p">:</span> <span class="s2">&quot;Svenska&quot;</span><span class="p">,</span>
+    <span class="s2">"da-DK"</span><span class="p">:</span> <span class="s2">"Dansk"</span><span class="p">,</span>
+    <span class="s2">"nl-NL"</span><span class="p">:</span> <span class="s2">"Nederlands"</span><span class="p">,</span>
+    <span class="s2">"fi-FI"</span><span class="p">:</span> <span class="s2">"Suomi"</span><span class="p">,</span>
+    <span class="s2">"fr-FR"</span><span class="p">:</span> <span class="s2">"Français"</span><span class="p">,</span>
+    <span class="s2">"de-DE"</span><span class="p">:</span> <span class="s2">"Deutsch"</span><span class="p">,</span>
+    <span class="s2">"it-IT"</span><span class="p">:</span> <span class="s2">"Italiano"</span><span class="p">,</span>
+    <span class="s2">"no-NO"</span><span class="p">:</span> <span class="s2">"Norsk"</span><span class="p">,</span>
+    <span class="s2">"es-ES"</span><span class="p">:</span> <span class="s2">"Español"</span><span class="p">,</span>
+    <span class="s2">"sv-SE"</span><span class="p">:</span> <span class="s2">"Svenska"</span><span class="p">,</span>
 <span class="p">}</span>
 
 
-<span class="k">def</span> <span class="nf">_rename_crowdin_files</span><span class="p">(</span><span class="n">in_dir</span><span class="p">:</span> <span class="n">Traversable</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Implement rename_crowdin_files.</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">_rename_crowdin_files</span><span class="p">(</span><span class="n">in_dir</span><span class="p">:</span> <span class="n">Traversable</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Implement rename_crowdin_files.</span>
 
 <span class="sd">    Args:</span>
 <span class="sd">        in_dir: Path to a directory containing the translation files from crowdin.</span>
 <span class="sd">           The files may (and usually or always will be) arranged a set of subfolders,</span>
 <span class="sd">           with one file per subfolder. The file names will be {language}.json</span>
 <span class="sd">           where language is the name of the language in English.</span>
-<span class="sd">           Files in the &quot;locales&quot; directory are ignored.</span>
+<span class="sd">           Files in the "locales" directory are ignored.</span>
 
 <span class="sd">    Raises:</span>
 <span class="sd">        RuntimeError: If the same new language name is found twice.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
-    <span class="n">outdir</span> <span class="o">=</span> <span class="n">in_dir</span><span class="o">.</span><span class="n">joinpath</span><span class="p">(</span><span class="s2">&quot;locales&quot;</span><span class="p">)</span>
+<span class="sd">    """</span>
+    <span class="n">outdir</span> <span class="o">=</span> <span class="n">in_dir</span><span class="o">.</span><span class="n">joinpath</span><span class="p">(</span><span class="s2">"locales"</span><span class="p">)</span>
     <span class="n">outdir</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>  <span class="c1"># type: ignore[attr-defined]</span>
 
     <span class="c1"># A dict of new_name: original path</span>
     <span class="n">names_seen</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">pathlib</span><span class="o">.</span><span class="n">Path</span><span class="p">]</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">()</span>
 
-    <span class="k">for</span> <span class="n">old_path</span> <span class="ow">in</span> <span class="n">in_dir</span><span class="o">.</span><span class="n">glob</span><span class="p">(</span><span class="s2">&quot;**/*.json&quot;</span><span class="p">):</span>  <span class="c1"># type: ignore[attr-defined]</span>
+    <span class="k">for</span> <span class="n">old_path</span> <span class="ow">in</span> <span class="n">in_dir</span><span class="o">.</span><span class="n">glob</span><span class="p">(</span><span class="s2">"**/*.json"</span><span class="p">):</span>  <span class="c1"># type: ignore[attr-defined]</span>
         <span class="k">if</span> <span class="n">old_path</span><span class="o">.</span><span class="n">parent</span> <span class="o">==</span> <span class="n">outdir</span><span class="p">:</span>
             <span class="k">continue</span>
 
         <span class="n">new_name</span> <span class="o">=</span> <span class="n">LANGUAGE_DICT</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">old_path</span><span class="o">.</span><span class="n">stem</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">new_name</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;WARNING: skipping </span><span class="si">{</span><span class="n">old_path</span><span class="si">}</span><span class="s2"> because </span><span class="si">{</span><span class="n">old_path</span><span class="o">.</span><span class="n">stem</span><span class="si">}</span><span class="s2"> is not in LANGUAGE_DICT&quot;</span><span class="p">)</span>
+            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"WARNING: skipping </span><span class="si">{</span><span class="n">old_path</span><span class="si">}</span><span class="s2"> because </span><span class="si">{</span><span class="n">old_path</span><span class="o">.</span><span class="n">stem</span><span class="si">}</span><span class="s2"> is not in LANGUAGE_DICT"</span><span class="p">)</span>
             <span class="k">continue</span>
 
         <span class="n">previous_path</span> <span class="o">=</span> <span class="n">names_seen</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">new_name</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">previous_path</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">new_name</span><span class="si">}</span><span class="s2"> found twice: in </span><span class="si">{</span><span class="n">previous_path</span><span class="si">}</span><span class="s2"> and </span><span class="si">{</span><span class="n">old_path</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+            <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">new_name</span><span class="si">}</span><span class="s2"> found twice: in </span><span class="si">{</span><span class="n">previous_path</span><span class="si">}</span><span class="s2"> and </span><span class="si">{</span><span class="n">old_path</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
         <span class="n">names_seen</span><span class="p">[</span><span class="n">new_name</span><span class="p">]</span> <span class="o">=</span> <span class="n">old_path</span>
-        <span class="n">new_path</span> <span class="o">=</span> <span class="n">outdir</span><span class="o">.</span><span class="n">joinpath</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">new_name</span><span class="si">}</span><span class="s2">.json&quot;</span><span class="p">)</span>
+        <span class="n">new_path</span> <span class="o">=</span> <span class="n">outdir</span><span class="o">.</span><span class="n">joinpath</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">new_name</span><span class="si">}</span><span class="s2">.json"</span><span class="p">)</span>
         <span class="n">old_path</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="n">new_path</span><span class="p">)</span>
-        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Moved </span><span class="si">{</span><span class="n">old_path</span><span class="si">}</span><span class="s2"> to </span><span class="si">{</span><span class="n">new_path</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Moved </span><span class="si">{</span><span class="n">old_path</span><span class="si">}</span><span class="s2"> to </span><span class="si">{</span><span class="n">new_path</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
 
-<span class="k">def</span> <span class="nf">rename_crowdin_files</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span><div class="mkapi-source-link" id="base_loom_server.rename_crowdin_files.rename_crowdin_files"><a href="../../../api/base_loom_server/rename_crowdin_files/#base_loom_server.rename_crowdin_files.rename_crowdin_files" title="Go to docs">docs</a></div>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Process translation files from crowdin.</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">rename_crowdin_files</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span><div class="mkapi-source-link" id="base_loom_server.rename_crowdin_files.rename_crowdin_files"><a href="../../../api/base_loom_server/rename_crowdin_files/#base_loom_server.rename_crowdin_files.rename_crowdin_files" title="Go to docs">[docs]</a></div>
+<span class="w">    </span><span class="sd">"""Process translation files from crowdin.</span>
 
 <span class="sd">    Rename crowdin files to the language name in the original language,</span>
-<span class="sd">    and move them to a subfolder of in_dir named &quot;locales&quot; (which is created, if necesary).</span>
-<span class="sd">    The user can then copy any of these files to &quot;locales&quot; in the base_loom_server package.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    and move them to a subfolder of in_dir named "locales" (which is created, if necesary).</span>
+<span class="sd">    The user can then copy any of these files to "locales" in the base_loom_server package.</span>
+<span class="sd">    """</span>
     <span class="n">parser</span> <span class="o">=</span> <span class="n">argparse</span><span class="o">.</span><span class="n">ArgumentParser</span><span class="p">(</span>
-        <span class="n">description</span><span class="o">=</span><span class="s2">&quot;Move and rename translation files from crowdin to a new locales subdirectory&quot;</span>
+        <span class="n">description</span><span class="o">=</span><span class="s2">"Move and rename translation files from crowdin to a new locales subdirectory"</span>
     <span class="p">)</span>
-    <span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">&quot;in_dir&quot;</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="n">pathlib</span><span class="o">.</span><span class="n">Path</span><span class="p">,</span> <span class="n">help</span><span class="o">=</span><span class="s2">&quot;Folder containing crowdin translation files&quot;</span><span class="p">)</span>
+    <span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">"in_dir"</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="n">pathlib</span><span class="o">.</span><span class="n">Path</span><span class="p">,</span> <span class="n">help</span><span class="o">=</span><span class="s2">"Folder containing crowdin translation files"</span><span class="p">)</span>
     <span class="n">args</span> <span class="o">=</span> <span class="n">parser</span><span class="o">.</span><span class="n">parse_args</span><span class="p">()</span>
     <span class="n">_rename_crowdin_files</span><span class="p">(</span><span class="n">in_dir</span><span class="o">=</span><span class="n">args</span><span class="o">.</span><span class="n">in_dir</span><span class="p">)</span>
-</code></pre></div></td></tr></table></div>
+</code></pre></div></td></tr></tbody></table></div>
 
               
             </div>
           </div><footer>
 
-  <hr/>
+  <hr>
 
   <div role="contentinfo">
     <!-- Copyright etc -->
@@ -345,6 +341,7 @@
         });
     </script>
 
+
+
 <script id="init-glightbox">const lightbox = GLightbox({"touchNavigation": true, "loop": false, "zoomable": true, "draggable": true, "openEffect": "zoom", "closeEffect": "zoom", "slideEffect": "slide"});
-</script></body>
-</html>
+</script></body></html>

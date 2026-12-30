@@ -1,17 +1,14 @@
-<!DOCTYPE html>
-<html class="writer-html5" lang="en" >
-<head>
-    <meta charset="utf-8" />
-    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-      <link rel="shortcut icon" href="../img/favicon.ico" />
+<!DOCTYPE html><html class="writer-html5" lang="en"><head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <link rel="shortcut icon" href="../img/favicon.ico">
     <title>Coding - Base Loom Server</title>
-    <link rel="stylesheet" href="../css/theme.css" />
-    <link rel="stylesheet" href="../css/theme_extra.css" />
-        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
-        <link href="../css/mkapi-common.css" rel="stylesheet" />
-        <link href="../css/mkapi-material.css" rel="stylesheet" />
-        <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="../css/theme.css">
+    <link rel="stylesheet" href="../css/theme_extra.css">
+        <link href="../css/mkapi-common.css" rel="stylesheet">
+        <link href="../css/mkapi-material.css" rel="stylesheet">
+        <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" rel="stylesheet">
     
       <script>
         // Current page data
@@ -22,14 +19,13 @@
     
     <!--[if lt IE 9]>
       <script src="../js/html5shiv.min.js"></script>
-    <![endif]-->
-      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
-      <script>hljs.highlightAll();</script> 
- <link href="../assets/stylesheets/glightbox.min.css" rel="stylesheet"/><style>
-    html.glightbox-open { overflow: initial; height: 100%; }
-    .gslide-title { margin-top: 0px; user-select: text; }
-    .gslide-desc { color: #666; user-select: text; }
-    .gslide-image img { background: white; }</style> <script src="../assets/javascripts/glightbox.min.js"></script></head>
+    <![endif]--> 
+<link href="../assets/stylesheets/glightbox.min.css" rel="stylesheet"><script src="../assets/javascripts/glightbox.min.js"></script><style id="glightbox-style">
+            html.glightbox-open { overflow: initial; height: 100%; }
+            .gslide-title { margin-top: 0px; user-select: text; }
+            .gslide-desc { color: #666; user-select: text; }
+            .gslide-image img { background: white; }
+        </style></head>
 
 <body class="wy-body-for-nav" role="document">
 
@@ -39,8 +35,8 @@
       <div class="wy-side-nav-search">
           <a href=".." class="icon icon-home"> Base Loom Server
         </a><div role="search">
-  <form id ="rtd-search-form" class="wy-form" action="../search.html" method="get">
-      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here">
   </form>
 </div>
       </div>
@@ -90,7 +86,7 @@
               </ul>
               <p class="caption"><span class="caption-text">API Reference</span></p>
               <ul>
-                  <li class="toctree-l1"><a class="reference internal" >base_loom_server</a>
+                  <li class="toctree-l1"><a class="reference internal">base_loom_server</a>
     <ul>
                 <li class="toctree-l2"><a class="reference internal" href="../api/base_loom_server/">base_loom_server</a>
                 </li>
@@ -155,7 +151,7 @@
     <li class="wy-breadcrumbs-aside">
     </li>
   </ul>
-  <hr/>
+  <hr>
 </div>
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
             <div class="section" itemprop="articleBody">
@@ -185,6 +181,12 @@
   (see the file <code>pyproject.toml</code> for the full list).</p>
 <ul>
 <li>
+<p>Install the web browser used by one of the unit tests
+  (the test is skipped if this browser is not installed):</p>
+<pre><code>playwright install webkit
+</code></pre>
+</li>
+<li>
 <p>Activate the pre-commit hooks:</p>
 <pre><code>pre-commit install
 </code></pre>
@@ -207,6 +209,14 @@
 <pre><code>* `--reset-db` Reset the pattern database. Try this if you think the database is corrupted.
 
 * `--verbose` Print more diagnostic information.
+
+* `--reload` Scan for changed Python code and automatically reload it.
+  Use with caution because:
+
+    * It watches everything in the directory you run the command from
+     (which may not even include the source code!).
+    * The loom is disconnected every time a reload occurs,
+      so you will have to refresh your browser.
 </code></pre>
 <p>Note that the example loom server uses the same pattern database as
   <a href="https://pypi.org/project/seguin-loom-server/">seguin_loom_server</a>
@@ -221,10 +231,8 @@
 <p>In mock mode the web page shows a few extra controls for debugging.</p>
 </li>
 <li>
-<p>Warning: the web server's automatic reload feature, which reloads Python code whenever you save changes,
-  <em>does not work</em> with this software.
-  Instead you have to kill the web server by typing control-C several times, until you get a terminal prompt, then run the server again.
-  This may be a bug in uvicorn; see <a href="https://github.com/encode/uvicorn/discussions/2075">this discussion</a> for more information.</p>
+<p>Note: the web server's automatic reload feature, which reloads Python code
+  whenever you save changes, is disabled because it can cause problems.</p>
 </li>
 </ul>
 <h2 id="writing-a-loom-server">Writing a Loom Server</h2>
@@ -272,7 +280,7 @@
         <a href="../translations/" class="btn btn-neutral float-right" title="Translations">Next <span class="icon icon-circle-arrow-right"></span></a>
     </div>
 
-  <hr/>
+  <hr>
 
   <div role="contentinfo">
     <!-- Copyright etc -->
@@ -292,10 +300,10 @@
   <span class="rst-current-version" data-toggle="rst-current-version">
     
     
-      <span><a href="../installing/" style="color: #fcfcfc">&laquo; Previous</a></span>
+      <span><a href="../installing/" style="color: #fcfcfc">« Previous</a></span>
     
     
-      <span><a href="../translations/" style="color: #fcfcfc">Next &raquo;</a></span>
+      <span><a href="../translations/" style="color: #fcfcfc">Next »</a></span>
     
   </span>
 </div>
@@ -311,6 +319,7 @@
         });
     </script>
 
+
+
 <script id="init-glightbox">const lightbox = GLightbox({"touchNavigation": true, "loop": false, "zoomable": true, "draggable": true, "openEffect": "zoom", "closeEffect": "zoom", "slideEffect": "slide"});
-</script></body>
-</html>
+</script></body></html>

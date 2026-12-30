@@ -1,17 +1,14 @@
-<!DOCTYPE html>
-<html class="writer-html5" lang="en" >
-<head>
-    <meta charset="utf-8" />
-    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-      <link rel="shortcut icon" href="../../../img/favicon.ico" />
+<!DOCTYPE html><html class="writer-html5" lang="en"><head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <link rel="shortcut icon" href="../../../img/favicon.ico">
     <title>base_loom_server.compute_tabby - Base Loom Server</title>
-    <link rel="stylesheet" href="../../../css/theme.css" />
-    <link rel="stylesheet" href="../../../css/theme_extra.css" />
-        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
-        <link href="../../../css/mkapi-common.css" rel="stylesheet" />
-        <link href="../../../css/mkapi-material.css" rel="stylesheet" />
-        <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="../../../css/theme.css">
+    <link rel="stylesheet" href="../../../css/theme_extra.css">
+        <link href="../../../css/mkapi-common.css" rel="stylesheet">
+        <link href="../../../css/mkapi-material.css" rel="stylesheet">
+        <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" rel="stylesheet">
     
       <script>
         // Current page data
@@ -22,14 +19,13 @@
     
     <!--[if lt IE 9]>
       <script src="../../../js/html5shiv.min.js"></script>
-    <![endif]-->
-      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
-      <script>hljs.highlightAll();</script> 
- <link href="../../../assets/stylesheets/glightbox.min.css" rel="stylesheet"/><style>
-    html.glightbox-open { overflow: initial; height: 100%; }
-    .gslide-title { margin-top: 0px; user-select: text; }
-    .gslide-desc { color: #666; user-select: text; }
-    .gslide-image img { background: white; }</style> <script src="../../../assets/javascripts/glightbox.min.js"></script></head>
+    <![endif]--> 
+<link href="../../../assets/stylesheets/glightbox.min.css" rel="stylesheet"><script src="../../../assets/javascripts/glightbox.min.js"></script><style id="glightbox-style">
+            html.glightbox-open { overflow: initial; height: 100%; }
+            .gslide-title { margin-top: 0px; user-select: text; }
+            .gslide-desc { color: #666; user-select: text; }
+            .gslide-image img { background: white; }
+        </style></head>
 
 <body class="wy-body-for-nav" role="document">
 
@@ -39,8 +35,8 @@
       <div class="wy-side-nav-search">
           <a href="../../.." class="icon icon-home"> Base Loom Server
         </a><div role="search">
-  <form id ="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
-      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here">
   </form>
 </div>
       </div>
@@ -84,7 +80,7 @@
               </ul>
               <p class="caption"><span class="caption-text">API Reference</span></p>
               <ul>
-                  <li class="toctree-l1"><a class="reference internal" >base_loom_server</a>
+                  <li class="toctree-l1"><a class="reference internal">base_loom_server</a>
     <ul>
                 <li class="toctree-l2"><a class="reference internal" href="../../../api/base_loom_server/">base_loom_server</a>
                 </li>
@@ -149,7 +145,7 @@
     <li class="wy-breadcrumbs-aside">
     </li>
   </ul>
-  <hr/>
+  <hr>
 </div>
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
             <div class="section" itemprop="articleBody">
@@ -158,14 +154,14 @@
 <span class="mkapi-object-link">
 
 
-<a href="../../../api/base_loom_server/compute_tabby/#base_loom_server.compute_tabby" title="Go to docs">docs</a>
+<a href="../../../api/base_loom_server/compute_tabby/#base_loom_server.compute_tabby" title="Go to docs">[docs]</a>
 <span class="mkapi-document-toggle" title="Toggle all docs">
 <i class="fa-regular fa-square-minus"></i>
 </span>
 </span><span class="mkapi-object-kind">module</span>
 <span class="mkapi-object-name"><a href="./#base_loom_server.compute_tabby" title="base_loom_server.compute_tabby">base_loom_server.compute_tabby</a></span>
 </p>
-<div class="mkapi-source no-copy highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">  1</span>
+<div class="mkapi-source no-copy highlight"><table class="highlighttable"><tbody><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">  1</span>
 <span class="normal">  2</span>
 <span class="normal">  3</span>
 <span class="normal">  4</span>
@@ -498,14 +494,14 @@
 <span class="normal">331</span>
 <span class="normal">332</span>
 <span class="normal">333</span>
-<span class="normal">334</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="kn">import</span> <span class="nn">functools</span>
-<span class="kn">import</span> <span class="nn">itertools</span>
-<span class="kn">import</span> <span class="nn">math</span>
-<span class="kn">import</span> <span class="nn">operator</span>
-<span class="kn">from</span> <span class="nn">collections.abc</span> <span class="kn">import</span> <span class="n">Iterable</span>
-<span class="kn">from</span> <span class="nn">typing</span> <span class="kn">import</span> <span class="n">NamedTuple</span>
+<span class="normal">334</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">functools</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">itertools</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">operator</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Iterable</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">NamedTuple</span>
 
-<span class="kn">from</span> <span class="nn">.utils</span> <span class="kn">import</span> <span class="n">prune_duplicates</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">prune_duplicates</span>
 
 <span class="c1"># Maximum number of starting points for iterations in compute_tabby_shaft_word1.</span>
 <span class="c1"># Avoid very large values to keep compute time reasonable.</span>
@@ -515,8 +511,8 @@
 <span class="n">INITIAL_TABBY_METRIC</span> <span class="o">=</span> <span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">inf</span><span class="p">,</span> <span class="n">math</span><span class="o">.</span><span class="n">inf</span><span class="p">,</span> <span class="n">math</span><span class="o">.</span><span class="n">inf</span><span class="p">,</span> <span class="n">math</span><span class="o">.</span><span class="n">inf</span><span class="p">)</span>
 
 
-<span class="k">class</span> <span class="nc">TabbyMetric</span><span class="p">(</span><span class="n">NamedTuple</span><span class="p">):</span><div class="mkapi-source-link" id="base_loom_server.compute_tabby.TabbyMetric"><a href="../../../api/base_loom_server/compute_tabby/#base_loom_server.compute_tabby.TabbyMetric" title="Go to docs">docs</a></div>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Tabby metric.</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">TabbyMetric</span><span class="p">(</span><span class="n">NamedTuple</span><span class="p">):</span><div class="mkapi-source-link" id="base_loom_server.compute_tabby.TabbyMetric"><a href="../../../api/base_loom_server/compute_tabby/#base_loom_server.compute_tabby.TabbyMetric" title="Go to docs">[docs]</a></div>
+<span class="w">    </span><span class="sd">"""Tabby metric.</span>
 
 <span class="sd">    Smaller values are better, as in:</span>
 
@@ -533,16 +529,16 @@
 
 <span class="sd">    The reason tabby_shaft_word is included is to algorithms can favor the shortest</span>
 <span class="sd">    shaft word that minimizes the other criteria.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="n">missing_transitions</span><span class="p">:</span> <span class="nb">int</span>
     <span class="n">longest_float_length</span><span class="p">:</span> <span class="nb">int</span>
     <span class="n">num_longest_floats</span><span class="p">:</span> <span class="nb">int</span>
     <span class="n">tabby_shaft_word</span><span class="p">:</span> <span class="nb">int</span>
 
-<div class="mkapi-source-link" id="base_loom_server.compute_tabby.compute_tabby_metric"><a href="../../../api/base_loom_server/compute_tabby/#base_loom_server.compute_tabby.compute_tabby_metric" title="Go to docs">docs</a></div>
-<span class="k">def</span> <span class="nf">compute_tabby_metric</span><span class="p">(</span><span class="n">tabby_shaft_word</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">threading</span><span class="p">:</span> <span class="n">Iterable</span><span class="p">[</span><span class="nb">int</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">TabbyMetric</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Compute the a measure of tabby quality.</span>
+<div class="mkapi-source-link" id="base_loom_server.compute_tabby.compute_tabby_metric"><a href="../../../api/base_loom_server/compute_tabby/#base_loom_server.compute_tabby.compute_tabby_metric" title="Go to docs">[docs]</a></div>
+<span class="k">def</span><span class="w"> </span><span class="nf">compute_tabby_metric</span><span class="p">(</span><span class="n">tabby_shaft_word</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">threading</span><span class="p">:</span> <span class="n">Iterable</span><span class="p">[</span><span class="nb">int</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">TabbyMetric</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Compute the a measure of tabby quality.</span>
 
 <span class="sd">    The intent is that you can compare a new solution to an old one:</span>
 <span class="sd">    if tabby_metric &lt; best_tabby_metric then choose the new solution.</span>
@@ -558,20 +554,20 @@
 
 <span class="sd">    Raises:</span>
 <span class="sd">        ValueError if there are fewer than two warp ends.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="n">threading_shaft_words</span> <span class="o">=</span> <span class="p">(</span><span class="mi">1</span> <span class="o">&lt;&lt;</span> <span class="n">shaft</span> <span class="k">for</span> <span class="n">shaft</span> <span class="ow">in</span> <span class="n">threading</span> <span class="k">if</span> <span class="n">shaft</span> <span class="o">&gt;=</span> <span class="mi">0</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">_compute_tabby_metric_impl</span><span class="p">(</span>
         <span class="n">tabby_shaft_word</span><span class="o">=</span><span class="n">tabby_shaft_word</span><span class="p">,</span> <span class="n">threading_shaft_words</span><span class="o">=</span><span class="n">threading_shaft_words</span>
     <span class="p">)</span>
 
 
-<span class="k">def</span> <span class="nf">_compute_tabby_metric_impl</span><span class="p">(</span><span class="n">tabby_shaft_word</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">threading_shaft_words</span><span class="p">:</span> <span class="n">Iterable</span><span class="p">[</span><span class="nb">int</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">TabbyMetric</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Implementation of compute_tabby_metric.</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">_compute_tabby_metric_impl</span><span class="p">(</span><span class="n">tabby_shaft_word</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">threading_shaft_words</span><span class="p">:</span> <span class="n">Iterable</span><span class="p">[</span><span class="nb">int</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">TabbyMetric</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Implementation of compute_tabby_metric.</span>
 
 <span class="sd">    Args:</span>
 <span class="sd">        tabby_shaft_word: Tabby shaft word.</span>
 <span class="sd">        threading_shaft_words: Shaft word for each warp end. Each word will just one bit set.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="n">is_up_iter</span> <span class="o">=</span> <span class="p">(</span><span class="nb">bool</span><span class="p">(</span><span class="n">tsw</span> <span class="o">&amp;</span> <span class="n">tabby_shaft_word</span><span class="p">)</span> <span class="k">for</span> <span class="n">tsw</span> <span class="ow">in</span> <span class="n">threading_shaft_words</span><span class="p">)</span>
     <span class="n">num_transitions</span> <span class="o">=</span> <span class="mi">0</span>
     <span class="n">float_length</span> <span class="o">=</span> <span class="mi">1</span>
@@ -579,7 +575,7 @@
     <span class="n">num_longest_floats</span> <span class="o">=</span> <span class="mi">1</span>
     <span class="n">is_transition</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
     <span class="c1"># The maximum possible number of transitions = len(threading_shaft_words) - 1</span>
-    <span class="c1"># but we can&#39;t get the length of an iterator, so keep track during the iteration.</span>
+    <span class="c1"># but we can't get the length of an iterator, so keep track during the iteration.</span>
     <span class="n">max_possible_transitions</span> <span class="o">=</span> <span class="mi">0</span>
     <span class="k">for</span> <span class="n">prev_is_up</span><span class="p">,</span> <span class="n">is_up</span> <span class="ow">in</span> <span class="n">itertools</span><span class="o">.</span><span class="n">pairwise</span><span class="p">(</span><span class="n">is_up_iter</span><span class="p">):</span>
         <span class="n">max_possible_transitions</span> <span class="o">+=</span> <span class="mi">1</span>
@@ -598,7 +594,7 @@
             <span class="n">float_length</span> <span class="o">+=</span> <span class="mi">1</span>
 
     <span class="k">if</span> <span class="n">max_possible_transitions</span> <span class="o">&lt;</span> <span class="mi">1</span><span class="p">:</span>
-        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;This algorithm requires at least 2 warp ends&quot;</span><span class="p">)</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"This algorithm requires at least 2 warp ends"</span><span class="p">)</span>
 
     <span class="c1"># The last thread was not a transition</span>
     <span class="c1"># so perform a final check.</span>
@@ -617,8 +613,8 @@
     <span class="p">)</span>
 
 
-<span class="k">def</span> <span class="nf">compute_tabby_shaft_word1_simple</span><span class="p">(</span><span class="n">threading</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span><div class="mkapi-source-link" id="base_loom_server.compute_tabby.compute_tabby_shaft_word1_simple"><a href="../../../api/base_loom_server/compute_tabby/#base_loom_server.compute_tabby.compute_tabby_shaft_word1_simple" title="Go to docs">docs</a></div>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Trivial tabby computation that may fail.</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">compute_tabby_shaft_word1_simple</span><span class="p">(</span><span class="n">threading</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span><div class="mkapi-source-link" id="base_loom_server.compute_tabby.compute_tabby_shaft_word1_simple"><a href="../../../api/base_loom_server/compute_tabby/#base_loom_server.compute_tabby.compute_tabby_shaft_word1_simple" title="Go to docs">[docs]</a></div>
+<span class="w">    </span><span class="sd">"""Trivial tabby computation that may fail.</span>
 
 <span class="sd">    Handle the trivial case that all even threads are on different</span>
 <span class="sd">    shafts than all odd threads. Return 0 if that is not the case.</span>
@@ -634,7 +630,7 @@
 <span class="sd">    Raises:</span>
 <span class="sd">        ValueError if there are fewer than 2 threaded warp ends,</span>
 <span class="sd">            or if the warp ends are threaded on fewer than 2 different shaft_set.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="c1"># Ignore unthreaded shafts and duplicates</span>
     <span class="n">pruned_threading</span> <span class="o">=</span> <span class="n">prune_duplicates</span><span class="p">([</span><span class="n">shaft</span> <span class="k">for</span> <span class="n">shaft</span> <span class="ow">in</span> <span class="n">threading</span> <span class="k">if</span> <span class="n">shaft</span> <span class="o">&gt;=</span> <span class="mi">0</span><span class="p">])</span>
 
@@ -642,8 +638,8 @@
     <span class="k">return</span> <span class="n">_compute_tabby_shaft_word1_simple_impl</span><span class="p">(</span><span class="n">threading_shaft_words</span><span class="o">=</span><span class="n">threading_shaft_words</span><span class="p">)</span>
 
 
-<span class="k">def</span> <span class="nf">_compute_tabby_shaft_word1_simple_impl</span><span class="p">(</span><span class="n">threading_shaft_words</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Implementation of compute_tabby_shaft_word1_simple.</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">_compute_tabby_shaft_word1_simple_impl</span><span class="p">(</span><span class="n">threading_shaft_words</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Implementation of compute_tabby_shaft_word1_simple.</span>
 
 <span class="sd">    Handle the trivial case that all even threads are on different</span>
 <span class="sd">    shafts than all odd threads. Return 0 if that is not the case.</span>
@@ -659,12 +655,12 @@
 <span class="sd">    Raises:</span>
 <span class="sd">        ValueError if there are fewer than 2 threaded warp ends,</span>
 <span class="sd">            or if the warp ends are threaded on fewer than 2 different shaft_set.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">threading_shaft_words</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="mi">1</span><span class="p">:</span>
-        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Need at least 2 threaded warp ends to weave tabby.&quot;</span><span class="p">)</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Need at least 2 threaded warp ends to weave tabby."</span><span class="p">)</span>
     <span class="n">num_threaded_shafts</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="n">threading_shaft_words</span><span class="p">))</span>
     <span class="k">if</span> <span class="n">num_threaded_shafts</span> <span class="o">&lt;=</span> <span class="mi">1</span><span class="p">:</span>
-        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Need at least 2 threaded shafts to weave tabby.&quot;</span><span class="p">)</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Need at least 2 threaded shafts to weave tabby."</span><span class="p">)</span>
 
     <span class="n">tabby_shaft_word</span> <span class="o">=</span> <span class="mi">0</span>
     <span class="n">odd_ends_shaft_word</span> <span class="o">=</span> <span class="n">functools</span><span class="o">.</span><span class="n">reduce</span><span class="p">(</span><span class="n">operator</span><span class="o">.</span><span class="n">or_</span><span class="p">,</span> <span class="n">threading_shaft_words</span><span class="p">[</span><span class="mi">0</span><span class="p">::</span><span class="mi">2</span><span class="p">],</span> <span class="mi">0</span><span class="p">)</span>
@@ -679,8 +675,8 @@
     <span class="k">return</span> <span class="n">tabby_shaft_word</span>
 
 
-<span class="k">def</span> <span class="nf">compute_tabby_shaft_word1</span><span class="p">(</span><span class="n">threading</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span><div class="mkapi-source-link" id="base_loom_server.compute_tabby.compute_tabby_shaft_word1"><a href="../../../api/base_loom_server/compute_tabby/#base_loom_server.compute_tabby.compute_tabby_shaft_word1" title="Go to docs">docs</a></div>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Compute which shaft_set should go up for the best tabby pick 1.</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">compute_tabby_shaft_word1</span><span class="p">(</span><span class="n">threading</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span><div class="mkapi-source-link" id="base_loom_server.compute_tabby.compute_tabby_shaft_word1"><a href="../../../api/base_loom_server/compute_tabby/#base_loom_server.compute_tabby.compute_tabby_shaft_word1" title="Go to docs">[docs]</a></div>
+<span class="w">    </span><span class="sd">"""Compute which shaft_set should go up for the best tabby pick 1.</span>
 
 <span class="sd">    Args:</span>
 <span class="sd">        threading: Shaft index (0-based) for each warp end.</span>
@@ -710,14 +706,14 @@
 
 <span class="sd">        Try this several times, from different starting points in the threading,</span>
 <span class="sd">        and pick the tabby that gives the most consecutive transitions.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="c1"># Ignore unthreaded shafts and duplicates</span>
     <span class="n">pruned_threading</span> <span class="o">=</span> <span class="n">prune_duplicates</span><span class="p">([</span><span class="n">shaft</span> <span class="k">for</span> <span class="n">shaft</span> <span class="ow">in</span> <span class="n">threading</span> <span class="k">if</span> <span class="n">shaft</span> <span class="o">&gt;=</span> <span class="mi">0</span><span class="p">])</span>
     <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">threading</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="mi">1</span><span class="p">:</span>
-        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Need at least 2 threaded warp ends to weave tabby.&quot;</span><span class="p">)</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Need at least 2 threaded warp ends to weave tabby."</span><span class="p">)</span>
     <span class="n">num_threaded_shafts</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="n">threading</span><span class="p">))</span>
     <span class="k">if</span> <span class="n">num_threaded_shafts</span> <span class="o">&lt;=</span> <span class="mi">1</span><span class="p">:</span>
-        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Need at least 2 threaded shafts to weave tabby.&quot;</span><span class="p">)</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Need at least 2 threaded shafts to weave tabby."</span><span class="p">)</span>
 
     <span class="n">threading_shaft_words</span> <span class="o">=</span> <span class="p">[</span><span class="mi">1</span> <span class="o">&lt;&lt;</span> <span class="n">shaft</span> <span class="k">for</span> <span class="n">shaft</span> <span class="ow">in</span> <span class="n">pruned_threading</span><span class="p">]</span>
 
@@ -740,7 +736,7 @@
     <span class="n">num_threads</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">pruned_threading</span><span class="p">)</span>
     <span class="n">start_interval</span> <span class="o">=</span> <span class="p">((</span><span class="n">num_threads</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="o">//</span> <span class="n">MAX_ITER_TABBY1</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span>
     <span class="k">if</span> <span class="n">num_threads</span> <span class="o">&lt;</span> <span class="n">MAX_ITER_TABBY1</span> <span class="o">*</span> <span class="mi">2</span><span class="p">:</span>
-        <span class="c1"># Not many threads; don&#39;t worry about limiting the number of iterations.</span>
+        <span class="c1"># Not many threads; don't worry about limiting the number of iterations.</span>
         <span class="n">start_interval</span> <span class="o">=</span> <span class="mi">1</span>
     <span class="n">niter</span> <span class="o">=</span> <span class="mi">0</span>
     <span class="k">for</span> <span class="n">start_index</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">num_threads</span><span class="p">,</span> <span class="n">start_interval</span><span class="p">):</span>
@@ -756,8 +752,8 @@
             <span class="n">seen_shafts_word</span> <span class="o">|=</span> <span class="n">shaft_word</span>
             <span class="n">num_seen_shafts</span> <span class="o">+=</span> <span class="mi">1</span>
             <span class="k">if</span> <span class="n">prev_shaft_word</span> <span class="o">&amp;</span> <span class="n">tabby_shaft_word</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
-                <span class="c1"># The previous thread&#39;s shaft word is not part of the tabby word</span>
-                <span class="c1"># so make this new thread&#39;s shaft part of the tabby word.</span>
+                <span class="c1"># The previous thread's shaft word is not part of the tabby word</span>
+                <span class="c1"># so make this new thread's shaft part of the tabby word.</span>
                 <span class="n">tabby_shaft_word</span> <span class="o">|=</span> <span class="n">shaft_word</span>
             <span class="k">if</span> <span class="n">num_seen_shafts</span> <span class="o">==</span> <span class="n">num_threaded_shafts</span><span class="p">:</span>
                 <span class="c1"># We have seen all shafts; stop</span>
@@ -777,9 +773,9 @@
 
     <span class="k">return</span> <span class="n">best_tabby_shaft_word</span>
 
-<div class="mkapi-source-link" id="base_loom_server.compute_tabby.compute_tabby_shaft_word2"><a href="../../../api/base_loom_server/compute_tabby/#base_loom_server.compute_tabby.compute_tabby_shaft_word2" title="Go to docs">docs</a></div>
-<span class="k">def</span> <span class="nf">compute_tabby_shaft_word2</span><span class="p">(</span><span class="n">tabby_shaft_word1</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">threading</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Compute tabby_shaft_word2 as the complement of tabby_shaft_word1.</span>
+<div class="mkapi-source-link" id="base_loom_server.compute_tabby.compute_tabby_shaft_word2"><a href="../../../api/base_loom_server/compute_tabby/#base_loom_server.compute_tabby.compute_tabby_shaft_word2" title="Go to docs">[docs]</a></div>
+<span class="k">def</span><span class="w"> </span><span class="nf">compute_tabby_shaft_word2</span><span class="p">(</span><span class="n">tabby_shaft_word1</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">threading</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Compute tabby_shaft_word2 as the complement of tabby_shaft_word1.</span>
 
 <span class="sd">    Args:</span>
 <span class="sd">        tabby_shaft_word1: Tabby shaft word, e.g. as returned by compute_tabby_shaft_word1.</span>
@@ -800,22 +796,22 @@
 <span class="sd">            and it was easy to pass in max(threading), which is 1 too small.</span>
 <span class="sd">        * We may wish to switch to using a sparse mask of threaded shafts,</span>
 <span class="sd">            lowering all unused shafts, not just those beyond the last threaded shaft.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="k">if</span> <span class="n">tabby_shaft_word1</span> <span class="o">&lt;</span> <span class="mi">1</span><span class="p">:</span>
-        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">tabby_shaft_word1</span><span class="si">=}</span><span class="s2"> must be positive&quot;</span><span class="p">)</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">tabby_shaft_word1</span><span class="si">=}</span><span class="s2"> must be positive"</span><span class="p">)</span>
     <span class="n">max_threaded_shaft_number</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">threading</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span>  <span class="c1"># threading is 0-based</span>
     <span class="k">if</span> <span class="n">max_threaded_shaft_number</span> <span class="o">&lt;=</span> <span class="mi">1</span><span class="p">:</span>
-        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">max_threaded_shaft_number</span><span class="si">=}</span><span class="s2"> must be &gt; 1&quot;</span><span class="p">)</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">max_threaded_shaft_number</span><span class="si">=}</span><span class="s2"> must be &gt; 1"</span><span class="p">)</span>
 
     <span class="n">all_shafts_mask</span> <span class="o">=</span> <span class="p">(</span><span class="mi">1</span> <span class="o">&lt;&lt;</span> <span class="n">max_threaded_shaft_number</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span>
     <span class="n">tabby_shaft_word2</span> <span class="o">=</span> <span class="o">~</span><span class="n">tabby_shaft_word1</span> <span class="o">&amp;</span> <span class="n">all_shafts_mask</span>
     <span class="k">if</span> <span class="n">tabby_shaft_word2</span> <span class="o">&lt;</span> <span class="mi">1</span><span class="p">:</span>
-        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Result is invalid; check </span><span class="si">{</span><span class="n">tabby_shaft_word1</span><span class="si">=}</span><span class="s2"> and </span><span class="si">{</span><span class="n">threading</span><span class="si">=}</span><span class="s2">&quot;</span><span class="p">)</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Result is invalid; check </span><span class="si">{</span><span class="n">tabby_shaft_word1</span><span class="si">=}</span><span class="s2"> and </span><span class="si">{</span><span class="n">threading</span><span class="si">=}</span><span class="s2">"</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">tabby_shaft_word2</span>
 
 
-<span class="k">def</span> <span class="nf">compute_tabby_shaft_words</span><span class="p">(</span><span class="n">threading</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">]:</span><div class="mkapi-source-link" id="base_loom_server.compute_tabby.compute_tabby_shaft_words"><a href="../../../api/base_loom_server/compute_tabby/#base_loom_server.compute_tabby.compute_tabby_shaft_words" title="Go to docs">docs</a></div>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Compute tabby_shaft_words 1 and 2.</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">compute_tabby_shaft_words</span><span class="p">(</span><span class="n">threading</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">]:</span><div class="mkapi-source-link" id="base_loom_server.compute_tabby.compute_tabby_shaft_words"><a href="../../../api/base_loom_server/compute_tabby/#base_loom_server.compute_tabby.compute_tabby_shaft_words" title="Go to docs">[docs]</a></div>
+<span class="w">    </span><span class="sd">"""Compute tabby_shaft_words 1 and 2.</span>
 
 <span class="sd">    Args:</span>
 <span class="sd">        threading: Shaft index (0-based) for each warp end.</span>
@@ -828,17 +824,17 @@
 <span class="sd">    Raises:</span>
 <span class="sd">        ValueError if there are fewer than 2 threaded warp ends,</span>
 <span class="sd">            or if the warp ends are threaded on fewer than 2 different shaft_set.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="n">tabby_shaft_word1</span> <span class="o">=</span> <span class="n">compute_tabby_shaft_word1</span><span class="p">(</span><span class="n">threading</span><span class="o">=</span><span class="n">threading</span><span class="p">)</span>
     <span class="n">tabby_shaft_word2</span> <span class="o">=</span> <span class="n">compute_tabby_shaft_word2</span><span class="p">(</span><span class="n">tabby_shaft_word1</span><span class="o">=</span><span class="n">tabby_shaft_word1</span><span class="p">,</span> <span class="n">threading</span><span class="o">=</span><span class="n">threading</span><span class="p">)</span>
     <span class="k">return</span> <span class="p">(</span><span class="n">tabby_shaft_word1</span><span class="p">,</span> <span class="n">tabby_shaft_word2</span><span class="p">)</span>
-</code></pre></div></td></tr></table></div>
+</code></pre></div></td></tr></tbody></table></div>
 
               
             </div>
           </div><footer>
 
-  <hr/>
+  <hr>
 
   <div role="contentinfo">
     <!-- Copyright etc -->
@@ -873,6 +869,7 @@
         });
     </script>
 
+
+
 <script id="init-glightbox">const lightbox = GLightbox({"touchNavigation": true, "loop": false, "zoomable": true, "draggable": true, "openEffect": "zoom", "closeEffect": "zoom", "slideEffect": "slide"});
-</script></body>
-</html>
+</script></body></html>

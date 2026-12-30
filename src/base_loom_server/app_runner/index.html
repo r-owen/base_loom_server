@@ -1,17 +1,14 @@
-<!DOCTYPE html>
-<html class="writer-html5" lang="en" >
-<head>
-    <meta charset="utf-8" />
-    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-      <link rel="shortcut icon" href="../../../img/favicon.ico" />
+<!DOCTYPE html><html class="writer-html5" lang="en"><head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <link rel="shortcut icon" href="../../../img/favicon.ico">
     <title>base_loom_server.app_runner - Base Loom Server</title>
-    <link rel="stylesheet" href="../../../css/theme.css" />
-    <link rel="stylesheet" href="../../../css/theme_extra.css" />
-        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
-        <link href="../../../css/mkapi-common.css" rel="stylesheet" />
-        <link href="../../../css/mkapi-material.css" rel="stylesheet" />
-        <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="../../../css/theme.css">
+    <link rel="stylesheet" href="../../../css/theme_extra.css">
+        <link href="../../../css/mkapi-common.css" rel="stylesheet">
+        <link href="../../../css/mkapi-material.css" rel="stylesheet">
+        <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" rel="stylesheet">
     
       <script>
         // Current page data
@@ -22,14 +19,13 @@
     
     <!--[if lt IE 9]>
       <script src="../../../js/html5shiv.min.js"></script>
-    <![endif]-->
-      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
-      <script>hljs.highlightAll();</script> 
- <link href="../../../assets/stylesheets/glightbox.min.css" rel="stylesheet"/><style>
-    html.glightbox-open { overflow: initial; height: 100%; }
-    .gslide-title { margin-top: 0px; user-select: text; }
-    .gslide-desc { color: #666; user-select: text; }
-    .gslide-image img { background: white; }</style> <script src="../../../assets/javascripts/glightbox.min.js"></script></head>
+    <![endif]--> 
+<link href="../../../assets/stylesheets/glightbox.min.css" rel="stylesheet"><script src="../../../assets/javascripts/glightbox.min.js"></script><style id="glightbox-style">
+            html.glightbox-open { overflow: initial; height: 100%; }
+            .gslide-title { margin-top: 0px; user-select: text; }
+            .gslide-desc { color: #666; user-select: text; }
+            .gslide-image img { background: white; }
+        </style></head>
 
 <body class="wy-body-for-nav" role="document">
 
@@ -39,8 +35,8 @@
       <div class="wy-side-nav-search">
           <a href="../../.." class="icon icon-home"> Base Loom Server
         </a><div role="search">
-  <form id ="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
-      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here">
   </form>
 </div>
       </div>
@@ -84,7 +80,7 @@
               </ul>
               <p class="caption"><span class="caption-text">API Reference</span></p>
               <ul>
-                  <li class="toctree-l1"><a class="reference internal" >base_loom_server</a>
+                  <li class="toctree-l1"><a class="reference internal">base_loom_server</a>
     <ul>
                 <li class="toctree-l2"><a class="reference internal" href="../../../api/base_loom_server/">base_loom_server</a>
                 </li>
@@ -149,7 +145,7 @@
     <li class="wy-breadcrumbs-aside">
     </li>
   </ul>
-  <hr/>
+  <hr>
 </div>
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
             <div class="section" itemprop="articleBody">
@@ -158,14 +154,14 @@
 <span class="mkapi-object-link">
 
 
-<a href="../../../api/base_loom_server/app_runner/#base_loom_server.app_runner" title="Go to docs">docs</a>
+<a href="../../../api/base_loom_server/app_runner/#base_loom_server.app_runner" title="Go to docs">[docs]</a>
 <span class="mkapi-document-toggle" title="Toggle all docs">
 <i class="fa-regular fa-square-minus"></i>
 </span>
 </span><span class="mkapi-object-kind">module</span>
 <span class="mkapi-object-name"><a href="./#base_loom_server.app_runner" title="base_loom_server.app_runner">base_loom_server.app_runner</a></span>
 </p>
-<div class="mkapi-source no-copy highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">  1</span>
+<div class="mkapi-source no-copy highlight"><table class="highlighttable"><tbody><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">  1</span>
 <span class="normal">  2</span>
 <span class="normal">  3</span>
 <span class="normal">  4</span>
@@ -362,35 +358,48 @@
 <span class="normal">195</span>
 <span class="normal">196</span>
 <span class="normal">197</span>
-<span class="normal">198</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="kn">import</span> <span class="nn">argparse</span>
-<span class="kn">import</span> <span class="nn">importlib.resources</span>
-<span class="kn">import</span> <span class="nn">json</span>
-<span class="kn">import</span> <span class="nn">logging</span>
-<span class="kn">import</span> <span class="nn">pathlib</span>
-<span class="kn">from</span> <span class="nn">collections.abc</span> <span class="kn">import</span> <span class="n">AsyncGenerator</span>
-<span class="kn">from</span> <span class="nn">contextlib</span> <span class="kn">import</span> <span class="n">asynccontextmanager</span>
-<span class="kn">from</span> <span class="nn">typing</span> <span class="kn">import</span> <span class="n">ClassVar</span>
+<span class="normal">198</span>
+<span class="normal">199</span>
+<span class="normal">200</span>
+<span class="normal">201</span>
+<span class="normal">202</span>
+<span class="normal">203</span>
+<span class="normal">204</span>
+<span class="normal">205</span>
+<span class="normal">206</span>
+<span class="normal">207</span>
+<span class="normal">208</span>
+<span class="normal">209</span>
+<span class="normal">210</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">argparse</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">html</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">importlib.resources</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">logging</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pathlib</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">AsyncGenerator</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">contextlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">asynccontextmanager</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">ClassVar</span>
 
-<span class="kn">import</span> <span class="nn">uvicorn</span>
-<span class="kn">from</span> <span class="nn">fastapi</span> <span class="kn">import</span> <span class="n">APIRouter</span><span class="p">,</span> <span class="n">FastAPI</span><span class="p">,</span> <span class="n">WebSocket</span>
-<span class="kn">from</span> <span class="nn">fastapi.responses</span> <span class="kn">import</span> <span class="n">HTMLResponse</span><span class="p">,</span> <span class="n">Response</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">uvicorn</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">fastapi</span><span class="w"> </span><span class="kn">import</span> <span class="n">APIRouter</span><span class="p">,</span> <span class="n">FastAPI</span><span class="p">,</span> <span class="n">WebSocket</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">fastapi.responses</span><span class="w"> </span><span class="kn">import</span> <span class="n">HTMLResponse</span><span class="p">,</span> <span class="n">Response</span>
 
-<span class="kn">from</span> <span class="nn">.base_loom_server</span> <span class="kn">import</span> <span class="n">DEFAULT_DATABASE_PATH</span><span class="p">,</span> <span class="n">BaseLoomServer</span>
-<span class="kn">from</span> <span class="nn">.constants</span> <span class="kn">import</span> <span class="n">LOG_NAME</span>
-<span class="kn">from</span> <span class="nn">.enums</span> <span class="kn">import</span> <span class="n">DirectionControlEnum</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.base_loom_server</span><span class="w"> </span><span class="kn">import</span> <span class="n">DEFAULT_DATABASE_PATH</span><span class="p">,</span> <span class="n">BaseLoomServer</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">LOG_NAME</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.enums</span><span class="w"> </span><span class="kn">import</span> <span class="n">DirectionControlEnum</span>
 
-<span class="n">PKG_FILES</span> <span class="o">=</span> <span class="n">importlib</span><span class="o">.</span><span class="n">resources</span><span class="o">.</span><span class="n">files</span><span class="p">(</span><span class="s2">&quot;base_loom_server&quot;</span><span class="p">)</span>
+<span class="n">PKG_FILES</span> <span class="o">=</span> <span class="n">importlib</span><span class="o">.</span><span class="n">resources</span><span class="o">.</span><span class="n">files</span><span class="p">(</span><span class="s2">"base_loom_server"</span><span class="p">)</span>
 
 
-<span class="k">class</span> <span class="nc">AppRunner</span><span class="p">:</span><div class="mkapi-source-link" id="base_loom_server.app_runner.AppRunner"><a href="../../../api/base_loom_server/app_runner/#base_loom_server.app_runner.AppRunner" title="Go to docs">docs</a></div>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Run the loom server application.</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">AppRunner</span><span class="p">:</span><div class="mkapi-source-link" id="base_loom_server.app_runner.AppRunner"><a href="../../../api/base_loom_server/app_runner/#base_loom_server.app_runner.AppRunner" title="Go to docs">[docs]</a></div>
+<span class="w">    </span><span class="sd">"""Run the loom server application.</span>
 
-<span class="sd">    This contains the web server&#39;s endpoints,</span>
+<span class="sd">    This contains the web server's endpoints,</span>
 <span class="sd">    the lifespan context manager,</span>
 <span class="sd">    and a method to create the argument parser.</span>
 
 <span class="sd">    In order to use this you *must* create an instance on import</span>
-<span class="sd">    (i.e. at the module level), typically in `main.py&#39;.</span>
+<span class="sd">    (i.e. at the module level), typically in `main.py'.</span>
 <span class="sd">    If you defer creation, the web server will not see the endpoints!</span>
 <span class="sd">    See ``main.py`` for an example.</span>
 
@@ -400,13 +409,13 @@
 <span class="sd">            but the class itself).</span>
 <span class="sd">        favicon: A 32x32 or so favicon. No favicon if empty.</span>
 <span class="sd">        app_package_name: The name of the python package for your loom server,</span>
-<span class="sd">            e.g. &quot;toika_loom_server&quot;. This is used by the `run` method,</span>
+<span class="sd">            e.g. "toika_loom_server". This is used by the `run` method,</span>
 <span class="sd">            as an argument to `uvicorn.run`.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="n">DirectionControlMap</span><span class="p">:</span> <span class="n">ClassVar</span> <span class="o">=</span> <span class="p">{</span><span class="n">item</span><span class="o">.</span><span class="n">name</span><span class="o">.</span><span class="n">lower</span><span class="p">():</span> <span class="n">item</span> <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">DirectionControlEnum</span><span class="p">}</span>
 
-    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span>
         <span class="n">app</span><span class="p">:</span> <span class="n">FastAPI</span><span class="p">,</span>
         <span class="n">server_class</span><span class="p">:</span> <span class="nb">type</span><span class="p">[</span><span class="n">BaseLoomServer</span><span class="p">],</span>
@@ -427,89 +436,98 @@
         <span class="n">router</span> <span class="o">=</span> <span class="n">APIRouter</span><span class="p">(</span><span class="n">lifespan</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">lifespan</span><span class="p">)</span>
 
         <span class="c1"># Normally one would use decorators to specify endpoints</span>
-        <span class="c1"># but that doesn&#39;t work well with methods.</span>
-        <span class="n">router</span><span class="o">.</span><span class="n">add_api_route</span><span class="p">(</span><span class="s2">&quot;/&quot;</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">get</span><span class="p">,</span> <span class="n">methods</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;GET&quot;</span><span class="p">])</span>
+        <span class="c1"># but that doesn't work well with methods.</span>
+        <span class="n">router</span><span class="o">.</span><span class="n">add_api_route</span><span class="p">(</span><span class="s2">"/"</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">get</span><span class="p">,</span> <span class="n">methods</span><span class="o">=</span><span class="p">[</span><span class="s2">"GET"</span><span class="p">])</span>
 
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">favicon</span><span class="p">:</span>
             <span class="n">router</span><span class="o">.</span><span class="n">add_api_route</span><span class="p">(</span>
-                <span class="s2">&quot;/favicon.ico&quot;</span><span class="p">,</span>
+                <span class="s2">"/favicon.ico"</span><span class="p">,</span>
                 <span class="bp">self</span><span class="o">.</span><span class="n">get_favicon</span><span class="p">,</span>
-                <span class="n">methods</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;GET&quot;</span><span class="p">],</span>
+                <span class="n">methods</span><span class="o">=</span><span class="p">[</span><span class="s2">"GET"</span><span class="p">],</span>
                 <span class="n">include_in_schema</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
             <span class="p">)</span>
 
-        <span class="n">router</span><span class="o">.</span><span class="n">add_websocket_route</span><span class="p">(</span><span class="s2">&quot;/ws&quot;</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">websocket_endpoint</span><span class="p">)</span>
+        <span class="n">router</span><span class="o">.</span><span class="n">add_websocket_route</span><span class="p">(</span><span class="s2">"/ws"</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">websocket_endpoint</span><span class="p">)</span>
 
         <span class="n">app</span><span class="o">.</span><span class="n">include_router</span><span class="p">(</span><span class="n">router</span><span class="p">)</span>
 
-    <span class="k">def</span> <span class="nf">create_argument_parser</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">argparse</span><span class="o">.</span><span class="n">ArgumentParser</span><span class="p">:</span><div class="mkapi-source-link" id="base_loom_server.app_runner.AppRunner.create_argument_parser"><a href="../../../api/base_loom_server/app_runner/#base_loom_server.app_runner.AppRunner.create_argument_parser" title="Go to docs">docs</a></div>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Create the argument parser.</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">create_argument_parser</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">argparse</span><span class="o">.</span><span class="n">ArgumentParser</span><span class="p">:</span><div class="mkapi-source-link" id="base_loom_server.app_runner.AppRunner.create_argument_parser"><a href="../../../api/base_loom_server/app_runner/#base_loom_server.app_runner.AppRunner.create_argument_parser" title="Go to docs">[docs]</a></div>
+<span class="w">        </span><span class="sd">"""Create the argument parser.</span>
 
 <span class="sd">        Subclasses may override this to add more options.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="n">parser</span> <span class="o">=</span> <span class="n">argparse</span><span class="o">.</span><span class="n">ArgumentParser</span><span class="p">()</span>
-        <span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">&quot;num_shafts&quot;</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="nb">int</span><span class="p">,</span> <span class="n">help</span><span class="o">=</span><span class="s2">&quot;The number of shafts the loom has.&quot;</span><span class="p">)</span>
+        <span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">"num_shafts"</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="nb">int</span><span class="p">,</span> <span class="n">help</span><span class="o">=</span><span class="s2">"The number of shafts the loom has."</span><span class="p">)</span>
         <span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span>
-            <span class="s2">&quot;serial_port&quot;</span><span class="p">,</span>
-            <span class="n">help</span><span class="o">=</span><span class="s2">&quot;Serial port connected to the loom, &quot;</span>
-            <span class="s2">&quot;typically of the form /dev/tty... &quot;</span>
-            <span class="s2">&quot;Specify &#39;mock&#39; to run a mock (simulated) loom&quot;</span><span class="p">,</span>
+            <span class="s2">"serial_port"</span><span class="p">,</span>
+            <span class="n">help</span><span class="o">=</span><span class="s2">"Serial port connected to the loom, "</span>
+            <span class="s2">"typically of the form /dev/tty... "</span>
+            <span class="s2">"Specify 'mock' to run a mock (simulated) loom"</span><span class="p">,</span>
         <span class="p">)</span>
         <span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span>
-            <span class="s2">&quot;--reset-db&quot;</span><span class="p">,</span>
-            <span class="n">action</span><span class="o">=</span><span class="s2">&quot;store_true&quot;</span><span class="p">,</span>
-            <span class="n">help</span><span class="o">=</span><span class="s2">&quot;Reset the pattern database, erasing all patterns.&quot;</span><span class="p">,</span>
+            <span class="s2">"--reset-db"</span><span class="p">,</span>
+            <span class="n">action</span><span class="o">=</span><span class="s2">"store_true"</span><span class="p">,</span>
+            <span class="n">help</span><span class="o">=</span><span class="s2">"Reset the pattern database, erasing all patterns."</span><span class="p">,</span>
         <span class="p">)</span>
         <span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span>
-            <span class="s2">&quot;-v&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;--verbose&quot;</span><span class="p">,</span>
-            <span class="n">action</span><span class="o">=</span><span class="s2">&quot;store_true&quot;</span><span class="p">,</span>
-            <span class="n">help</span><span class="o">=</span><span class="s2">&quot;Log extra diagnostic information.&quot;</span><span class="p">,</span>
+            <span class="s2">"--reload"</span><span class="p">,</span>
+            <span class="n">action</span><span class="o">=</span><span class="s2">"store_true"</span><span class="p">,</span>
+            <span class="n">help</span><span class="o">=</span><span class="s2">"Automtically reload Python code as it changes. "</span>
+            <span class="s2">"Use with caution because it watches everything in the directory "</span>
+            <span class="s2">"you run the command from (which may not even include the source code!) "</span>
+            <span class="s2">"and the loom is disconnected every time a reload occurs, "</span>
+            <span class="s2">"so you will have to refresh your browser."</span><span class="p">,</span>
         <span class="p">)</span>
         <span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span>
-            <span class="s2">&quot;--db-path&quot;</span><span class="p">,</span>
+            <span class="s2">"-v"</span><span class="p">,</span>
+            <span class="s2">"--verbose"</span><span class="p">,</span>
+            <span class="n">action</span><span class="o">=</span><span class="s2">"store_true"</span><span class="p">,</span>
+            <span class="n">help</span><span class="o">=</span><span class="s2">"Log extra diagnostic information."</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span>
+            <span class="s2">"--db-path"</span><span class="p">,</span>
             <span class="n">default</span><span class="o">=</span><span class="n">DEFAULT_DATABASE_PATH</span><span class="p">,</span>
             <span class="nb">type</span><span class="o">=</span><span class="n">pathlib</span><span class="o">.</span><span class="n">Path</span><span class="p">,</span>
-            <span class="n">help</span><span class="o">=</span><span class="s2">&quot;Path for the pattern database. &quot;</span>
-            <span class="s2">&quot;Specify this if you plan to run more than one loom server on this computer.&quot;</span><span class="p">,</span>
+            <span class="n">help</span><span class="o">=</span><span class="s2">"Path for the pattern database. "</span>
+            <span class="s2">"Specify this if you plan to run more than one loom server on this computer."</span><span class="p">,</span>
         <span class="p">)</span>
         <span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span>
-            <span class="s2">&quot;--host&quot;</span><span class="p">,</span>
-            <span class="n">default</span><span class="o">=</span><span class="s2">&quot;0.0.0.0&quot;</span><span class="p">,</span>
-            <span class="n">help</span><span class="o">=</span><span class="s2">&quot;Server host. 0.0.0.0 is standard. Don&#39;t change this unless you know what you are doing.&quot;</span><span class="p">,</span>
+            <span class="s2">"--host"</span><span class="p">,</span>
+            <span class="n">default</span><span class="o">=</span><span class="s2">"0.0.0.0"</span><span class="p">,</span>
+            <span class="n">help</span><span class="o">=</span><span class="s2">"Server host. 0.0.0.0 is standard. Don't change this unless you know what you are doing."</span><span class="p">,</span>
         <span class="p">)</span>
         <span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span>
-            <span class="s2">&quot;--port&quot;</span><span class="p">,</span>
+            <span class="s2">"--port"</span><span class="p">,</span>
             <span class="nb">type</span><span class="o">=</span><span class="nb">int</span><span class="p">,</span>
             <span class="n">default</span><span class="o">=</span><span class="mi">8000</span><span class="p">,</span>
-            <span class="n">help</span><span class="o">=</span><span class="s2">&quot;Server port. Specify this if you wish to run more than one web server on this computer.&quot;</span><span class="p">,</span>
+            <span class="n">help</span><span class="o">=</span><span class="s2">"Server port. Specify this if you wish to run more than one web server on this computer."</span><span class="p">,</span>
         <span class="p">)</span>
         <span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span>
-            <span class="s2">&quot;--nmcli-wifi&quot;</span><span class="p">,</span>
-            <span class="n">action</span><span class="o">=</span><span class="s2">&quot;store_true&quot;</span><span class="p">,</span>
-            <span class="n">help</span><span class="o">=</span><span class="s2">&quot;Enable WiFi settings? This only works if the computer supports the &#39;nmcli&#39; command, &quot;</span>
-            <span class="s2">&quot;e.g. on Linux boxes such as Raspberry Pi.&quot;</span><span class="p">,</span>
+            <span class="s2">"--nmcli-wifi"</span><span class="p">,</span>
+            <span class="n">action</span><span class="o">=</span><span class="s2">"store_true"</span><span class="p">,</span>
+            <span class="n">help</span><span class="o">=</span><span class="s2">"Enable WiFi settings? This only works if the computer supports the 'nmcli' command, "</span>
+            <span class="s2">"e.g. on Linux boxes such as Raspberry Pi."</span><span class="p">,</span>
         <span class="p">)</span>
         <span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span>
-            <span class="s2">&quot;--log-level&quot;</span><span class="p">,</span>
-            <span class="n">choices</span><span class="o">=</span><span class="p">(</span><span class="s2">&quot;critical&quot;</span><span class="p">,</span> <span class="s2">&quot;error&quot;</span><span class="p">,</span> <span class="s2">&quot;warning&quot;</span><span class="p">,</span> <span class="s2">&quot;info&quot;</span><span class="p">,</span> <span class="s2">&quot;debug&quot;</span><span class="p">,</span> <span class="s2">&quot;trace&quot;</span><span class="p">),</span>
-            <span class="n">default</span><span class="o">=</span><span class="s2">&quot;info&quot;</span><span class="p">,</span>
-            <span class="n">help</span><span class="o">=</span><span class="s2">&quot;Logging level.&quot;</span><span class="p">,</span>
+            <span class="s2">"--log-level"</span><span class="p">,</span>
+            <span class="n">choices</span><span class="o">=</span><span class="p">(</span><span class="s2">"critical"</span><span class="p">,</span> <span class="s2">"error"</span><span class="p">,</span> <span class="s2">"warning"</span><span class="p">,</span> <span class="s2">"info"</span><span class="p">,</span> <span class="s2">"debug"</span><span class="p">,</span> <span class="s2">"trace"</span><span class="p">),</span>
+            <span class="n">default</span><span class="o">=</span><span class="s2">"info"</span><span class="p">,</span>
+            <span class="n">help</span><span class="o">=</span><span class="s2">"Logging level."</span><span class="p">,</span>
         <span class="p">)</span>
         <span class="k">return</span> <span class="n">parser</span>
 
-    <span class="nd">@asynccontextmanager</span><div class="mkapi-source-link" id="base_loom_server.app_runner.AppRunner.lifespan"><a href="../../../api/base_loom_server/app_runner/#base_loom_server.app_runner.AppRunner.lifespan" title="Go to docs">docs</a></div>
-    <span class="k">async</span> <span class="k">def</span> <span class="nf">lifespan</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">app</span><span class="p">:</span> <span class="n">FastAPI</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">AsyncGenerator</span><span class="p">[</span><span class="kc">None</span><span class="p">,</span> <span class="n">FastAPI</span><span class="p">]:</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Lifespan context manager for fastAPI.</span>
+    <span class="nd">@asynccontextmanager</span><div class="mkapi-source-link" id="base_loom_server.app_runner.AppRunner.lifespan"><a href="../../../api/base_loom_server/app_runner/#base_loom_server.app_runner.AppRunner.lifespan" title="Go to docs">[docs]</a></div>
+    <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">lifespan</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">app</span><span class="p">:</span> <span class="n">FastAPI</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">AsyncGenerator</span><span class="p">[</span><span class="kc">None</span><span class="p">,</span> <span class="n">FastAPI</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""Lifespan context manager for fastAPI.</span>
 
 <span class="sd">        Load the translation dict and create the sole instance of</span>
 <span class="sd">        the loom server class. That loom server instance persists</span>
 <span class="sd">        for the entire time the web server is running. This is because</span>
 <span class="sd">        the loom server speaks to one loom and serves at most one user.</span>
-<span class="sd">        &quot;&quot;&quot;</span>
+<span class="sd">        """</span>
         <span class="n">parser</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">create_argument_parser</span><span class="p">()</span>
         <span class="n">args</span> <span class="o">=</span> <span class="n">parser</span><span class="o">.</span><span class="n">parse_args</span><span class="p">()</span>
-        <span class="k">for</span> <span class="n">uvicorn_arg</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">&quot;host&quot;</span><span class="p">,</span> <span class="s2">&quot;port&quot;</span><span class="p">,</span> <span class="s2">&quot;log_level&quot;</span><span class="p">):</span>
+        <span class="k">for</span> <span class="n">uvicorn_arg</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"host"</span><span class="p">,</span> <span class="s2">"port"</span><span class="p">,</span> <span class="s2">"log_level"</span><span class="p">,</span> <span class="s2">"reload"</span><span class="p">):</span>
             <span class="k">if</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">args</span><span class="p">,</span> <span class="n">uvicorn_arg</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
                 <span class="nb">delattr</span><span class="p">(</span><span class="n">args</span><span class="p">,</span> <span class="n">uvicorn_arg</span><span class="p">)</span>
 
@@ -518,37 +536,39 @@
             <span class="n">app</span><span class="o">.</span><span class="n">state</span><span class="o">.</span><span class="n">loom_server</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">loom_server</span>
             <span class="k">yield</span>
 
-    <span class="k">async</span> <span class="k">def</span> <span class="nf">get</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">HTMLResponse</span><span class="p">:</span><div class="mkapi-source-link" id="base_loom_server.app_runner.AppRunner.get"><a href="../../../api/base_loom_server/app_runner/#base_loom_server.app_runner.AppRunner.get" title="Go to docs">docs</a></div>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Endpoint to get the main page.&quot;&quot;&quot;</span>
+    <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">get</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">HTMLResponse</span><span class="p">:</span><div class="mkapi-source-link" id="base_loom_server.app_runner.AppRunner.get"><a href="../../../api/base_loom_server/app_runner/#base_loom_server.app_runner.AppRunner.get" title="Go to docs">[docs]</a></div>
+<span class="w">        </span><span class="sd">"""Endpoint to get the main page."""</span>
         <span class="k">assert</span> <span class="bp">self</span><span class="o">.</span><span class="n">loom_server</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>  <span class="c1"># make mypy happy</span>
-        <span class="n">display_html</span> <span class="o">=</span> <span class="n">PKG_FILES</span><span class="o">.</span><span class="n">joinpath</span><span class="p">(</span><span class="s2">&quot;display.html&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">read_text</span><span class="p">(</span><span class="n">encoding</span><span class="o">=</span><span class="s2">&quot;utf_8&quot;</span><span class="p">)</span>
+        <span class="n">display_html</span> <span class="o">=</span> <span class="n">PKG_FILES</span><span class="o">.</span><span class="n">joinpath</span><span class="p">(</span><span class="s2">"display.html"</span><span class="p">)</span><span class="o">.</span><span class="n">read_text</span><span class="p">(</span><span class="n">encoding</span><span class="o">=</span><span class="s2">"utf_8"</span><span class="p">)</span>
 
-        <span class="n">display_css</span> <span class="o">=</span> <span class="n">PKG_FILES</span><span class="o">.</span><span class="n">joinpath</span><span class="p">(</span><span class="s2">&quot;display.css&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">read_text</span><span class="p">(</span><span class="n">encoding</span><span class="o">=</span><span class="s2">&quot;utf_8&quot;</span><span class="p">)</span>
+        <span class="n">display_css</span> <span class="o">=</span> <span class="n">PKG_FILES</span><span class="o">.</span><span class="n">joinpath</span><span class="p">(</span><span class="s2">"display.css"</span><span class="p">)</span><span class="o">.</span><span class="n">read_text</span><span class="p">(</span><span class="n">encoding</span><span class="o">=</span><span class="s2">"utf_8"</span><span class="p">)</span>
 
-        <span class="n">display_js</span> <span class="o">=</span> <span class="n">PKG_FILES</span><span class="o">.</span><span class="n">joinpath</span><span class="p">(</span><span class="s2">&quot;display.js&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">read_text</span><span class="p">(</span><span class="n">encoding</span><span class="o">=</span><span class="s2">&quot;utf_8&quot;</span><span class="p">)</span>
-        <span class="n">js_translation_str</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">loom_server</span><span class="o">.</span><span class="n">translation_dict</span><span class="p">,</span> <span class="n">indent</span><span class="o">=</span><span class="mi">4</span><span class="p">)</span>
-        <span class="n">display_js</span> <span class="o">=</span> <span class="n">display_js</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">&quot;{ translation_dict }&quot;</span><span class="p">,</span> <span class="n">js_translation_str</span><span class="p">)</span>
+        <span class="n">display_js</span> <span class="o">=</span> <span class="n">PKG_FILES</span><span class="o">.</span><span class="n">joinpath</span><span class="p">(</span><span class="s2">"display.js"</span><span class="p">)</span><span class="o">.</span><span class="n">read_text</span><span class="p">(</span><span class="n">encoding</span><span class="o">=</span><span class="s2">"utf_8"</span><span class="p">)</span>
+        <span class="n">translation_dict</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">loom_server</span><span class="o">.</span><span class="n">translation_dict</span>
+        <span class="c1"># Escape "&lt;" so that no phrase can end the html script element. Javascript will unescape it.</span>
+        <span class="n">js_translation_str</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">translation_dict</span><span class="p">,</span> <span class="n">indent</span><span class="o">=</span><span class="mi">4</span><span class="p">)</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">"&lt;"</span><span class="p">,</span> <span class="sa">r</span><span class="s2">"\u003c"</span><span class="p">)</span>
+        <span class="n">display_js</span> <span class="o">=</span> <span class="n">display_js</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">"{ translation_dict }"</span><span class="p">,</span> <span class="n">js_translation_str</span><span class="p">)</span>
 
         <span class="n">display_html</span> <span class="o">=</span> <span class="n">display_html</span><span class="o">.</span><span class="n">format</span><span class="p">(</span>
             <span class="n">display_css</span><span class="o">=</span><span class="n">display_css</span><span class="p">,</span>
             <span class="n">display_js</span><span class="o">=</span><span class="n">display_js</span><span class="p">,</span>
             <span class="n">help_url</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">loom_server</span><span class="o">.</span><span class="n">help_url</span><span class="p">,</span>
-            <span class="o">**</span><span class="bp">self</span><span class="o">.</span><span class="n">loom_server</span><span class="o">.</span><span class="n">translation_dict</span><span class="p">,</span>
+            <span class="o">**</span><span class="p">{</span><span class="n">key</span><span class="p">:</span> <span class="n">html</span><span class="o">.</span><span class="n">escape</span><span class="p">(</span><span class="n">phrase</span><span class="p">,</span> <span class="n">quote</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span> <span class="k">for</span> <span class="n">key</span><span class="p">,</span> <span class="n">phrase</span> <span class="ow">in</span> <span class="n">translation_dict</span><span class="o">.</span><span class="n">items</span><span class="p">()},</span>
         <span class="p">)</span>
 
         <span class="k">return</span> <span class="n">HTMLResponse</span><span class="p">(</span><span class="n">display_html</span><span class="p">)</span>
 
-    <span class="k">async</span> <span class="k">def</span> <span class="nf">get_favicon</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Response</span><span class="p">:</span><div class="mkapi-source-link" id="base_loom_server.app_runner.AppRunner.get_favicon"><a href="../../../api/base_loom_server/app_runner/#base_loom_server.app_runner.AppRunner.get_favicon" title="Go to docs">docs</a></div>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Endpoint to get the favicon.&quot;&quot;&quot;</span>
-        <span class="k">return</span> <span class="n">Response</span><span class="p">(</span><span class="n">content</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">favicon</span><span class="p">,</span> <span class="n">media_type</span><span class="o">=</span><span class="s2">&quot;image/x-icon&quot;</span><span class="p">)</span>
+    <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">get_favicon</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Response</span><span class="p">:</span><div class="mkapi-source-link" id="base_loom_server.app_runner.AppRunner.get_favicon"><a href="../../../api/base_loom_server/app_runner/#base_loom_server.app_runner.AppRunner.get_favicon" title="Go to docs">[docs]</a></div>
+<span class="w">        </span><span class="sd">"""Endpoint to get the favicon."""</span>
+        <span class="k">return</span> <span class="n">Response</span><span class="p">(</span><span class="n">content</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">favicon</span><span class="p">,</span> <span class="n">media_type</span><span class="o">=</span><span class="s2">"image/x-icon"</span><span class="p">)</span>
 
-    <span class="k">async</span> <span class="k">def</span> <span class="nf">websocket_endpoint</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">websocket</span><span class="p">:</span> <span class="n">WebSocket</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span><div class="mkapi-source-link" id="base_loom_server.app_runner.AppRunner.websocket_endpoint"><a href="../../../api/base_loom_server/app_runner/#base_loom_server.app_runner.AppRunner.websocket_endpoint" title="Go to docs">docs</a></div>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Websocket endpoint.&quot;&quot;&quot;</span>
+    <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">websocket_endpoint</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">websocket</span><span class="p">:</span> <span class="n">WebSocket</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span><div class="mkapi-source-link" id="base_loom_server.app_runner.AppRunner.websocket_endpoint"><a href="../../../api/base_loom_server/app_runner/#base_loom_server.app_runner.AppRunner.websocket_endpoint" title="Go to docs">[docs]</a></div>
+<span class="w">        </span><span class="sd">"""Websocket endpoint."""</span>
         <span class="k">assert</span> <span class="bp">self</span><span class="o">.</span><span class="n">loom_server</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
         <span class="k">await</span> <span class="bp">self</span><span class="o">.</span><span class="n">loom_server</span><span class="o">.</span><span class="n">run_client</span><span class="p">(</span><span class="n">websocket</span><span class="o">=</span><span class="n">websocket</span><span class="p">)</span>
 
-    <span class="k">def</span> <span class="nf">run</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span><div class="mkapi-source-link" id="base_loom_server.app_runner.AppRunner.run"><a href="../../../api/base_loom_server/app_runner/#base_loom_server.app_runner.AppRunner.run" title="Go to docs">docs</a></div>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Parse command-line arguments and run the web server.&quot;&quot;&quot;</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">run</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span><div class="mkapi-source-link" id="base_loom_server.app_runner.AppRunner.run"><a href="../../../api/base_loom_server/app_runner/#base_loom_server.app_runner.AppRunner.run" title="Go to docs">[docs]</a></div>
+<span class="w">        </span><span class="sd">"""Parse command-line arguments and run the web server."""</span>
         <span class="c1"># Handle the help argument and also catch parsing errors right away</span>
         <span class="n">arg_parser</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">create_argument_parser</span><span class="p">()</span>
         <span class="n">args</span> <span class="o">=</span> <span class="n">arg_parser</span><span class="o">.</span><span class="n">parse_args</span><span class="p">()</span>
@@ -558,15 +578,15 @@
             <span class="n">host</span><span class="o">=</span><span class="n">args</span><span class="o">.</span><span class="n">host</span><span class="p">,</span>
             <span class="n">port</span><span class="o">=</span><span class="n">args</span><span class="o">.</span><span class="n">port</span><span class="p">,</span>
             <span class="n">log_level</span><span class="o">=</span><span class="n">args</span><span class="o">.</span><span class="n">log_level</span><span class="p">,</span>
-            <span class="n">reload</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+            <span class="n">reload</span><span class="o">=</span><span class="n">args</span><span class="o">.</span><span class="n">reload</span><span class="p">,</span>
         <span class="p">)</span>
-</code></pre></div></td></tr></table></div>
+</code></pre></div></td></tr></tbody></table></div>
 
               
             </div>
           </div><footer>
 
-  <hr/>
+  <hr>
 
   <div role="contentinfo">
     <!-- Copyright etc -->
@@ -601,6 +621,7 @@
         });
     </script>
 
+
+
 <script id="init-glightbox">const lightbox = GLightbox({"touchNavigation": true, "loop": false, "zoomable": true, "draggable": true, "openEffect": "zoom", "closeEffect": "zoom", "slideEffect": "slide"});
-</script></body>
-</html>
+</script></body></html>
