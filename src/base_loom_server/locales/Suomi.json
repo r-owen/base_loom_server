@@ -60,7 +60,7 @@
     "description": "Heading for debug controls when using the mock loom"
   },
   "Default threading group size": {
-    "message": "Langoitus ryhmän oletuskoko",
+    "message": "Langoitusryhmän oletuskoko",
     "description": "Label text"
   },
   "Direction control": {
@@ -92,7 +92,7 @@
     "description": "Setting to thread from the front of the loom to the back"
   },
   "Group size": {
-    "message": "Ryhmä koko",
+    "message": "Ryhmäkoko",
     "description": "Number of warp ends to raise shafts for when threading"
   },
   "Hide": {
@@ -188,7 +188,7 @@
     "description": "Status reported when reading configuration"
   },
   "repeat": {
-    "message": "toista",
+    "message": "toisto",
     "description": "Label for repeat number"
   },
   "Reset": {
@@ -280,7 +280,7 @@
     "description": "Label for the current weft thread number (in Weaving mode)"
   },
   "WiFi network": {
-    "message": "WiFi verkko",
+    "message": "WiFi-verkko",
     "description": "Label for a menu of WiFI network names"
   },
   "Versions": {

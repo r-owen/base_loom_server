@@ -20,7 +20,7 @@
     "description": "Displayed if you try to undo weaving past the beginning"
   },
   "Back to front": {
-    "message": "Tilbage til forsiden",
+    "message": "Bagfra og frem",
     "description": "Setting to thread from the back of the loom to the front"
   },
   "cannot jump": {
@@ -60,7 +60,7 @@
     "description": "Heading for debug controls when using the mock loom"
   },
   "Default threading group size": {
-    "message": "Standard gruppestørrelse til gevindskæring",
+    "message": "Standard gruppestørrelse til trådning",
     "description": "Label text"
   },
   "Direction control": {
@@ -88,7 +88,7 @@
     "description": "Forget the selected WiFi network"
   },
   "Front to back": {
-    "message": "Foran på bagsiden",
+    "message": "Forfra og bagud",
     "description": "Setting to thread from the front of the loom to the back"
   },
   "Group size": {
@@ -188,7 +188,7 @@
     "description": "Status reported when reading configuration"
   },
   "repeat": {
-    "message": "gentag",
+    "message": "rapport",
     "description": "Label for repeat number"
   },
   "Reset": {
@@ -248,11 +248,11 @@
     "description": "Heading for a list of the names of unknown WiFi networks (those for which no password has been saved)"
   },
   "Unthread": {
-    "message": "Træk",
+    "message": "Fortryd",
     "description": "The direction shown in the Threading panel when going backwards, to undo a mistake. Please translate 'Reverse' or 'Undo' if there is no more suitable word or short phrase."
   },
   "Unweave": {
-    "message": "Væv",
+    "message": "Fortryd",
     "description": "The direction shown in the Weaving panel when going backwards, to undo a mistake. Please translate 'Reverse' or 'Undo' if there is no more suitable word or short phrase."
   },
   "Upload": {

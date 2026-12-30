@@ -406,6 +406,11 @@ def test_translated_problems(browser: Any, server_url: str, tmp_path: pathlib.Pa
         page.evaluate("loomClient.uploadFiles([new File(['not a wif file'], 'bad.wif')])")
         assert page.text_content("#command_problem").startswith(f"{could_not_read} 'bad.wif': ")
 
+        # An unsupported file type
+        page.evaluate("loomClient.uploadFiles([new File(['some text'], 'bad.txt')])")
+        expected_problem = f'"bad.txt": {translation_dict["unsupported file type"]}'
+        assert page.text_content("#command_problem") == expected_problem
+
         # Files the browser cannot read: one text and one binary
         for suffix in (".wif", ".wpo"):
             path = tmp_path / f"unreadable{suffix}"

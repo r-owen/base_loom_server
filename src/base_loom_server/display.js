@@ -2418,7 +2418,7 @@ class LoomClient {
                     } else if (TextFileExtensions.includes(fileExt)) {
                         data = await readTextFile(file, "utf-8")
                     } else {
-                        this.showCommandProblem(`Ignored "${file.name}"; ` + t("unsupported file type"), "upload")
+                        this.showCommandProblem(`"${file.name}": ` + t("unsupported file type"), "upload")
                         continue
                     }
                 } catch (error) {

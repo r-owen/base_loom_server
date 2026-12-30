@@ -8,7 +8,7 @@
     "description": "Language code used by HTML, e.g. 'en'"
   },
   "another client took control": {
-    "message": "une autre cliente a pris le contrôle",
+    "message": "un autre client a pris le contrôle",
     "description": "Displayed if another web client takes the connection"
   },
   "At start of threading": {
@@ -20,7 +20,7 @@
     "description": "Displayed if you try to undo weaving past the beginning"
   },
   "Back to front": {
-    "message": "Retour à l'avant",
+    "message": "De l'arrière vers l'avant",
     "description": "Setting to thread from the back of the loom to the front"
   },
   "cannot jump": {
@@ -60,7 +60,7 @@
     "description": "Heading for debug controls when using the mock loom"
   },
   "Default threading group size": {
-    "message": "Taille du groupe de threads par défaut",
+    "message": "Taille du groupe d'enfilage par défaut",
     "description": "Label text"
   },
   "Direction control": {
@@ -104,7 +104,7 @@
     "description": "Heading for a list of names of WiFI hotspots (local WiFi networks running on the loom server). A typical loom server will have one hotspot, but more are allowed."
   },
   "Jump to warp thread": {
-    "message": "Aller au fil de déformation",
+    "message": "Aller au fil de chaîne",
     "description": "Jump to warp thread number..."
   },
   "Jump to weft thread": {
@@ -140,7 +140,7 @@
     "description": "Error message if the connection from the user to the loom server drops"
   },
   "Moving": {
-    "message": "Émouvant",
+    "message": "En mouvement",
     "description": "Loom shafts are moving"
   },
   "Next": {
@@ -176,7 +176,7 @@
     "description": "Label for weaving pattern menu"
   },
   "Plain Weave": {
-    "message": "Toile Armure",
+    "message": "Armure toile",
     "description": "Plain weave (also known as tabby). A tab heading"
   },
   "Read message": {
@@ -188,7 +188,7 @@
     "description": "Status reported when reading configuration"
   },
   "repeat": {
-    "message": "répéter",
+    "message": "répétition",
     "description": "Label for repeat number"
   },
   "Reset": {
@@ -212,7 +212,7 @@
     "description": "Label for debug display of the most recent command sent to the loom server"
   },
   "Shafts": {
-    "message": "Arbres",
+    "message": "Cadres",
     "description": "Label for display of which shafts are raised"
   },
   "Separate repeats?": {
@@ -228,7 +228,7 @@
     "description": "Direction control: Software (the web interface)"
   },
   "Thread": {
-    "message": "Fil",
+    "message": "Enfiler",
     "description": "The direction shown in the Threading panel when going forward. Also a label in the Settings panel: Thread front to back or back to front"
   },
   "timed out": {
@@ -248,7 +248,7 @@
     "description": "Heading for a list of the names of unknown WiFi networks (those for which no password has been saved)"
   },
   "Unthread": {
-    "message": "Dévisser",
+    "message": "Désenfiler",
     "description": "The direction shown in the Threading panel when going backwards, to undo a mistake. Please translate 'Reverse' or 'Undo' if there is no more suitable word or short phrase."
   },
   "Unweave": {
@@ -276,7 +276,7 @@
     "description": "The direction shown in the Weaving panel when going forward, to weave new cloth"
   },
   "Weft thread": {
-    "message": "Fil flottant",
+    "message": "Fil de trame",
     "description": "Label for the current weft thread number (in Weaving mode)"
   },
   "WiFi network": {

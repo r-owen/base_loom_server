@@ -20,7 +20,7 @@
     "description": "Displayed if you try to undo weaving past the beginning"
   },
   "Back to front": {
-    "message": "Terug naar voren",
+    "message": "Van achter naar voren",
     "description": "Setting to thread from the back of the loom to the front"
   },
   "cannot jump": {
@@ -32,7 +32,7 @@
     "description": "Button text (only in mock mode)"
   },
   "Clear Recents": {
-    "message": "Recente apps wissen",
+    "message": "Recente patronen wissen",
     "description": "Pattern menu item to clear recent entries"
   },
   "Close Connection": {
@@ -40,7 +40,7 @@
     "description": "Button text (only in mock mode)"
   },
   "Command mock loom": {
-    "message": "Commando nep logo",
+    "message": "Nep-weefgetouw bedienen",
     "description": "Heading for the debug controls that are only shown in mock mode"
   },
   "connected": {
@@ -60,7 +60,7 @@
     "description": "Heading for debug controls when using the mock loom"
   },
   "Default threading group size": {
-    "message": "Standaard thread groep grootte",
+    "message": "Standaard groepsgrootte bij inrijgen",
     "description": "Label text"
   },
   "Direction control": {
@@ -88,7 +88,7 @@
     "description": "Forget the selected WiFi network"
   },
   "Front to back": {
-    "message": "Voor- en achterkant",
+    "message": "Van voor naar achter",
     "description": "Setting to thread from the front of the loom to the back"
   },
   "Group size": {
@@ -104,11 +104,11 @@
     "description": "Heading for a list of names of WiFI hotspots (local WiFi networks running on the loom server). A typical loom server will have one hotspot, but more are allowed."
   },
   "Jump to warp thread": {
-    "message": "Spring naar warp thread",
+    "message": "Spring naar kettingdraad",
     "description": "Jump to warp thread number..."
   },
   "Jump to weft thread": {
-    "message": "Ga naar stropertje thread",
+    "message": "Spring naar inslagdraad",
     "description": "Jump to weft thread number..."
   },
   "Jump": {
@@ -128,7 +128,7 @@
     "description": "Setting: thread from left to right"
   },
   "Loom name": {
-    "message": "Loom naam",
+    "message": "Naam van weefgetouw",
     "description": "Name of the loom to display in the web interface"
   },
   "Loom": {
@@ -188,7 +188,7 @@
     "description": "Status reported when reading configuration"
   },
   "repeat": {
-    "message": "herhaal",
+    "message": "rapport",
     "description": "Label for repeat number"
   },
   "Reset": {
@@ -228,7 +228,7 @@
     "description": "Direction control: Software (the web interface)"
   },
   "Thread": {
-    "message": "Conversatie",
+    "message": "Inrijgen",
     "description": "The direction shown in the Threading panel when going forward. Also a label in the Settings panel: Thread front to back or back to front"
   },
   "timed out": {
@@ -272,11 +272,11 @@
     "description": "Label for current warp thread numbers (in Threading mode)"
   },
   "Weave": {
-    "message": "Zwaai",
+    "message": "Weven",
     "description": "The direction shown in the Weaving panel when going forward, to weave new cloth"
   },
   "Weft thread": {
-    "message": "Inslag draad",
+    "message": "Inslagdraad",
     "description": "Label for the current weft thread number (in Weaving mode)"
   },
   "WiFi network": {

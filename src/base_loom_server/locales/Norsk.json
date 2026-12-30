@@ -20,7 +20,7 @@
     "description": "Displayed if you try to undo weaving past the beginning"
   },
   "Back to front": {
-    "message": "Tilbake foran",
+    "message": "Bakfra og frem",
     "description": "Setting to thread from the back of the loom to the front"
   },
   "cannot jump": {
@@ -40,7 +40,7 @@
     "description": "Button text (only in mock mode)"
   },
   "Command mock loom": {
-    "message": "Kommando støt",
+    "message": "Styr den falske vevstolen",
     "description": "Heading for the debug controls that are only shown in mock mode"
   },
   "connected": {
@@ -88,7 +88,7 @@
     "description": "Forget the selected WiFi network"
   },
   "Front to back": {
-    "message": "Forside til tilbake",
+    "message": "Forfra og bakover",
     "description": "Setting to thread from the front of the loom to the back"
   },
   "Group size": {
@@ -108,7 +108,7 @@
     "description": "Jump to warp thread number..."
   },
   "Jump to weft thread": {
-    "message": "Hopp til vefttråd",
+    "message": "Hopp til innslagstråd",
     "description": "Jump to weft thread number..."
   },
   "Jump": {
@@ -128,11 +128,11 @@
     "description": "Setting: thread from left to right"
   },
   "Loom name": {
-    "message": "Navn på publikum",
+    "message": "Vevstolens navn",
     "description": "Name of the loom to display in the web interface"
   },
   "Loom": {
-    "message": "Lån",
+    "message": "Vevstol",
     "description": "Direction control: Loom (typically a button on the dobby head)"
   },
   "lost connection to server": {
@@ -188,7 +188,7 @@
     "description": "Status reported when reading configuration"
   },
   "repeat": {
-    "message": "gjenta",
+    "message": "rapport",
     "description": "Label for repeat number"
   },
   "Reset": {
@@ -248,11 +248,11 @@
     "description": "Heading for a list of the names of unknown WiFi networks (those for which no password has been saved)"
   },
   "Unthread": {
-    "message": "Angre gjenging",
+    "message": "Angre",
     "description": "The direction shown in the Threading panel when going backwards, to undo a mistake. Please translate 'Reverse' or 'Undo' if there is no more suitable word or short phrase."
   },
   "Unweave": {
-    "message": "Angre gjenging",
+    "message": "Angre veving",
     "description": "The direction shown in the Weaving panel when going backwards, to undo a mistake. Please translate 'Reverse' or 'Undo' if there is no more suitable word or short phrase."
   },
   "Upload": {
@@ -276,7 +276,7 @@
     "description": "The direction shown in the Weaving panel when going forward, to weave new cloth"
   },
   "Weft thread": {
-    "message": "Weft tråd",
+    "message": "Innslagstråd",
     "description": "Label for the current weft thread number (in Weaving mode)"
   },
   "WiFi network": {
