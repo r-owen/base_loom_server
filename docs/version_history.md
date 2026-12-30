@@ -1,5 +1,9 @@
 # Version History
 
+## 1.2.9b3 2026-12-30
+
+* Improve the translations.
+
 ## 1.2.9b2 2026-12-28
 
 * Add command-line argument `--reload` for development.
