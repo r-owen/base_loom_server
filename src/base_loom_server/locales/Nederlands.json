@@ -7,10 +7,6 @@
     "message": "nl",
     "description": "Language code used by HTML, e.g. 'en'"
   },
-  "and": {
-    "message": "en",
-    "description": ""
-  },
   "another client took control": {
     "message": "een andere klant nam de controle over",
     "description": "Displayed if another web client takes the connection"
@@ -22,10 +18,6 @@
   "At start of weaving": {
     "message": "Aan het begin van weven",
     "description": "Displayed if you try to undo weaving past the beginning"
-  },
-  "Available": {
-    "message": "Beschikbaar",
-    "description": "The newest version of the software that is available"
   },
   "Back to front": {
     "message": "Terug naar voren",
@@ -62,10 +54,6 @@
   "Could not read": {
     "message": "Kan niet lezen",
     "description": "Beginning of the error message when uploading a file fails"
-  },
-  "Current": {
-    "message": "Stroom",
-    "description": "The current version of the software"
   },
   "Debug (mock loom)": {
     "message": "Debug (nep weefgetouw)",
@@ -199,10 +187,6 @@
     "message": "Lezen",
     "description": "Status reported when reading configuration"
   },
-  "ready": {
-    "message": "klaar",
-    "description": "The loom server is ready"
-  },
   "repeat": {
     "message": "herhaal",
     "description": "Label for repeat number"
@@ -243,17 +227,9 @@
     "message": "Software",
     "description": "Direction control: Software (the web interface)"
   },
-  "Status": {
-    "message": "Status",
-    "description": "Label for status display"
-  },
   "Thread": {
     "message": "Conversatie",
     "description": "The direction shown in the Threading panel when going forward. Also a label in the Settings panel: Thread front to back or back to front"
-  },
-  "Threading": {
-    "message": "Rijg",
-    "description": "Tab heading for the Threading panel"
   },
   "timed out": {
     "message": "time-out",
@@ -279,10 +255,6 @@
     "message": "Inslagen ongedaan maken",
     "description": "The direction shown in the Weaving panel when going backwards, to undo a mistake. Please translate 'Reverse' or 'Undo' if there is no more suitable word or short phrase."
   },
-  "Update": {
-    "message": "Vernieuwen",
-    "description": "Update the software to the newest version that is available"
-  },
   "Upload": {
     "message": "Uploaden",
     "description": "Button label to upload weaving pattern files"
@@ -302,10 +274,6 @@
   "Weave": {
     "message": "Zwaai",
     "description": "The direction shown in the Weaving panel when going forward, to weave new cloth"
-  },
-  "Weaving": {
-    "message": "Zwaaien",
-    "description": "Tab heading for the Weaving panel"
   },
   "Weft thread": {
     "message": "Inslag draad",

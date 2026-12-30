@@ -7,10 +7,6 @@
     "message": "fr",
     "description": "Language code used by HTML, e.g. 'en'"
   },
-  "and": {
-    "message": "et",
-    "description": ""
-  },
   "another client took control": {
     "message": "une autre cliente a pris le contrôle",
     "description": "Displayed if another web client takes the connection"
@@ -22,10 +18,6 @@
   "At start of weaving": {
     "message": "Au début du tissage",
     "description": "Displayed if you try to undo weaving past the beginning"
-  },
-  "Available": {
-    "message": "Disponible",
-    "description": "The newest version of the software that is available"
   },
   "Back to front": {
     "message": "Retour à l'avant",
@@ -62,10 +54,6 @@
   "Could not read": {
     "message": "Impossible de lire",
     "description": "Beginning of the error message when uploading a file fails"
-  },
-  "Current": {
-    "message": "Actuel",
-    "description": "The current version of the software"
   },
   "Debug (mock loom)": {
     "message": "Débogage (faux métier à tisser)",
@@ -199,10 +187,6 @@
     "message": "Lecture en cours",
     "description": "Status reported when reading configuration"
   },
-  "ready": {
-    "message": "prêt",
-    "description": "The loom server is ready"
-  },
   "repeat": {
     "message": "répéter",
     "description": "Label for repeat number"
@@ -243,17 +227,9 @@
     "message": "Logiciel",
     "description": "Direction control: Software (the web interface)"
   },
-  "Status": {
-    "message": "Statut",
-    "description": "Label for status display"
-  },
   "Thread": {
     "message": "Fil",
     "description": "The direction shown in the Threading panel when going forward. Also a label in the Settings panel: Thread front to back or back to front"
-  },
-  "Threading": {
-    "message": "Filetage",
-    "description": "Tab heading for the Threading panel"
   },
   "timed out": {
     "message": "délai d’expiration",
@@ -279,10 +255,6 @@
     "message": "Détisser",
     "description": "The direction shown in the Weaving panel when going backwards, to undo a mistake. Please translate 'Reverse' or 'Undo' if there is no more suitable word or short phrase."
   },
-  "Update": {
-    "message": "Mise à jour",
-    "description": "Update the software to the newest version that is available"
-  },
   "Upload": {
     "message": "Télécharger",
     "description": "Button label to upload weaving pattern files"
@@ -302,10 +274,6 @@
   "Weave": {
     "message": "Tisser",
     "description": "The direction shown in the Weaving panel when going forward, to weave new cloth"
-  },
-  "Weaving": {
-    "message": "Tissage",
-    "description": "Tab heading for the Weaving panel"
   },
   "Weft thread": {
     "message": "Fil flottant",

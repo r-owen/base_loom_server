@@ -7,10 +7,6 @@
     "message": "en",
     "description": "Language code used by HTML, e.g. 'en'"
   },
-  "and": {
-    "message": "and",
-    "description": ""
-  },
   "another client took control": {
     "message": "another client took control",
     "description": "Displayed if another web client takes the connection"
@@ -23,17 +19,13 @@
     "message": "At start of weaving",
     "description": "Displayed if you try to undo weaving past the beginning"
   },
-  "Available": {
-    "message": "Available",
-    "description": "The newest version of the software that is available"
-  },
   "Back to front": {
     "message": "Back to front",
-    "description": "Setting to thread from the back of the loom to the front"
+    "description": "A direction: starting at the back of the loom and working toward the front. Not 'return to the front'. Setting to thread from the back of the loom to the front"
   },
   "cannot jump": {
     "message": "cannot jump",
-    "description": "Part of an error messsage: cannot perform the requested jump"
+    "description": "Part of an error message: cannot perform the requested jump"
   },
   "Change Direction": {
     "message": "Change Direction",
@@ -41,7 +33,7 @@
   },
   "Clear Recents": {
     "message": "Clear Recents",
-    "description": "Pattern menu item to clear recent entries"
+    "description": "Pattern menu item: clear the list of recently used pattern files"
   },
   "Close Connection": {
     "message": "Close Connection",
@@ -49,7 +41,7 @@
   },
   "Command mock loom": {
     "message": "Command mock loom",
-    "description": "Heading for the debug controls that are only shown in mock mode"
+    "description": "Verb: control the simulated loom. Only shown in mock mode"
   },
   "connected": {
     "message": "connected",
@@ -62,10 +54,6 @@
   "Could not read": {
     "message": "Could not read",
     "description": "Beginning of the error message when uploading a file fails"
-  },
-  "Current": {
-    "message": "Current",
-    "description": "The current version of the software"
   },
   "Debug (mock loom)": {
     "message": "Debug (mock loom)",
@@ -93,7 +81,7 @@
   },
   "Error": {
     "message": "Error",
-    "description": ""
+    "description": "Label for an error message"
   },
   "Forget": {
     "message": "Forget",
@@ -111,7 +99,7 @@
     "message": "Hide",
     "description": "Hide the debug controls"
   },
-    "Hotspots": {
+  "Hotspots": {
     "message": "Hotspots",
     "description": "Heading for a list of names of WiFI hotspots (local WiFi networks running on the loom server). A typical loom server will have one hotspot, but more are allowed."
   },
@@ -145,7 +133,7 @@
   },
   "Loom": {
     "message": "Loom",
-    "description": "Direction control: Loom (typically a button on the dobby head)"
+    "description": "A weaving machine. Direction control: Loom (typically a button on the dobby head)"
   },
   "lost connection to server": {
     "message": "lost connection to server",
@@ -153,7 +141,7 @@
   },
   "Moving": {
     "message": "Moving",
-    "description": "Loom shafts are moving"
+    "description": "The loom's shafts are in motion"
   },
   "Next": {
     "message": "Next",
@@ -161,7 +149,7 @@
   },
   "Number must be": {
     "message": "Number must be",
-    "description": "Example: user-specified numeric value must be <= 0"
+    "description": "Example: user-specified numeric value must be >= 0"
   },
   "no pattern": {
     "message": "no pattern",
@@ -193,19 +181,15 @@
   },
   "Read message": {
     "message": "Read message",
-    "description": "Label for debug display of the most recent message read from the loom"
+    "description": "Noun: the most recent message received from the server. Label for mock mode display"
   },
   "Reading": {
     "message": "Reading",
     "description": "Status reported when reading configuration"
   },
-  "ready": {
-    "message": "ready",
-    "description": "The loom server is ready"
-  },
   "repeat": {
     "message": "repeat",
-    "description": "Label for repeat number"
+    "description": "Noun: label for the pattern repeat number, as in 'repeat 3'"
   },
   "Reset": {
     "message": "Reset",
@@ -229,7 +213,7 @@
   },
   "Shafts": {
     "message": "Shafts",
-    "description": "Label for display of which shafts are raised"
+    "description": "The frames on a loom that hold the heddles (not axles). Label for display of which shafts are raised"
   },
   "Separate repeats?": {
     "message": "Separate repeats?",
@@ -243,17 +227,9 @@
     "message": "Software",
     "description": "Direction control: Software (the web interface)"
   },
-  "Status": {
-    "message": "Status",
-    "description": "Label for status display"
-  },
   "Thread": {
     "message": "Thread",
-    "description": "The direction shown in the Threading panel when going forward. Also a label in the Settings panel: Thread front to back or back to front"
-  },
-  "Threading": {
-    "message": "Threading",
-    "description": "Tab heading for the Threading panel"
+    "description": "Verb: to put warp threads through the heddles of a loom. Not a screw thread or a conversation. The direction shown in the Threading panel when going forward. Also a label in the Settings panel: Thread front to back or back to front"
   },
   "timed out": {
     "message": "timed out",
@@ -279,10 +255,6 @@
     "message": "Unweave",
     "description": "The direction shown in the Weaving panel when going backwards, to undo a mistake. Please translate 'Reverse' or 'Undo' if there is no more suitable word or short phrase."
   },
-  "Update": {
-    "message": "Update",
-    "description": "Update the software to the newest version that is available"
-  },
   "Upload": {
     "message": "Upload",
     "description": "Button label to upload weaving pattern files"
@@ -301,11 +273,7 @@
   },
   "Weave": {
     "message": "Weave",
-    "description": "The direction shown in the Weaving panel when going forward, to weave new cloth"
-  },
-  "Weaving": {
-    "message": "Weaving",
-    "description": "Tab heading for the Weaving panel"
+    "description": "Verb: to weave cloth. The direction shown in the Weaving panel when going forward, to weave new cloth"
   },
   "Weft thread": {
     "message": "Weft thread",
